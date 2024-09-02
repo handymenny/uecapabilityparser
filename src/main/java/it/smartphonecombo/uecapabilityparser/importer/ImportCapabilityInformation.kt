@@ -19,6 +19,8 @@ import it.smartphonecombo.uecapabilityparser.io.InputSource
 import it.smartphonecombo.uecapabilityparser.model.BCS
 import it.smartphonecombo.uecapabilityparser.model.BwClass
 import it.smartphonecombo.uecapabilityparser.model.Capabilities
+import it.smartphonecombo.uecapabilityparser.model.DiffNumerology
+import it.smartphonecombo.uecapabilityparser.model.DiffNumerologyWithinPUCCH
 import it.smartphonecombo.uecapabilityparser.model.Duplex
 import it.smartphonecombo.uecapabilityparser.model.EmptyMimo
 import it.smartphonecombo.uecapabilityparser.model.LinkDirection
@@ -137,17 +139,21 @@ object ImportCapabilityInformation : ImportCapabilities {
             nrBandsMap = getNrBands(nr).associateBy({ it.band }, { it })
             nrFeatures = getNRFeatureSet(nr)
             val featureSetCombination = getFeatureSetCombinations(nr)
+
             val saCombos = getNrBandCombinations(nr).typedList<ComboNr>()
-            comboList.nrCombos =
+            val diffNumerology = getDiffNumerologySupported(nr)
+            val nrCombos =
                 linkFeaturesAndCarrier(
-                        saCombos,
-                        featureSetCombination,
-                        null,
-                        nrFeatures,
-                        null,
-                        nrBandsMap
-                    )
-                    .typedList()
+                    saCombos,
+                    featureSetCombination,
+                    null,
+                    nrFeatures,
+                    null,
+                    nrBandsMap,
+                    diffNumerology
+                )
+            comboList.nrCombos = nrCombos.typedList<ComboNr>()
+
             val nrDcCombos = getNrDcBandCombinations(nr, saCombos)
             val nrDcComboWithFeatures =
                 linkFeaturesAndCarrier(
@@ -156,7 +162,8 @@ object ImportCapabilityInformation : ImportCapabilities {
                         null,
                         nrFeatures,
                         null,
-                        nrBandsMap
+                        nrBandsMap,
+                        null
                     )
                     .typedList<ComboNr>()
             comboList.nrDcCombos =
@@ -178,7 +185,8 @@ object ImportCapabilityInformation : ImportCapabilities {
                         lteFeatures,
                         nrFeatures,
                         lteBandsMap,
-                        nrBandsMap
+                        nrBandsMap,
+                        null
                     )
                     .typedList()
             filterList.add(getUeNrCapabilityFilters(mrdc))
@@ -690,15 +698,18 @@ object ImportCapabilityInformation : ImportCapabilities {
         lteFeatures: FeatureSets?,
         nrFeatures: FeatureSets?,
         lteBands: Map<Band, BandLteDetails>?,
-        nrBands: Map<Band, BandNrDetails>?
+        nrBands: Map<Band, BandNrDetails>?,
+        diffNumerologyList: List<DiffNumerology>?
     ): List<ICombo> {
         val list = mutableListWithCapacity<ICombo>(combos.size)
+        val diffNumerologyIterator = diffNumerologyList?.iterator()
 
         for (combo in combos) {
             val featureSetsPerBand = featureSetCombinations.getOrNull(combo.featureSet) ?: continue
+            val diffNumerology = diffNumerologyIterator?.next()
             val indices = featureSetsPerBand.firstOrNull()?.indices ?: IntRange.EMPTY
             val mergedCombos =
-                indices.map { index ->
+                indices.mapNotNull { index ->
                     mergeComboNrAndIndexedFeature(
                         combo,
                         featureSetsPerBand,
@@ -706,7 +717,8 @@ object ImportCapabilityInformation : ImportCapabilities {
                         nrFeatures,
                         lteFeatures,
                         lteBands,
-                        nrBands
+                        nrBands,
+                        diffNumerology
                     )
                 }
             list.addAll(mergedCombos)
@@ -721,8 +733,9 @@ object ImportCapabilityInformation : ImportCapabilities {
         nrFeatures: FeatureSets?,
         lteFeatures: FeatureSets?,
         lteBands: Map<Band, BandLteDetails>?,
-        nrBands: Map<Band, BandNrDetails>?
-    ): ICombo {
+        nrBands: Map<Band, BandNrDetails>?,
+        diffNumerology: DiffNumerology?
+    ): ICombo? {
         val newNrComponents: MutableList<ComponentNr>
         val newLteComponents: MutableList<ComponentLte>
 
@@ -780,7 +793,8 @@ object ImportCapabilityInformation : ImportCapabilities {
 
         newNrComponents.sortDescending()
 
-        return if (newLteComponents.isNotEmpty()) {
+        if (newLteComponents.isNotEmpty()) {
+            // combo ENDC
             newLteComponents.sortDescending()
             val comboEnDc = combo as ComboEnDc
             val (bcsNr, bcsEutra, bcsIntraEnDc) =
@@ -791,7 +805,7 @@ object ImportCapabilityInformation : ImportCapabilities {
                     comboEnDc.bcsEutra,
                     combo.bcsIntraEnDc
                 )
-            combo.copy(
+            return combo.copy(
                 masterComponents = newLteComponents,
                 secondaryComponents = newNrComponents,
                 bcsNr = bcsNr,
@@ -799,7 +813,13 @@ object ImportCapabilityInformation : ImportCapabilities {
                 bcsIntraEnDc = bcsIntraEnDc
             )
         } else {
-            (combo as ComboNr).copy(masterComponents = newNrComponents)
+            // combo NR
+            val comboNr = (combo as ComboNr).copy(masterComponents = newNrComponents)
+            val validNumerology =
+                diffNumerology == null ||
+                    nrBands == null ||
+                    comboHasValidNumerology(comboNr, nrBands, diffNumerology)
+            return if (validNumerology) comboNr else null
         }
     }
 
@@ -1552,6 +1572,104 @@ object ImportCapabilityInformation : ImportCapabilities {
         }
 
         return ueCapFilter
+    }
+
+    private fun getDiffNumerologySupported(
+        nrCapability: UENrRrcCapabilityJson
+    ): List<DiffNumerology> {
+        val endc = nrCapability is UEMrdcCapabilityJson
+        val rfParameters = if (endc) "rf-ParametersMRDC" else "rf-Parameters"
+
+        val bandCombinationsList =
+            nrCapability.rootJson.getArrayAtPath("$rfParameters.supportedBandCombinationList")
+        val bandCombinationsListV1560 =
+            nrCapability.rootJson
+                .getArrayAtPath("$rfParameters.supportedBandCombinationList-v1560")
+                ?.iterator()
+
+        val list =
+            bandCombinationsList?.mapNotNull { bandCombination ->
+                val caParameters = bandCombination.getObject("ca-ParametersNR")
+                val diffNumerologyAcross =
+                    caParameters?.getString("diffNumerologyAcrossPUCCH-Group") != null
+                val diffNumerologyWithinSmaller =
+                    caParameters?.getString("diffNumerologyWithinPUCCH-GroupSmallerSCS") != null
+
+                val caParametersNRv1560 =
+                    bandCombinationsListV1560?.next()?.getObject("ca-ParametersNR-v1560")
+
+                val diffNumerologyWithinLarger =
+                    caParametersNRv1560?.getString("diffNumerologyWithinPUCCH-GroupLargerSCS") !=
+                        null
+
+                val diffNumerologyWithin =
+                    when {
+                        diffNumerologyWithinLarger && diffNumerologyWithinSmaller ->
+                            DiffNumerologyWithinPUCCH.ANY
+                        diffNumerologyWithinSmaller -> DiffNumerologyWithinPUCCH.SMALLER
+                        diffNumerologyWithinLarger -> DiffNumerologyWithinPUCCH.LARGER
+                        else -> DiffNumerologyWithinPUCCH.NONE
+                    }
+
+                DiffNumerology(diffNumerologyWithin, diffNumerologyAcross)
+            }
+
+        return list ?: emptyList()
+    }
+
+    // true:
+    // - if the num of DL+UL components = num of diff numerologies supported
+    // - if there's a numerology supported by all DL+UL components
+    // - if two diff numerologies are supported, and they're enough to cover all DL+UL components
+    // false: otherwise
+    private fun comboHasValidNumerology(
+        combo: ComboNr,
+        bands: Map<Band, BandNrDetails>,
+        diffNumerology: DiffNumerology
+    ): Boolean {
+        // According to capabilities samples, diff numerology applies only to DL + UL components
+        val dlUlComponents =
+            combo.masterComponents.filter {
+                it.classDL != BwClass.NONE && it.classUL != BwClass.NONE
+            }
+
+        val differentNumSupported = diffNumerology.numOfDiffNumerologiesSupported
+
+        // DL+UL components size = num of diff numerologies supported
+        if (dlUlComponents.size <= differentNumSupported) return true
+
+        // Build a map where:
+        // key = SCS
+        // value = indices of the components that support that SCS
+        val scsCcIndexMap = mutableMapOf<Int, MutableSet<Int>>()
+        dlUlComponents.forEachIndexed { index, component ->
+            val scsList =
+                bands[component.band]?.bandwidths?.map { it.scs }?.filter { it <= component.scs }
+
+            scsList?.forEach { scs ->
+                val set = scsCcIndexMap.getOrElse(scs) { mutableSetOf() }
+                set.add(index)
+                scsCcIndexMap[scs] = set
+            }
+        }
+        val scsCcIndexValues = scsCcIndexMap.values
+
+        // check if any scs is supported by all components
+        if (scsCcIndexValues.any { it.size == dlUlComponents.size }) return true
+
+        if (differentNumSupported == 2) {
+            // check if any combination of two scs covers all components
+            scsCcIndexValues.forEachIndexed { i, a ->
+                for (j in i + 1 until scsCcIndexValues.size) {
+                    val b = scsCcIndexValues.elementAt(j)
+                    val merged = a + b
+                    // break loop and return true
+                    if (merged.size == dlUlComponents.size) return true
+                }
+            }
+        }
+
+        return false
     }
 
     private fun parseReceivedFilters(
