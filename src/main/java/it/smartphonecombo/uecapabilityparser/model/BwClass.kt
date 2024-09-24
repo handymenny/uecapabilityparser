@@ -13,10 +13,10 @@ import kotlinx.serialization.Serializable
 @Serializable
 @JvmInline
 value class BwClass
-private constructor(@Serializable(with = BwClassSerializer::class) private val bwClass: Char) :
+constructor(@Serializable(with = BwClassSerializer::class) private val bwClass: String) :
     Comparable<BwClass> {
     companion object {
-        val NONE = BwClass('0')
+        val NONE = BwClass("0")
 
         /**
          * Return a BwClass whose value is the first character (uppercase) of [s].
@@ -27,7 +27,7 @@ private constructor(@Serializable(with = BwClassSerializer::class) private val b
             if (s.isNullOrEmpty()) {
                 return NONE
             }
-            return BwClass(s.first().uppercaseChar())
+            return BwClass(s.uppercase())
         }
 
         /**
@@ -39,7 +39,7 @@ private constructor(@Serializable(with = BwClassSerializer::class) private val b
             if (i == 0) {
                 return NONE
             }
-            return BwClass((i + 0x40).toChar())
+            return BwClass((i + 0x40).toChar().toString())
         }
 
         /**
@@ -51,7 +51,7 @@ private constructor(@Serializable(with = BwClassSerializer::class) private val b
             if (i == 6) {
                 return NONE
             }
-            return BwClass((i + 0x41).toChar())
+            return BwClass((i + 0x41).toChar().toString())
         }
     }
 

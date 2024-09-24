@@ -24,11 +24,11 @@ object InputSourceBase64Serializer : KSerializer<InputSource> {
     }
 }
 
-object BwClassSerializer : KSerializer<Char> {
+object BwClassSerializer : KSerializer<String> {
     override val descriptor: SerialDescriptor =
-        PrimitiveSerialDescriptor("BwClass", PrimitiveKind.CHAR)
+        PrimitiveSerialDescriptor("BwClass", PrimitiveKind.STRING)
 
-    override fun serialize(encoder: Encoder, value: Char) = encoder.encodeChar(value)
+    override fun serialize(encoder: Encoder, value: String) = encoder.encodeString(value)
 
-    override fun deserialize(decoder: Decoder): Char = decoder.decodeChar().uppercaseChar()
+    override fun deserialize(decoder: Decoder): String = decoder.decodeString().uppercase()
 }
