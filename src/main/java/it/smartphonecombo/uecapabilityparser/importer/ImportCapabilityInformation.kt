@@ -1628,8 +1628,6 @@ object ImportCapabilityInformation : ImportCapabilities {
             val bcs = BCS.fromBinaryString(bcsString)
 
             val bandPairs = bandCombination.getArray("supportedBandPairListNR-r16") ?: continue
-            val optionR16Str = bandCombination.getString("uplinkTxSwitching-OptionSupport-r16")
-            val optionR16 = UplinkTxSwitchOption.valueOf(optionR16Str)
 
             for (pairs in bandPairs) {
                 // -1 because index start from 1
@@ -1648,13 +1646,19 @@ object ImportCapabilityInformation : ImportCapabilities {
                     }
                 }
 
-                // sul supports only option 1
-                val ulTxSwitchOption = if (isSUL) UplinkTxSwitchOption.SWITCHED_UL else optionR16
-
+                // SUL doesn't use uplinkTxSwitching-OptionSupport-r16
+                val ulTxSwitchOptionR16 =
+                    if (isSUL) {
+                        UplinkTxSwitchOption.SWITCHED_UL
+                    } else {
+                        val optionR16Str =
+                            bandCombination.getString("uplinkTxSwitching-OptionSupport-r16")
+                        UplinkTxSwitchOption.valueOf(optionR16Str)
+                    }
                 val type = UplinkTxSwitchType.R16
-                val ulTxSwitchConfig = UplinkTxSwitchConfig(type, ulTxSwitchOption)
+                val ulTxSwitchConfigR16 = UplinkTxSwitchConfig(type, ulTxSwitchOptionR16)
 
-                val combo = ComboNr(newBands, featureSetCombination, bcs, listOf(ulTxSwitchConfig))
+                val combo = ComboNr(newBands, featureSetCombination, bcs, listOf(ulTxSwitchConfigR16))
                 list.add(combo)
             }
         }
