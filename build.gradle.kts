@@ -31,7 +31,7 @@ val tstypesImplementation: Configuration by configurations.getting {
 
 dependencies {
     val mtsAsn1Version = "5bd77b9"
-    val javalinVersion = "7.2.4"
+    val javalinVersion = "7.3.0"
     val coroutinesVersion = "1.11.0"
     val kotlinxSerializationVer = "1.13.0"
 
