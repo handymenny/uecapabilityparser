@@ -1606,8 +1606,7 @@ object ImportCapabilityInformation : ImportCapabilities {
         return ueCapFilter
     }
 
-    // R16 ul tx switch NRCA parsing. NRDC, ENDC, ul tx switch R17 and R18 not supported for lack of
-    // samples
+    // R16-17 ul tx switch NRCA/SUL parsing. NRDC, ENDC, ul tx switch R18 not supported
     private fun getUlTxSwitchBandCombinations(nrCapability: UENrCapabilityJson): List<ComboNr> {
         val bandCombinationsPath = "rf-Parameters.supportedBandCombinationList-UplinkTxSwitch-r16"
         val bandCombinationsList =
