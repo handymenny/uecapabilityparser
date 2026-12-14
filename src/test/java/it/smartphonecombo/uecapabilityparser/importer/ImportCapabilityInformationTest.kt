@@ -194,6 +194,21 @@ internal class ImportCapabilityInformationTest :
     }
 
     @Test
+    fun ueCapNrUlTxSwitchR17() {
+        parse("ueCapNrUlTxSwitchR17.json", "ueCapNrUlTxSwitchR17.json")
+    }
+
+    @Test
+    fun ueCapNrUlTxSwitchR17_2() {
+        parse("ueCapNrUlTxSwitchR17_2.json", "ueCapNrUlTxSwitchR17_2.json")
+    }
+
+    @Test
+    fun ueCapNrUlTxSwitchR17_3() {
+        parse("ueCapNrUlTxSwitchR17_3.json", "ueCapNrUlTxSwitchR17_3.json")
+    }
+
+    @Test
     fun ueCapNrWithEutraAndMrdc() {
         parse("ueCapNrWithEutraAndMrdc.json", "ueCapNrWithEutraAndMrdc.json")
     }
