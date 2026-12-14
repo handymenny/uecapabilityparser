@@ -156,7 +156,7 @@ object ImportCapabilityInformation : ImportCapabilities {
             val nrCaCombos = getNrBandCombinations(nr).typedList<ComboNr>()
             val saUlTxSwitchCombos = getUlTxSwitchBandCombinations(nr)
             val saCombos = nrCaCombos + saUlTxSwitchCombos
-            comboList.nrCombos =
+            val saCombosWithFreatures =
                 linkFeaturesAndCarrier(
                         saCombos,
                         featureSetCombination,
@@ -165,7 +165,9 @@ object ImportCapabilityInformation : ImportCapabilities {
                         null,
                         nrBandsMap,
                     )
-                    .typedList()
+                    .typedList<ComboNr>()
+            // sanitize UL TX Switch
+            comboList.nrCombos = sanitizeUlTxSwitch(saCombosWithFreatures)
 
             val nrDcCombos = getNrDcBandCombinations(nr, nrCaCombos)
             val nrDcComboWithFeatures =
@@ -1658,7 +1660,8 @@ object ImportCapabilityInformation : ImportCapabilities {
                 val type = UplinkTxSwitchType.R16
                 val ulTxSwitchConfigR16 = UplinkTxSwitchConfig(type, ulTxSwitchOptionR16)
 
-                val combo = ComboNr(newBands, featureSetCombination, bcs, listOf(ulTxSwitchConfigR16))
+                val combo =
+                    ComboNr(newBands, featureSetCombination, bcs, listOf(ulTxSwitchConfigR16))
                 list.add(combo)
             }
         }
@@ -1749,5 +1752,34 @@ object ImportCapabilityInformation : ImportCapabilities {
         val isRedCap = redCapParameters?.getString("supportOfRedCap-r17") != null
 
         return if (isRedCap) UeType.RED_CAP_R17 else defaultType
+    }
+
+    private fun sanitizeUlTxSwitch(nrCombos: List<ComboNr>): List<ComboNr> {
+        // nothing to do here
+        if (nrCombos.all { it.uplinkTxSwitch.isEmpty() }) return nrCombos
+
+        return nrCombos.map { combo ->
+            if (combo.uplinkTxSwitch.isEmpty()) return@map combo
+
+            val layersWith2tx = combo.componentsNr.count { it.ulTxSwitch && it.mimoUL.max() >= 2 }
+            val multiple2tx = layersWith2tx > 1
+
+            val newUlTxSwitch =
+                combo.uplinkTxSwitch.mapNotNull {
+                    when (it.type) {
+                        // According to 3GPP TS 38.306 16.7.0, drop R16 (1Tx-2Tx) if 2 layers
+                        // support 2TX
+                        UplinkTxSwitchType.R16 if multiple2tx -> null
+                        else -> it
+                    }
+                }
+
+            // if nothing changed, don't allocate a new combo
+            if (combo.uplinkTxSwitch == newUlTxSwitch) {
+                combo
+            } else {
+                combo.copy(uplinkTxSwitch = newUlTxSwitch.distinct())
+            }
+        }
     }
 }
