@@ -68,6 +68,7 @@ import it.smartphonecombo.uecapabilityparser.model.ratcapabilities.IRatCapabilit
 import it.smartphonecombo.uecapabilityparser.model.ratcapabilities.RatCapabilitiesLte
 import it.smartphonecombo.uecapabilityparser.model.ratcapabilities.RatCapabilitiesNr
 import it.smartphonecombo.uecapabilityparser.model.ratcapabilities.UeType
+import it.smartphonecombo.uecapabilityparser.model.toBwClass
 import it.smartphonecombo.uecapabilityparser.model.toMimo
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
@@ -1783,6 +1784,11 @@ object ImportCapabilityInformation : ImportCapabilities {
             val layersWith2tx = combo.componentsNr.count { it.ulTxSwitch && it.mimoUL.max() >= 2 }
             val multiple2tx = layersWith2tx > 1
 
+            // An ul tx switching pair has bw class B or above
+            // (comparable order: NONE, INVALID, A, B...)
+            val has3ccOrMore =
+                combo.componentsNr.any { it.ulTxSwitch && it.classUL > "A".toBwClass() }
+
             val newUlTxSwitch =
                 combo.uplinkTxSwitch.mapNotNull {
                     when (it.type) {
@@ -1791,6 +1797,9 @@ object ImportCapabilityInformation : ImportCapabilities {
                         UplinkTxSwitchType.R16 if multiple2tx -> null
                         // 2T2T needs two non-contiguous 2Tx carriers
                         UplinkTxSwitchType.R17_2T2T if !multiple2tx -> null
+                        // For 3CCs the applicable feature is R17 1T2T, R16 1T2T doesn't support 3CC
+                        UplinkTxSwitchType.R16 if has3ccOrMore ->
+                            it.copy(type = UplinkTxSwitchType.R17_1T2T)
                         else -> it
                     }
                 }
