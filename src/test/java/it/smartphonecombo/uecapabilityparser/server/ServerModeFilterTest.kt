@@ -341,7 +341,7 @@ internal class ServerModeFilterTest {
             mockkStatic(Dispatchers::Custom)
             every { Dispatchers.Custom } returns dispatcher
             app.newServer().run {
-                start()
+                start(0)
                 dispatcher.scheduler.advanceUntilIdle()
                 stop()
             }
