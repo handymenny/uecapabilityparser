@@ -1612,8 +1612,13 @@ object ImportCapabilityInformation : ImportCapabilities {
         val bandCombinationsList =
             nrCapability.rootJson.getArrayAtPath(bandCombinationsPath) ?: return emptyList()
 
+        val bandCombinationsListV1720 =
+            nrCapability.rootJson.getArrayAtPath(
+                "rf-Parameters.supportedBandCombinationList-UplinkTxSwitch-v1720",
+            )
+
         val list = mutableListWithCapacity<ComboNr>(bandCombinationsList.size)
-        for (bandCombination in bandCombinationsList) {
+        for ((comboIndex, bandCombination) in bandCombinationsList.withIndex()) {
             val bandCombinationR16 = bandCombination.getObject("bandCombination-r16")
             val bandList = bandCombinationR16?.getArray("bandList") ?: continue
             val nrBands = mutableListWithCapacity<ComponentNr>(bandList.size)
@@ -1648,6 +1653,9 @@ object ImportCapabilityInformation : ImportCapabilities {
                     }
                 }
 
+                val ulTxSwitchConfigs = mutableListWithCapacity<UplinkTxSwitchConfig>(3)
+
+                // R16 TX switch option
                 // SUL doesn't use uplinkTxSwitching-OptionSupport-r16
                 val ulTxSwitchOptionR16 =
                     if (isSUL) {
@@ -1657,11 +1665,22 @@ object ImportCapabilityInformation : ImportCapabilities {
                             bandCombination.getString("uplinkTxSwitching-OptionSupport-r16")
                         UplinkTxSwitchOption.valueOf(optionR16Str)
                     }
-                val type = UplinkTxSwitchType.R16
-                val ulTxSwitchConfigR16 = UplinkTxSwitchConfig(type, ulTxSwitchOptionR16)
+                ulTxSwitchConfigs.add(
+                    UplinkTxSwitchConfig(UplinkTxSwitchType.R16, ulTxSwitchOptionR16),
+                )
 
-                val combo =
-                    ComboNr(newBands, featureSetCombination, bcs, listOf(ulTxSwitchConfigR16))
+                // R17 TX switch option
+                // Mandatory for NR UL CA
+                val ulTxSwitchOptionR17 =
+                    bandCombinationsListV1720
+                        ?.getOrNull(comboIndex)
+                        ?.getString("uplinkTxSwitching-OptionSupport2T2T-r17")
+                        .run { UplinkTxSwitchOption.valueOf(this) }
+                ulTxSwitchConfigs.add(
+                    UplinkTxSwitchConfig(UplinkTxSwitchType.R17_2T2T, ulTxSwitchOptionR17),
+                )
+
+                val combo = ComboNr(newBands, featureSetCombination, bcs, ulTxSwitchConfigs)
                 list.add(combo)
             }
         }
@@ -1770,6 +1789,8 @@ object ImportCapabilityInformation : ImportCapabilities {
                         // According to 3GPP TS 38.306 16.7.0, drop R16 (1Tx-2Tx) if 2 layers
                         // support 2TX
                         UplinkTxSwitchType.R16 if multiple2tx -> null
+                        // 2T2T needs two non-contiguous 2Tx carriers
+                        UplinkTxSwitchType.R17_2T2T if !multiple2tx -> null
                         else -> it
                     }
                 }
