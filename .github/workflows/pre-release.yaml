@@ -43,12 +43,13 @@ jobs:
       - name: Save dist zip
         if: ${{ env.NEW_COMMIT_COUNT > 0 }}
         run: cp build/distributions/*.zip .
-      - uses: marvinpinto/action-automatic-releases@919008cf3f741b179569b7a6fb4d8860689ab7f0 # v1.2.1
+      - uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         if: ${{ env.NEW_COMMIT_COUNT > 0 }}
         with:
-          repo_token: "${{ secrets.GITHUB_TOKEN }}"
-          automatic_release_tag: "nightly-${{ env.date }}"
-          title: "Nightly ${{ env.date }}"
+          tag_name: nightly-${{ env.date }}
+          target_commitish: ${{ github.sha }}
+          name: Nightly ${{ env.date }}
           prerelease: true
-          files: |
-            *.zip
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: '*.zip'
