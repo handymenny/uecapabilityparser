@@ -53,6 +53,8 @@ object HelpMessage {
     const val MAX_REQUEST_SIZE = "Max request size (in Bytes) that this server should accept."
     const val MAX_THREADS =
         "Max number of threads to use for parallelized operations. The number of threads will never exceed 64 or the number of cores (whichever is lower)."
+    const val SCAT_TIMEOUT =
+        "Max time (in Seconds) to wait for scat to process a log, after that scat is killed."
     const val NEW_CSV_FORMAT = "Use new CSV format for LTE CA"
     const val CUSTOM_CSS = "Inject custom css in Web UI"
     const val CUSTOM_JS = "Inject custom js in Web UI"
