@@ -59,7 +59,7 @@ class JavalinApp {
             // align all request size limits
             config.http.maxRequestSize = maxRequestSize
             config.jetty.multipartConfig.maxFileSize(maxRequestSize, SizeUnit.BYTES)
-            config.jetty.multipartConfig.maxTotalRequestSize(maxRequestSize, SizeUnit.MB)
+            config.jetty.multipartConfig.maxTotalRequestSize(maxRequestSize, SizeUnit.BYTES)
             config.jetty.multipartConfig.maxInMemoryFileSize(20, SizeUnit.MB)
 
             config.router.treatMultipleSlashesAsSingleSlash = true
