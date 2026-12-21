@@ -4,11 +4,14 @@ on:
   schedule:
     - cron: '00 20 * * *' # runs daily at 20:00 UTC
 jobs:
-  pre-release:
-    name: Pre Release
+  build:
+    name: Build
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
+    outputs:
+      date: ${{ env.date }}
+      new_commits: ${{ env.NEW_COMMIT_COUNT }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -43,15 +46,31 @@ jobs:
         with:
           name: reports
           path: build/reports/
-      - name: Save dist zip
+      - name: Upload dist zip
         if: ${{ env.NEW_COMMIT_COUNT > 0 }}
-        run: cp build/distributions/*.zip .
-      - uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
-        if: ${{ env.NEW_COMMIT_COUNT > 0 }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          tag_name: nightly-${{ env.date }}
+          name: dist
+          path: build/distributions/*.zip
+          if-no-files-found: error
+
+  pre-release:
+    name: Pre Release
+    needs: build
+    if: ${{ needs.build.outputs.new_commits > 0 }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download dist zip
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+      - uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
+        with:
+          tag_name: nightly-${{ needs.build.outputs.date }}
           target_commitish: ${{ github.sha }}
-          name: Nightly ${{ env.date }}
+          name: Nightly ${{ needs.build.outputs.date }}
           prerelease: true
           generate_release_notes: true
           fail_on_unmatched_files: true
