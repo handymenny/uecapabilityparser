@@ -7,10 +7,13 @@ jobs:
   pre-release:
     name: Pre Release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0 # Required to count the commits
           submodules: true
       - name: Setup jdk17
