@@ -1,11 +1,11 @@
 package it.smartphonecombo.uecapabilityparser.extension
 
-import io.pkts.buffer.Buffer
-import io.pkts.packet.Packet
-import io.pkts.packet.sctp.SctpDataChunk
-import io.pkts.packet.upperpdu.PDUOption
-import io.pkts.packet.upperpdu.UpperPDUPacket
-import io.pkts.protocol.Protocol
+import it.smartphonecombo.uecapabilityparser.pcap.buffer.Buffer
+import it.smartphonecombo.uecapabilityparser.pcap.packet.Packet
+import it.smartphonecombo.uecapabilityparser.pcap.packet.sctp.SctpDataChunk
+import it.smartphonecombo.uecapabilityparser.pcap.packet.upperpdu.PDUOption
+import it.smartphonecombo.uecapabilityparser.pcap.packet.upperpdu.UpperPDUPacket
+import it.smartphonecombo.uecapabilityparser.pcap.protocol.Protocol
 
 /** [SctpDataChunk.getPayloadProtocolIdentifier] with a shorter name */
 internal inline val SctpDataChunk.ppid

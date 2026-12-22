@@ -1,7 +1,5 @@
 package it.smartphonecombo.uecapabilityparser.importer.multi
 
-import io.pkts.Pcap
-import io.pkts.packet.Packet
 import it.smartphonecombo.uecapabilityparser.extension.getString
 import it.smartphonecombo.uecapabilityparser.extension.toInputSource
 import it.smartphonecombo.uecapabilityparser.io.InputSource
@@ -11,6 +9,8 @@ import it.smartphonecombo.uecapabilityparser.model.pcap.capability.CaCombosSuppo
 import it.smartphonecombo.uecapabilityparser.model.pcap.capability.UeCapInfo
 import it.smartphonecombo.uecapabilityparser.model.pcap.capability.UeRadioCap
 import it.smartphonecombo.uecapabilityparser.model.pcap.container.PduContainer
+import it.smartphonecombo.uecapabilityparser.pcap.Pcap
+import it.smartphonecombo.uecapabilityparser.pcap.packet.Packet
 import it.smartphonecombo.uecapabilityparser.util.MultiParsing
 import kotlin.math.absoluteValue
 

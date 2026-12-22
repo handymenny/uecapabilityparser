@@ -1,7 +1,5 @@
 package it.smartphonecombo.uecapabilityparser.model.pcap.container
 
-import io.pkts.packet.Packet
-import io.pkts.protocol.Protocol
 import it.smartphonecombo.uecapabilityparser.extension.contains
 import it.smartphonecombo.uecapabilityparser.extension.isLteUeCapInfoPayload
 import it.smartphonecombo.uecapabilityparser.extension.isLteUlDcchSegment
@@ -12,6 +10,8 @@ import it.smartphonecombo.uecapabilityparser.model.Rat
 import it.smartphonecombo.uecapabilityparser.model.pcap.capability.CaCombosSupported
 import it.smartphonecombo.uecapabilityparser.model.pcap.capability.UeCapInfo
 import it.smartphonecombo.uecapabilityparser.model.pcap.capability.UeRadioCap
+import it.smartphonecombo.uecapabilityparser.pcap.packet.Packet
+import it.smartphonecombo.uecapabilityparser.pcap.protocol.Protocol
 import it.smartphonecombo.uecapabilityparser.util.MtsAsn1Helpers
 
 sealed class PduContainer(private val pkt: Packet) {
