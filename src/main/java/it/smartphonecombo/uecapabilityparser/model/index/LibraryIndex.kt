@@ -76,12 +76,30 @@ class LibraryIndex(outputCacheSize: Int?) {
         if (cached != null) return cached
 
         val indexLine = find(id) ?: return null
-        val compressed = indexLine.compressed
-        val filePath = "$libraryPath/output/$id.json"
-        val text = IOUtils.getInputSource(filePath, compressed) ?: return null
-        val res = Json.custom().decodeFromInputSource<Capabilities>(text)
-        if (outputCache.put(id, res, !cacheIfFull)) res.optimize()
+        val res =
+            try {
+                readOutput(indexLine, libraryPath)
+            } catch (ex: Exception) {
+                if (find(id) === indexLine) throw ex
+                null
+            }
+
+        if (res == null) {
+            // read again if the item was replaced in the meantime, e.g. with another compression
+            return if (find(id) === indexLine) null else getOutput(id, libraryPath, cacheIfFull)
+        }
+
+        synchronized(lock) {
+            // don't cache the output of an item that was replaced while reading it
+            if (items[id] === indexLine && outputCache.put(id, res, !cacheIfFull)) res.optimize()
+        }
         return res
+    }
+
+    private fun readOutput(indexLine: IndexLine, libraryPath: String): Capabilities? {
+        val filePath = "$libraryPath/output/${indexLine.id}.json"
+        val text = IOUtils.getInputSource(filePath, indexLine.compressed) ?: return null
+        return Json.custom().decodeFromInputSource<Capabilities>(text)
     }
 
     fun filterByQuery(query: Query, libraryPath: String): LibraryIndexImmutable {
