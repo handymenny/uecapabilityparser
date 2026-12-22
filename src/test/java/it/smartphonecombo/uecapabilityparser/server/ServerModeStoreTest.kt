@@ -211,6 +211,43 @@ internal class ServerModeStoreTest {
         getTestError("${endpointStore}getInput?id=$storedId-4", HttpStatus.NOT_FOUND.code)
     }
 
+    @Test
+    fun uploadFailsIfOutputCantBeStored() {
+        assertUploadNotStored("output")
+    }
+
+    @Test
+    fun uploadFailsIfMultiIndexCantBeStored() {
+        assertUploadNotStored("multi")
+    }
+
+    /** Replace [brokenDir] of an empty store with a file, then upload */
+    private fun assertUploadNotStored(brokenDir: String) {
+        Config["store"] = tmpStorePath
+
+        JavalinTest.test(JavalinApp().newServer()) { _, client ->
+            dispatcher.scheduler.advanceUntilIdle()
+            val broken = File("$tmpStorePath/$brokenDir")
+            broken.delete()
+            broken.writeText("")
+
+            val request = buildJsonArray {
+                addJsonObject {
+                    put("type", "H")
+                    putJsonArray("inputIndexes") { add(0) }
+                    putJsonArray("subTypes") { add("LTE") }
+                }
+            }
+            val files = listOf("$resourcesPath/oracleForStore/input/$storedId-0")
+            val response =
+                client.request(multiPartRequest(client.origin + endpointParse, request, files))
+            Assertions.assertEquals(HttpStatus.INTERNAL_SERVER_ERROR.code, response.code)
+
+            val list = client.get(endpointStore + "list").body.string()
+            Assertions.assertEquals("""{"items":[]}""", list)
+        }
+    }
+
     private fun getTest(url: String, oraclePath: String, json: Boolean = true) =
         JavalinTest.test(JavalinApp().newServer()) { _, client ->
             dispatcher.scheduler.advanceUntilIdle()
