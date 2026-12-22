@@ -9,7 +9,9 @@ import it.smartphonecombo.uecapabilityparser.UtilityForTests.RECREATE_ORACLES
 import it.smartphonecombo.uecapabilityparser.UtilityForTests.capabilitiesAssertEquals
 import it.smartphonecombo.uecapabilityparser.UtilityForTests.recreateMultiCapabilitiesOracles
 import it.smartphonecombo.uecapabilityparser.io.Custom
+import it.smartphonecombo.uecapabilityparser.model.LogType
 import it.smartphonecombo.uecapabilityparser.model.MultiCapabilities
+import it.smartphonecombo.uecapabilityparser.model.index.LibraryIndexImmutable
 import it.smartphonecombo.uecapabilityparser.model.index.MultiIndexLine
 import it.smartphonecombo.uecapabilityparser.util.Config
 import java.io.File
@@ -279,6 +281,15 @@ internal class ServerModeMultiStoreTest {
             Assertions.assertEquals(HttpStatus.OK.code, response.code)
             val result = response.body.string()
             multiCapabilitiesAssertEquals(oraclePath, result)
+
+            val list =
+                Json.decodeFromString<LibraryIndexImmutable>(
+                    client.get(endpointStore + "list").body.string(),
+                )
+            val expectedTypes = listOf(LogType.H, LogType.QLTE, LogType.QNR)
+            val typeById = list.items.associate { it.id to it.logType }
+            val multiItem = list.multiItems.single()
+            Assertions.assertEquals(expectedTypes, multiItem.indexLineIds.map(typeById::get))
         }
 
     private fun multiCapabilitiesAssertEquals(expectedPath: String, actual: String) {

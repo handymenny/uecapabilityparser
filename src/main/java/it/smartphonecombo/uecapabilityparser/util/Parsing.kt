@@ -115,6 +115,7 @@ class Parsing(
                 inputsPath,
                 compression,
                 capabilities.parserVersion,
+                capabilities.logType,
             )
         return indexLine
     }

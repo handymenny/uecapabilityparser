@@ -4,6 +4,7 @@ import it.smartphonecombo.uecapabilityparser.extension.custom
 import it.smartphonecombo.uecapabilityparser.extension.decodeFromInputSource
 import it.smartphonecombo.uecapabilityparser.extension.nameWithoutAnyExtension
 import it.smartphonecombo.uecapabilityparser.extension.toInputSource
+import it.smartphonecombo.uecapabilityparser.model.LogType
 import java.io.File
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
@@ -21,6 +22,7 @@ data class IndexLine(
     var inputs: List<String> = emptyList(),
     var compressed: Boolean = false,
     val parserVersion: String,
+    val logType: LogType = LogType.INVALID,
 ) {
     // This is only used to extract description from capabilities JSON
     private var metadata: MutableMap<String, String>? = null
