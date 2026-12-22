@@ -15,22 +15,31 @@ internal fun File.moveTo(path: String) {
     Files.move(this.toPath(), Path(path), StandardCopyOption.ATOMIC_MOVE)
 }
 
-/** Copy file to the given path, replacing an existing file if it exists */
-internal fun File.copyTo(path: String) {
-    Files.copy(this.toPath(), Path(path), StandardCopyOption.REPLACE_EXISTING)
-}
+/**
+ * Copy file to the given path, replacing an existing file if it exists. On failure the existing
+ * file is left untouched.
+ *
+ * @throws IOException if the file can't be copied
+ */
+internal fun File.copyTo(path: String) =
+    replaceAtomically(path) {
+        Files.copy(this.toPath(), it.toPath(), StandardCopyOption.REPLACE_EXISTING)
+    }
 
 /**
- * Write [bytes] to a ".part" file, then rename it to this file. On failure this file is left
- * untouched.
+ * Write [bytes] to this file. On failure this file is left untouched.
  *
  * @throws IOException if the file can't be written
  */
-internal fun File.writeAtomically(bytes: ByteArray) {
+internal fun File.writeAtomically(bytes: ByteArray) =
+    replaceAtomically(path) { it.writeBytes(bytes) }
+
+/** [write] a ".part" file, then rename it to [path] */
+private fun replaceAtomically(path: String, write: (File) -> Unit) {
     val partial = File("$path.part")
 
     try {
-        partial.writeBytes(bytes)
+        write(partial)
         partial.moveTo(path)
     } catch (ex: IOException) {
         partial.deleteIgnoreException()

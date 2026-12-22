@@ -1,6 +1,7 @@
 package it.smartphonecombo.uecapabilityparser.io
 
 import java.io.File
+import java.io.FileNotFoundException
 import java.io.IOException
 import java.nio.file.Path
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -47,5 +48,26 @@ internal class OutputFileTest {
         }
 
         assertFalse(File("${target.path}.part").exists())
+    }
+
+    @Test
+    fun failedCopyKeepsPreviousFile() {
+        File("$tmpDir/source").writeText("new")
+        val target = File("$tmpDir/target")
+        target.writeText("old")
+        File("${target.path}.part/child").mkdirs()
+
+        assertThrows<IOException> { IOUtils.copy("$tmpDir/source", target.path, false) }
+
+        assertEquals("old", target.readText())
+    }
+
+    @Test
+    fun missingSourceThrows() {
+        val source = "$tmpDir/missing"
+        val target = "$tmpDir/target"
+
+        assertThrows<FileNotFoundException> { IOUtils.copy(source, target, false) }
+        assertThrows<FileNotFoundException> { IOUtils.move(source, target, false) }
     }
 }

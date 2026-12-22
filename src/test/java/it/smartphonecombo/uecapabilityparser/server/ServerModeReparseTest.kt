@@ -154,6 +154,8 @@ internal class ServerModeReparseTest {
             // a non-empty directory can't be replaced, inputs are already moved at this point
             uncompressedFiles("$store/output").forEach { File("$it.gz/blocker").mkdirs() }
         }
+
+        assertTrue(File("$tmpStorePath/good/temp").walk().none(File::isFile))
     }
 
     /** Reparse a store after [breakStore], then check that its uncompressed files are unchanged */

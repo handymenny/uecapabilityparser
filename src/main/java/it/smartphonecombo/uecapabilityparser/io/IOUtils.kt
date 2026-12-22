@@ -14,6 +14,7 @@ import it.smartphonecombo.uecapabilityparser.model.combo.ComboNr
 import it.smartphonecombo.uecapabilityparser.model.combo.ComboNrDc
 import it.smartphonecombo.uecapabilityparser.model.combo.ICombo
 import java.io.File
+import java.io.FileNotFoundException
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Paths
@@ -298,11 +299,13 @@ object IOUtils {
     /**
      * if [compressed] is true, automatically appends ".gz". File is moved from [srcPath] to
      * [dstPath].
+     *
+     * @throws FileNotFoundException if the source file doesn't exist
      */
     fun move(srcPath: String, dstPath: String, compressed: Boolean) {
         val addExtension = if (compressed) ".gz" else ""
         val inputFile = File(srcPath + addExtension)
-        if (!inputFile.exists()) return
+        if (!inputFile.exists()) throw FileNotFoundException("${inputFile.path} not found")
 
         val dstFile = File(dstPath + addExtension)
         return inputFile.moveTo(dstFile.path)
@@ -311,11 +314,13 @@ object IOUtils {
     /**
      * if [compressed] is true, automatically appends ".gz". File is copied from [srcPath] to
      * [dstPath].
+     *
+     * @throws FileNotFoundException if the source file doesn't exist
      */
     fun copy(srcPath: String, dstPath: String, compressed: Boolean) {
         val addExtension = if (compressed) ".gz" else ""
         val inputFile = File(srcPath + addExtension)
-        if (!inputFile.exists()) return
+        if (!inputFile.exists()) throw FileNotFoundException("${inputFile.path} not found")
 
         val dstFile = File(dstPath + addExtension)
         return inputFile.copyTo(dstFile.path)
