@@ -154,7 +154,9 @@ class LibraryIndex(outputCacheSize: Int?) {
         // Create directories if they don't exist
         arrayOf(outputDir, inputDir, multiDir).forEach { createDirectories(it) }
         // Read all files
-        val inputFiles = listCompleteFiles(inputDir).sorted()
+        // input names start with the item id, a 36 characters UUID
+        // Warning: the id format must not change, or items are loaded without their inputs
+        val inputsById = listCompleteFiles(inputDir).sorted().groupBy { it.name.take(36) }
         val outputFiles = listCompleteFiles(outputDir)
         val multiFiles = listCompleteFiles(multiDir)
 
@@ -163,7 +165,7 @@ class LibraryIndex(outputCacheSize: Int?) {
         withContext(Dispatchers.Custom) {
             val outputJobs = outputFiles.forAsync {
                 try {
-                    val newIndex = IndexLine.fromFile(it, inputFiles)
+                    val newIndex = IndexLine.fromFile(it, inputsById)
                     putLine(newIndex)
                 } catch (ex: Exception) {
                     echoSafe("Error reading $it: $ex", true)
