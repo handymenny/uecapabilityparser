@@ -32,8 +32,8 @@ This Kotlin/JVM application provides CLI and HTTP interfaces over shared parsing
 - Git submodules (web UI and Swagger) are not required for normal development; do not initialize, update, or modify them unless the task requires it.
 - The full test suite and release-like packaging do require them: run `git submodule update --init --recursive` first. Without them, tests such as `ServerModeOthersTest` fail and the fat JAR lacks the web UI and Swagger.
 - Docker is not required for normal development.
-- Some first-party dependencies (`mts-asn1`, `pkts`) are served from `jitpack.io`; the environment must allow access to it.
-- Artifacts from JitPack are verified against `gradle/verification-metadata.xml`. After changing the version of `mts-asn1` or `pkts`, run `./gradlew --write-verification-metadata sha256 build -x test`, then remove the entries of the old version. Never regenerate a checksum just to fix a mismatch: find out why the artifact changed first.
+- Some first-party dependencies (`mts-asn1`, `uecapabilityparser-pcap`) are served from `jitpack.io`; the environment must allow access to it.
+- Artifacts from JitPack are verified against `gradle/verification-metadata.xml`. After changing the version of `mts-asn1` or `uecapabilityparser-pcap`, run `./gradlew --write-verification-metadata sha256 build -x test`, then remove the entries of the old version. Never regenerate a checksum just to fix a mismatch: find out why the artifact changed first.
 - If Maven Central fails (for example HTTP 429), propose a temporary mirror, configured outside the repository; do not change the build's repository configuration.
 - Tests use JUnit Platform and produce a Kover XML report at `build/reports/kover/report.xml`. Some tests need external tools. CI installs `tshark` and `scat`; dependent tests skip when the required tool is unavailable.
 

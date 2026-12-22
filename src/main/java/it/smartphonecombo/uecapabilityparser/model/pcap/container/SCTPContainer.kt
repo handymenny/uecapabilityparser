@@ -1,9 +1,5 @@
 package it.smartphonecombo.uecapabilityparser.model.pcap.container
 
-import io.pkts.packet.Packet
-import io.pkts.packet.sctp.SctpDataChunk
-import io.pkts.packet.sctp.SctpPacket
-import io.pkts.protocol.Protocol
 import it.smartphonecombo.uecapabilityparser.extension.getArrayAtPath
 import it.smartphonecombo.uecapabilityparser.extension.getInt
 import it.smartphonecombo.uecapabilityparser.extension.getObject
@@ -12,6 +8,10 @@ import it.smartphonecombo.uecapabilityparser.extension.ppid
 import it.smartphonecombo.uecapabilityparser.extension.typedList
 import it.smartphonecombo.uecapabilityparser.model.Rat
 import it.smartphonecombo.uecapabilityparser.model.pcap.capability.UeRadioCap
+import it.smartphonecombo.uecapabilityparser.pcap.packet.Packet
+import it.smartphonecombo.uecapabilityparser.pcap.packet.sctp.SctpDataChunk
+import it.smartphonecombo.uecapabilityparser.pcap.packet.sctp.SctpPacket
+import it.smartphonecombo.uecapabilityparser.pcap.protocol.Protocol
 import it.smartphonecombo.uecapabilityparser.util.MtsAsn1Helpers
 
 data class SCTPContainer(private val pkt: SctpPacket) : PduContainer(pkt) {

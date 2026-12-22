@@ -48,7 +48,7 @@ dependencies {
     implementation("org.slf4j:slf4j-nop:2.0.20")
     implementation("com.github.ajalt.clikt:clikt:5.2.1")
     implementation("io.javalin:javalin:$javalinVersion")
-    implementation("com.github.handymenny.pkts:pkts-core:8f78357")
+    implementation("com.github.handymenny.uecapabilityparser-pcap:pcap-core:4e18691")
 
     testImplementation("io.javalin:javalin-testtools:$javalinVersion")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:$coroutinesVersion")

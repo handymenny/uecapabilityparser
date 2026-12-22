@@ -1,11 +1,11 @@
 package it.smartphonecombo.uecapabilityparser.model.pcap.container
 
-import io.pkts.packet.Packet
 import it.smartphonecombo.uecapabilityparser.extension.decodeHex
 import it.smartphonecombo.uecapabilityparser.extension.getInt
 import it.smartphonecombo.uecapabilityparser.extension.getString
 import it.smartphonecombo.uecapabilityparser.extension.typedList
 import it.smartphonecombo.uecapabilityparser.model.Rat
+import it.smartphonecombo.uecapabilityparser.pcap.packet.Packet
 import it.smartphonecombo.uecapabilityparser.util.MtsAsn1Helpers
 
 data class DedicatedMessageSegment(

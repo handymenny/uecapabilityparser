@@ -1,10 +1,10 @@
 package it.smartphonecombo.uecapabilityparser.model.pcap.container
 
-import io.pkts.packet.Packet
-import io.pkts.packet.upperpdu.UpperPDUPacket
-import io.pkts.protocol.Protocol
 import it.smartphonecombo.uecapabilityparser.extension.getIPv4Dst
 import it.smartphonecombo.uecapabilityparser.extension.getIPv4Src
+import it.smartphonecombo.uecapabilityparser.pcap.packet.Packet
+import it.smartphonecombo.uecapabilityparser.pcap.packet.upperpdu.UpperPDUPacket
+import it.smartphonecombo.uecapabilityparser.pcap.protocol.Protocol
 
 data class UpperPDUContainer(private val pkt: UpperPDUPacket) : PduContainer(pkt) {
     override fun getArfcn() = 0 // not available

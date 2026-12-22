@@ -1,12 +1,12 @@
 package it.smartphonecombo.uecapabilityparser.model.pcap.container
 
-import io.pkts.packet.IPPacket
-import io.pkts.packet.Packet
-import io.pkts.packet.gsmtap.GsmTapPacket
-import io.pkts.packet.gsmtap.GsmTapV3Packet
-import io.pkts.packet.gsmtap.GsmTapV3SubType
-import io.pkts.packet.gsmtap.GsmTapV3Type
-import io.pkts.protocol.Protocol
+import it.smartphonecombo.uecapabilityparser.pcap.packet.IPPacket
+import it.smartphonecombo.uecapabilityparser.pcap.packet.Packet
+import it.smartphonecombo.uecapabilityparser.pcap.packet.gsmtap.GsmTapPacket
+import it.smartphonecombo.uecapabilityparser.pcap.packet.gsmtap.GsmTapV3Packet
+import it.smartphonecombo.uecapabilityparser.pcap.packet.gsmtap.GsmTapV3SubType
+import it.smartphonecombo.uecapabilityparser.pcap.packet.gsmtap.GsmTapV3Type
+import it.smartphonecombo.uecapabilityparser.pcap.protocol.Protocol
 
 data class GsmTapV2Container(private val pkt: GsmTapPacket) : PduContainer(pkt) {
     override fun getArfcn() = pkt.arfcn
