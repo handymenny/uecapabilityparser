@@ -66,8 +66,8 @@ class Parsing(
         return capabilities
     }
 
-    private fun getInputs(): List<InputSource?> =
-        arrayOf(input, inputNR, inputENDC).filterNot { it == null || it.size() == 0L }
+    private fun getInputs(): List<InputSource> =
+        listOfNotNull(input, inputNR, inputENDC).filterNot { it.size() == 0L }
 
     private fun parseCapabilities(): Capabilities {
         val imports = LogType.getImporter(type) ?: return Capabilities()
@@ -100,7 +100,7 @@ class Parsing(
             getInputs().mapIndexed { index, data ->
                 val fileName = "$id-$index"
                 val inputPath = "$inputDir/$fileName"
-                IOUtils.outputFile(data!!.readBytes(), inputPath, compression)
+                IOUtils.outputFile(data.readBytes(), inputPath, compression)
                 fileName
             }
 

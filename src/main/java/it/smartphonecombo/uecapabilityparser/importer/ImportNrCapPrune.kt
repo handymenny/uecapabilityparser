@@ -95,8 +95,8 @@ object ImportNrCapPrune : ImportCapabilities {
 
         val (_, type, baseBand, classDL, mimoDL, classUL, mimoUL) = result.groupValues
 
-        if (type == "b") {
-            return ComponentLte(
+        return if (type == "b") {
+            ComponentLte(
                 baseBand.toInt(),
                 BwClass.valueOf(classDL),
                 BwClass.valueOf(classUL),
@@ -104,7 +104,7 @@ object ImportNrCapPrune : ImportCapabilities {
                 mimoParsing(mimoUL),
             )
         } else {
-            return ComponentNr(
+            ComponentNr(
                 baseBand.toInt(),
                 BwClass.valueOf(classDL),
                 BwClass.valueOf(classUL),

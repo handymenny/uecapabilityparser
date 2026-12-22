@@ -41,9 +41,15 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 
+private const val SWAGGER_PATH = "/swagger"
+private const val WEB_PATH = "/web"
+
 class JavalinApp {
-    private val hasSubmodules = {}.javaClass.getResourceAsStream("/web") != null
-    private val html404 = {}.javaClass.getResourceAsStream("/web/404.html")?.use { it.readBytes() }
+    private val hasSubmodules = {}.javaClass.getResourceAsStream(WEB_PATH) != null
+    private val html404 = {}
+        .javaClass
+        .getResourceAsStream("$WEB_PATH/404.html")
+        ?.use { it.readBytes() }
     private val endpoints = mutableListOf<String>()
     private val maxRequestSize = Config["maxRequestSize"]?.toLong() ?: (256 * 1000 * 1000)
     private val compression = Config["compression"] == "true"
@@ -70,10 +76,10 @@ class JavalinApp {
             configureCors(config)
 
             if (hasSubmodules) {
-                config.staticFiles.add("/web", Location.CLASSPATH)
+                config.staticFiles.add(WEB_PATH, Location.CLASSPATH)
                 config.staticFiles.add { staticFiles ->
-                    staticFiles.hostedPath = "/swagger"
-                    staticFiles.directory = "/swagger"
+                    staticFiles.hostedPath = SWAGGER_PATH
+                    staticFiles.directory = SWAGGER_PATH
                     staticFiles.location = Location.CLASSPATH
                 }
             }
@@ -319,14 +325,14 @@ class JavalinApp {
             ApiBuilder.before { ctx -> ctx.throwContentTooLargeIfContentTooLarge(maxRequestSize) }
 
             if (hasSubmodules) {
-                endpoints.add("/swagger")
+                endpoints.add(SWAGGER_PATH)
                 // Add / if missing
-                ApiBuilder.before("/swagger") { ctx ->
+                ApiBuilder.before(SWAGGER_PATH) { ctx ->
                     if (!ctx.path().endsWith("/")) {
-                        ctx.redirect("/swagger/")
+                        ctx.redirect("$SWAGGER_PATH/")
                     }
                 }
-                addRoute("/openapi", "/swagger/openapi.json") { Routes.getOpenApi(it) }
+                addRoute("/openapi", "$SWAGGER_PATH/openapi.json") { Routes.getOpenApi(it) }
             }
 
             // Add custom js and custom css

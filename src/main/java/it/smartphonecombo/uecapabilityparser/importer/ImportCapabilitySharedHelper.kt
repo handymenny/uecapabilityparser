@@ -54,13 +54,13 @@ internal fun mergeComponentAndFeaturePerCC(
     ulFeature: List<IFeaturePerCC>?,
     bandDetails: IBandDetails?,
 ): IComponent {
-    if (component is ComponentLte) {
+    return if (component is ComponentLte) {
         val componentLte = component.copy()
 
         applyLteFeaturesPerCC(LinkDirection.DOWNLINK, componentLte, dlFeature, bandDetails?.modDL)
         applyLteFeaturesPerCC(LinkDirection.UPLINK, componentLte, ulFeature, bandDetails?.modUL)
 
-        return componentLte
+        componentLte
     } else {
         val componentNr = (component as ComponentNr).copy()
         val dlFeatureNr = dlFeature?.typedList<FeaturePerCCNr>()
@@ -70,7 +70,7 @@ internal fun mergeComponentAndFeaturePerCC(
         applyNrFeaturesPerCC(LinkDirection.DOWNLINK, componentNr, dlFeatureNr, bandNrDetails)
         applyNrFeaturesPerCC(LinkDirection.UPLINK, componentNr, ulFeatureNr, bandNrDetails)
 
-        return componentNr
+        componentNr
     }
 }
 
