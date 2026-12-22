@@ -767,6 +767,34 @@ internal class ServerModeMultiPartParseTest {
             listOf(File.createTempFile("empty-", ".pcap").apply { deleteOnExit() }.path),
         )
 
+    @Test
+    fun hexDumpWithoutSubTypes() =
+        assertStatus(
+            buildJsonArray {
+                addJsonObject {
+                    put("type", "H")
+                    putJsonArray("inputIndexes") { add(0) }
+                }
+            },
+            HttpStatus.BAD_REQUEST,
+            listOf("$inputPath/0xB0CD.txt"),
+        )
+
+    @Test
+    fun emptyRequestList() =
+        assertStatus(
+            buildJsonArray {},
+            HttpStatus.BAD_REQUEST,
+            listOf("$inputPath/0xB0CD.txt"),
+        )
+
+    @Test
+    fun missingRequests() =
+        JavalinTest.test(app) { _, client ->
+            val response = client.post(endpoint, "{}")
+            Assertions.assertEquals(HttpStatus.BAD_REQUEST.code, response.code)
+        }
+
     private fun assertInvalidIndex(index: Int) =
         assertStatus(
             buildJsonArray {

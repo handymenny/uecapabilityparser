@@ -144,6 +144,11 @@ class MultiParsing(
             require(indexes.all { it in files.indices }) { "Invalid input index" }
             // repeated indexes, in one entry or across entries, would parse a file more than once
             require(indexes.size == indexes.toSet().size) { "Repeated input index" }
+            require(
+                reqList.all { it.type != LogType.H || it.subTypes.size == it.inputIndexes.size },
+            ) {
+                "subTypes and inputIndexes must have the same size"
+            }
 
             val inputsList: MutableList<List<InputSource>> = mutableListWithCapacity(reqList.size)
             val typeList: MutableList<LogType> = mutableListWithCapacity(reqList.size)
