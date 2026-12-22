@@ -80,7 +80,13 @@ class LibraryIndex(outputCacheSize: Int?) {
         val filePath = "$libraryPath/output/$id.json"
         val text = IOUtils.getInputSource(filePath, compressed) ?: return null
         val res = Json.custom().decodeFromInputSource<Capabilities>(text)
-        if (outputCache.put(id, res, !cacheIfFull)) res.optimize()
+        // don't cache the output of an item that was replaced while reading it
+        val isCached =
+            synchronized(lock) {
+                val isCurrent = items[id] === indexLine
+                isCurrent && outputCache.put(id, res, !cacheIfFull)
+            }
+        if (isCached) res.optimize()
         return res
     }
 
