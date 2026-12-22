@@ -10,3 +10,12 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+  # Maintain base images of the Dockerfile
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    ignore:
+      # Changing the Java version is a manual decision
+      - dependency-name: "eclipse-temurin"
+        update-types: ["version-update:semver-major"]
