@@ -35,7 +35,7 @@ data class IndexLine(
     }
 
     companion object {
-        fun fromFile(outputFile: File, inputFiles: List<File>): IndexLine {
+        fun fromFile(outputFile: File, inputsById: Map<String, List<File>>): IndexLine {
             val compressed = outputFile.extension == "gz"
 
             val capTxt = outputFile.toInputSource(compressed)
@@ -43,8 +43,7 @@ data class IndexLine(
             // Drop any extension
             val id = outputFile.nameWithoutAnyExtension()
 
-            val inputs =
-                inputFiles.filter { it.name.startsWith(id) }.map(File::nameWithoutAnyExtension)
+            val inputs = inputsById[id].orEmpty().map(File::nameWithoutAnyExtension)
 
             val index = Json.custom().decodeFromInputSource<IndexLine>(capTxt)
             index.compressed = compressed

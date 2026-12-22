@@ -36,6 +36,7 @@ data class Capabilities(
 ) {
     @EncodeDefault(EncodeDefault.Mode.ALWAYS)
     @SerialName("id")
+    // Warning: don't change the UUID format, LibraryIndex relies on its 36 characters
     var id: String = UUID.randomUUID().toString()
 
     @Required
