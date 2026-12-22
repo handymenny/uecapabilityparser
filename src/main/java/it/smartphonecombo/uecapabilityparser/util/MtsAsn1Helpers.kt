@@ -1,12 +1,12 @@
 package it.smartphonecombo.uecapabilityparser.util
 
-import com.ericsson.mts.asn1.ASN1Converter
-import com.ericsson.mts.asn1.ASN1Lexer
-import com.ericsson.mts.asn1.ASN1Parser
-import com.ericsson.mts.asn1.ASN1Translator
-import com.ericsson.mts.asn1.KotlinJsonFormatWriter
-import com.ericsson.mts.asn1.PERTranslatorFactoryKT
-import com.ericsson.mts.asn1.converter.AbstractConverter
+import it.smartphonecombo.uecapabilityparser.asn1.ASN1Converter
+import it.smartphonecombo.uecapabilityparser.asn1.ASN1Lexer
+import it.smartphonecombo.uecapabilityparser.asn1.ASN1Parser
+import it.smartphonecombo.uecapabilityparser.asn1.ASN1Translator
+import it.smartphonecombo.uecapabilityparser.asn1.KotlinJsonFormatWriter
+import it.smartphonecombo.uecapabilityparser.asn1.PERTranslatorFactoryKT
+import it.smartphonecombo.uecapabilityparser.asn1.converter.AbstractConverter
 import it.smartphonecombo.uecapabilityparser.extension.decodeHex
 import it.smartphonecombo.uecapabilityparser.extension.getArrayAtPath
 import it.smartphonecombo.uecapabilityparser.extension.getObjectAtPath
