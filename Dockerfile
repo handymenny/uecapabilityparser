@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM gradle:9.9-jdk17-noble AS build
+FROM --platform=$BUILDPLATFORM gradle:9.9.4-jdk17-noble AS build
 
 COPY --chown=gradle:gradle . /home/gradle/
 WORKDIR /home/gradle/
@@ -11,7 +11,7 @@ RUN git config --global --add safe.directory "*" \
 RUN gradle build --no-daemon -x check
 
 
-FROM eclipse-temurin:21-jre-noble AS deploy
+FROM eclipse-temurin:21.0.13.1_2-jre-noble AS deploy
 
 ARG SCAT_VERSION=2.1.2
 ENV PYTHONDONTWRITEBYTECODE=1 \
