@@ -11,7 +11,7 @@ RUN git config --global --add safe.directory "*" \
 RUN gradle build --no-daemon -x check
 
 
-FROM eclipse-temurin:21.0.13.1_2-jre-noble AS deploy
+FROM eclipse-temurin:24.0.2_12-jre-noble AS deploy
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
