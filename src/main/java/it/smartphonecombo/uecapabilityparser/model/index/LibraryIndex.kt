@@ -78,8 +78,14 @@ class LibraryIndex(outputCacheSize: Int?) {
         val indexLine = find(id) ?: return null
         val compressed = indexLine.compressed
         val filePath = "$libraryPath/output/$id.json"
-        val text = IOUtils.getInputSource(filePath, compressed) ?: return null
-        val res = Json.custom().decodeFromInputSource<Capabilities>(text)
+        val res =
+            try {
+                val text = IOUtils.getInputSource(filePath, compressed) ?: return null
+                Json.custom().decodeFromInputSource<Capabilities>(text)
+            } catch (ex: Exception) {
+                // a damaged file is a server error, not a bad request
+                throw IllegalStateException("Cannot read the output of $id", ex)
+            }
         // don't cache the output of an item that was replaced while reading it
         val isCached =
             synchronized(lock) {
