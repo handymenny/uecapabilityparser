@@ -722,6 +722,60 @@ internal class ServerModeMultiPartParseTest {
         )
     }
 
+    @Test
+    fun indexRepeatedInEntry() =
+        assertStatus(
+            buildJsonArray {
+                addJsonObject {
+                    put("type", "Q")
+                    putJsonArray("inputIndexes") { repeat(3) { add(0) } }
+                }
+            },
+            HttpStatus.BAD_REQUEST,
+        )
+
+    @Test
+    fun indexUsedByTwoEntries() =
+        assertStatus(
+            buildJsonArray {
+                repeat(2) {
+                    addJsonObject {
+                        put("type", "Q")
+                        putJsonArray("inputIndexes") { add(0) }
+                    }
+                }
+            },
+            HttpStatus.BAD_REQUEST,
+        )
+
+    @Test fun indexOutOfRange() = assertInvalidIndex(1)
+
+    @Test fun negativeIndex() = assertInvalidIndex(-1)
+
+    private fun assertInvalidIndex(index: Int) =
+        assertStatus(
+            buildJsonArray {
+                addJsonObject {
+                    put("type", "Q")
+                    putJsonArray("inputIndexes") { add(index) }
+                }
+            },
+            HttpStatus.BAD_REQUEST,
+        )
+
+    private fun assertStatus(request: JsonElement, status: HttpStatus) =
+        JavalinTest.test(app) { _, client ->
+            val response =
+                client.request(
+                    multiPartRequest(
+                        client.origin + endpoint,
+                        request,
+                        listOf("$inputPath/0xB0CD.txt"),
+                    ),
+                )
+            Assertions.assertEquals(status.code, response.code)
+        }
+
     private fun javalinJsonTest(request: JsonElement, files: List<String>, oraclePath: String) =
         JavalinTest.test(app) { _, client ->
             val response =
