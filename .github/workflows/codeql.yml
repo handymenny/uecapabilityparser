@@ -10,7 +10,6 @@ jobs:
   analyze:
     name: Analyze
     runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'push' || !github.event.pull_request.draft }}
     permissions:
       actions: read
       contents: read
@@ -19,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: [ 'java' ]
+        language: [ 'java', 'actions' ]
 
     steps:
     - name: Checkout repository
@@ -28,15 +27,18 @@ jobs:
         persist-credentials: false
 
     - name: Edit kotlin version
+      if: matrix.language == 'java'
       run: sed -i 's/\(val kotlinVersion =\).*/\1 "2.4.21"/' build.gradle.kts
 
     - name: Setup jdk17
+      if: matrix.language == 'java'
       uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
       with:
         distribution: 'temurin'
         java-version: '17'
 
     - name: Setup gradle
+      if: matrix.language == 'java'
       uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       with:
         cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
@@ -50,6 +52,7 @@ jobs:
     # Autobuild attempts to build any compiled languages  (C/C++, C#, Go, or Java).
     # If this step fails, then you should remove it and run the build manually (see below)
     - name: Autobuild
+      if: matrix.language == 'java'
       uses: github/codeql-action/autobuild@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
 
     - name: Perform CodeQL Analysis
