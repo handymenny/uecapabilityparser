@@ -1,13 +1,13 @@
 package it.smartphonecombo.uecapabilityparser.util
 
-import com.ericsson.mts.asn1.KotlinJsonFormatWriter
-import com.ericsson.mts.asn1.converter.AbstractConverter
-import com.ericsson.mts.asn1.converter.ConverterAmarisoft
-import com.ericsson.mts.asn1.converter.ConverterNSG
-import com.ericsson.mts.asn1.converter.ConverterOsix
-import com.ericsson.mts.asn1.converter.ConverterQcat
-import com.ericsson.mts.asn1.converter.ConverterTems
-import com.ericsson.mts.asn1.converter.ConverterWireshark
+import it.smartphonecombo.uecapabilityparser.asn1.KotlinJsonFormatWriter
+import it.smartphonecombo.uecapabilityparser.asn1.converter.AbstractConverter
+import it.smartphonecombo.uecapabilityparser.asn1.converter.ConverterAmarisoft
+import it.smartphonecombo.uecapabilityparser.asn1.converter.ConverterNSG
+import it.smartphonecombo.uecapabilityparser.asn1.converter.ConverterOsix
+import it.smartphonecombo.uecapabilityparser.asn1.converter.ConverterQcat
+import it.smartphonecombo.uecapabilityparser.asn1.converter.ConverterTems
+import it.smartphonecombo.uecapabilityparser.asn1.converter.ConverterWireshark
 import it.smartphonecombo.uecapabilityparser.extension.indexOf
 import it.smartphonecombo.uecapabilityparser.io.InputSource
 import it.smartphonecombo.uecapabilityparser.io.SequenceInputSource

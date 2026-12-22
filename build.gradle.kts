@@ -33,7 +33,7 @@ val tstypesImplementation: Configuration by configurations.getting {
 }
 
 dependencies {
-    val mtsAsn1Version = "5bd77b9"
+    val asn1Version = "6d80b84"
     val javalinVersion = "7.3.0"
     val coroutinesVersion = "1.11.0"
     val kotlinxSerializationVer = "1.13.0"
@@ -41,10 +41,9 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutinesVersion")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:$kotlinxSerializationVer")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-protobuf:$kotlinxSerializationVer")
-    implementation("com.github.handymenny.mts-asn1:mts-asn1-converter:$mtsAsn1Version")
-    implementation("com.github.handymenny.mts-asn1:mts-asn1-per:$mtsAsn1Version")
-    implementation("com.github.handymenny.mts-asn1:mts-asn1-kotlin-per:$mtsAsn1Version")
-    implementation("com.github.handymenny.mts-asn1:mts-asn1-kotlinx-json:$mtsAsn1Version")
+    implementation("com.github.handymenny.uecapabilityparser-asn1:converter:$asn1Version")
+    implementation("com.github.handymenny.uecapabilityparser-asn1:per:$asn1Version")
+    implementation("com.github.handymenny.uecapabilityparser-asn1:json:$asn1Version")
     implementation("org.slf4j:slf4j-nop:2.0.20")
     implementation("com.github.ajalt.clikt:clikt:5.2.1")
     implementation("io.javalin:javalin:$javalinVersion")
