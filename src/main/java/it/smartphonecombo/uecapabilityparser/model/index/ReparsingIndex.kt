@@ -1,6 +1,8 @@
 package it.smartphonecombo.uecapabilityparser.model.index
 
 import it.smartphonecombo.uecapabilityparser.extension.custom
+import it.smartphonecombo.uecapabilityparser.io.IOUtils
+import it.smartphonecombo.uecapabilityparser.io.IOUtils.echoSafe
 import it.smartphonecombo.uecapabilityparser.util.Config
 import java.io.File
 import java.time.Instant
@@ -27,14 +29,11 @@ class ReparsingIndex {
     fun store(path: String) {
         try {
             val list = getAll().sortedBy { it.id }
-            File(path).bufferedWriter().use { out ->
-                list.forEach {
-                    val str = Json.custom().encodeToString(it)
-                    out.write(str)
-                    out.write("\n")
-                }
-            }
-        } catch (_: Exception) {}
+            val text = list.joinToString("") { Json.custom().encodeToString(it) + "\n" }
+            IOUtils.outputFile(text.toByteArray(), path, false)
+        } catch (ex: Exception) {
+            echoSafe("Error ${ex.message}", true)
+        }
     }
 
     companion object {

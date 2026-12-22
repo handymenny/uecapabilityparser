@@ -129,6 +129,10 @@ class LibraryIndex(outputCacheSize: Int?) {
         }
     }
 
+    /** List the files of [dir], skipping the leftovers of interrupted writes */
+    private fun listCompleteFiles(dir: String) =
+        File(dir).listFiles()?.filterNot { it.extension == "part" } ?: emptyList()
+
     suspend fun populateIndexAsync(path: String) {
         val outputDir = "$path/output"
         val inputDir = "$path/input"
@@ -138,9 +142,9 @@ class LibraryIndex(outputCacheSize: Int?) {
         // Create directories if they don't exist
         arrayOf(outputDir, inputDir, multiDir).forEach { createDirectories(it) }
         // Read all files
-        val inputFiles = File(inputDir).listFiles()?.sorted() ?: emptyList()
-        val outputFiles = File(outputDir).listFiles()?.toList() ?: emptyList()
-        val multiFiles = File(multiDir).listFiles()?.toList() ?: emptyList()
+        val inputFiles = listCompleteFiles(inputDir).sorted()
+        val outputFiles = listCompleteFiles(outputDir)
+        val multiFiles = listCompleteFiles(multiDir)
 
         val jobs = mutableListOf<Job>()
 
