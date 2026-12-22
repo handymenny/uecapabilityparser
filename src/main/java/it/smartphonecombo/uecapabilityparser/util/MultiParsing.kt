@@ -117,7 +117,8 @@ class MultiParsing(
         val multiDir = "$path/multi"
         val outputPath = "$multiDir/$id.json"
 
-        val indexLines = parsingList.map { it.store(libraryIndex, path, compression) }
+        // items are added to the index only when everything is written
+        val indexLines = parsingList.map { it.store(path, compression) }
         val indexLineIds = indexLines.map(IndexLine::id)
         val multiIndexLine =
             MultiIndexLine(
@@ -130,6 +131,7 @@ class MultiParsing(
 
         val encodedString = Json.custom().encodeToString(multiIndexLine)
         IOUtils.outputFile(encodedString.toByteArray(), outputPath, compression)
+        indexLines.forEach { libraryIndex.putLine(it) }
         libraryIndex.putMultiLine(multiIndexLine)
 
         return multiIndexLine

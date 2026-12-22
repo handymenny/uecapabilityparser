@@ -21,6 +21,7 @@ import kotlin.io.path.name
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.BeforeEach
@@ -141,6 +142,37 @@ internal class ServerModeReparseTest {
             "$tmpStorePath/withIndex",
         )
     }
+
+    @Test
+    fun reparseKeepsFilesIfTempWriteFails() {
+        assertReparseKeepsFiles { store -> File("$store/temp").writeText("") }
+    }
+
+    @Test
+    fun reparseKeepsFilesIfReplaceFails() {
+        assertReparseKeepsFiles("--compression") { store ->
+            // a non-empty directory can't be replaced, inputs are already moved at this point
+            uncompressedFiles("$store/output").forEach { File("$it.gz/blocker").mkdirs() }
+        }
+    }
+
+    /** Reparse a store after [breakStore], then check that its uncompressed files are unchanged */
+    private fun assertReparseKeepsFiles(vararg extraArgs: String, breakStore: (String) -> Unit) {
+        val store = "$tmpStorePath/good"
+        val files = uncompressedFiles("$store/input") + uncompressedFiles("$store/output")
+        val contents = files.map { it.readBytes() }
+        breakStore(store)
+
+        Main.main(arrayOf("server", "-p", "0", "--store", store, "--reparse", "force", *extraArgs))
+        dispatcher.scheduler.advanceUntilIdle()
+
+        files.zip(contents).forEach { (file, content) ->
+            assertArrayEquals(content, file.readBytes())
+        }
+    }
+
+    private fun uncompressedFiles(dir: String) =
+        File(dir).listFiles()!!.filter { it.extension != "gz" }
 
     fun test(args: Array<String>, oraclePath: String, storePath: String) {
         Main.main(args)

@@ -80,7 +80,13 @@ class LibraryIndex(outputCacheSize: Int?) {
         val filePath = "$libraryPath/output/$id.json"
         val text = IOUtils.getInputSource(filePath, compressed) ?: return null
         val res = Json.custom().decodeFromInputSource<Capabilities>(text)
-        if (outputCache.put(id, res, !cacheIfFull)) res.optimize()
+        // don't cache the output of an item that was replaced while reading it
+        val isCached =
+            synchronized(lock) {
+                val isCurrent = items[id] === indexLine
+                isCurrent && outputCache.put(id, res, !cacheIfFull)
+            }
+        if (isCached) res.optimize()
         return res
     }
 
@@ -129,6 +135,10 @@ class LibraryIndex(outputCacheSize: Int?) {
         }
     }
 
+    /** List the files of [dir], skipping the leftovers of interrupted writes */
+    private fun listCompleteFiles(dir: String) =
+        File(dir).listFiles()?.filterNot { it.extension == "part" } ?: emptyList()
+
     suspend fun populateIndexAsync(path: String) {
         val outputDir = "$path/output"
         val inputDir = "$path/input"
@@ -138,9 +148,9 @@ class LibraryIndex(outputCacheSize: Int?) {
         // Create directories if they don't exist
         arrayOf(outputDir, inputDir, multiDir).forEach { createDirectories(it) }
         // Read all files
-        val inputFiles = File(inputDir).listFiles()?.sorted() ?: emptyList()
-        val outputFiles = File(outputDir).listFiles()?.toList() ?: emptyList()
-        val multiFiles = File(multiDir).listFiles()?.toList() ?: emptyList()
+        val inputFiles = listCompleteFiles(inputDir).sorted()
+        val outputFiles = listCompleteFiles(outputDir)
+        val multiFiles = listCompleteFiles(multiDir)
 
         val jobs = mutableListOf<Job>()
 

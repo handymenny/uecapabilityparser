@@ -186,8 +186,9 @@ class JavalinApp {
 
             oldCapabilities = Json.custom().decodeFromInputSource<Capabilities>(capText)
             val inputMap =
-                indexLine.inputs.mapNotNull {
+                indexLine.inputs.map {
                     IOUtils.getInputSource("$store/input/$it", oldCapCompressed)
+                        ?: throw FileNotFoundException("/input/$it not found")
                 }
 
             val request =
@@ -227,25 +228,29 @@ class JavalinApp {
         }
 
         try {
-            // store in temp
-            parsingResult.store(index, "$store/temp", compression)
+            // store in temp, the index is updated only when the files are replaced
+            val newIndex = parsingResult.store("$store/temp", compression)
+            val oldFiles = indexLine.inputs.map { "/input/$it" } + capPath
+            val newFiles = newIndex.inputs.map { "/input/$it" } + capPath
 
-            val newIndex = index.find(oldCapabilities.id)!!
+            // Copy old -> bak
+            oldFiles.forEach { IOUtils.copy("$store$it", "$store/backup$it", oldCapCompressed) }
 
-            // Move old -> bak
-            IOUtils.move("$store$capPath", "$store/backup$capPath", oldCapCompressed)
-            indexLine.inputs.forEach { input ->
-                IOUtils.move("$store/input/$input", "$store/backup/input/$input", oldCapCompressed)
-            }
+            // Move tmp -> store, the output is the last one
+            newFiles.forEach { IOUtils.move("$store/temp$it", "$store$it", compression) }
+            index.putLine(newIndex)
 
-            // Move tmp -> store
-            IOUtils.move("$store/temp$capPath", "$store$capPath", compression)
-            newIndex.inputs.forEach { input ->
-                IOUtils.move("$store/temp/input/$input", "$store/input/$input", compression)
+            // With a different compression the old files aren't replaced by the new ones
+            if (oldCapCompressed != compression) {
+                val extension = if (oldCapCompressed) ".gz" else ""
+                oldFiles.forEach { File("$store$it$extension").delete() }
             }
         } catch (ex: Exception) {
             echoSafe("Error storing reparsed ${indexLine.id}:\t${ex.message}", true)
-            index.reparsingIndex.put(ReparsingIndexLine(id, error = ex.message))
+            // keep the old parser version, so that "auto" retries this item
+            index.reparsingIndex.put(
+                ReparsingIndexLine(id, parserVersion = indexLine.parserVersion, error = ex.message),
+            )
         }
     }
 
