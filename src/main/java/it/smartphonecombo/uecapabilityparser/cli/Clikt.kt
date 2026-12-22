@@ -257,6 +257,9 @@ object Server : CliktCommand(name = "server") {
 
     private val store by StoreOptions().cooccurring()
 
+    private val corsOrigins by
+        option("--cors-origin", metavar = "ORIGIN", help = HelpMessage.CORS_ORIGIN).multiple()
+
     private val maxRequestSize by
         option("-m", "--max-request-size", metavar = "Bytes", help = HelpMessage.MAX_REQUEST_SIZE)
             .long()
@@ -298,6 +301,7 @@ object Server : CliktCommand(name = "server") {
         Config["scatTimeout"] = scatTimeout.toString()
         Config["customCss"] = customCss?.path ?: ""
         Config["customJs"] = customJs?.path ?: ""
+        Config["corsOrigins"] = corsOrigins.joinToString(",")
 
         // Process store
         store?.let {
@@ -312,6 +316,7 @@ object Server : CliktCommand(name = "server") {
         val serverPort = ServerMode.run(port)
 
         echo(buildServerStartMessage(serverPort))
+        if (corsOrigins.isNotEmpty()) echo(HelpMessage.CORS_WARNING)
     }
 
     private fun buildServerStartMessage(serverPort: Int): String {

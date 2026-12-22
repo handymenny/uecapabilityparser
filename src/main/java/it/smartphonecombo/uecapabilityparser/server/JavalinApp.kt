@@ -5,6 +5,7 @@ import io.javalin.apibuilder.ApiBuilder
 import io.javalin.apibuilder.EndpointGroup
 import io.javalin.compression.CompressionStrategy
 import io.javalin.compression.Gzip
+import io.javalin.config.JavalinConfig
 import io.javalin.config.SizeUnit
 import io.javalin.http.ContentType
 import io.javalin.http.Handler
@@ -48,6 +49,7 @@ class JavalinApp {
     private val compression = Config["compression"] == "true"
     private val maxOutputCache = Config.getOrDefault("cache", "0").toInt().takeIf { it >= 0 }
     private val store = Config["store"]
+    private val corsOrigins = Config["corsOrigins"].orEmpty().split(",").filter(String::isNotEmpty)
     private val index = LibraryIndex(maxOutputCache)
     private var storeInitialized = false
 
@@ -65,7 +67,7 @@ class JavalinApp {
             config.router.treatMultipleSlashesAsSingleSlash = true
             config.routes.apiBuilder(buildRoutes(store, index, compression))
             config.jsonMapper(CustomJsonMapper)
-            config.bundledPlugins.enableCors { cors -> cors.addRule { it.anyHost() } }
+            configureCors(config)
 
             if (hasSubmodules) {
                 config.staticFiles.add("/web", Location.CLASSPATH)
@@ -100,6 +102,25 @@ class JavalinApp {
         }
 
         return server
+    }
+
+    private fun configureCors(config: JavalinConfig) {
+        config.bundledPlugins.enableCors { cors ->
+            cors.addRule { rule ->
+                if (corsOrigins.isEmpty()) {
+                    rule.anyHost()
+                } else {
+                    rule.allowHost(corsOrigins.first(), *corsOrigins.drop(1).toTypedArray())
+                }
+            }
+        }
+
+        // Javalin's CORS plugin only sets the status for a disallowed origin
+        if (corsOrigins.isNotEmpty()) {
+            config.routes.beforeMatched {
+                if (it.status() == HttpStatus.BAD_REQUEST) it.skipRemainingHandlers()
+            }
+        }
     }
 
     private suspend fun initializeStore(store: String) {
