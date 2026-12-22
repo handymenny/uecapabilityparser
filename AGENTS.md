@@ -19,7 +19,7 @@ This Kotlin/JVM application provides CLI and HTTP interfaces over shared parsing
 
 ## Build, test, and lint
 
-- Prerequisites: JDK 17 and Kotlin 2.3.20; Gradle uses the Java 17 toolchain.
+- Required toolchain: check `build.gradle.kts` for the Kotlin version (`kotlin("jvm")` plugin) and the JDK version (`jvmToolchain(...)`). That exact JDK version must be installed; a newer one does not satisfy the build.
 - Build: `./gradlew build`
 - Build the runnable fat JAR: `./gradlew shadowJar`
 - Run the full test suite: `./gradlew test`
@@ -29,8 +29,11 @@ This Kotlin/JVM application provides CLI and HTTP interfaces over shared parsing
 - Check formatting: `./gradlew spotlessCheck`
 - Apply formatting: `./gradlew spotlessApply`
 - TypeScript declaration generation is not needed for normal development. CI runs `./gradlew genTsTypes` only when preparing release artifacts.
-- Git submodules are not required for normal development; do not initialize, update, or modify them unless the task explicitly requires it.
+- Git submodules (web UI and Swagger) are not required for normal development; do not initialize, update, or modify them unless the task requires it.
+- The full test suite and release-like packaging do require them: run `git submodule update --init --recursive` first. Without them, tests such as `ServerModeOthersTest` fail and the fat JAR lacks the web UI and Swagger.
 - Docker is not required for normal development.
+- Some first-party dependencies (`mts-asn1`, `pkts`) are served from `jitpack.io`; the environment must allow access to it.
+- If Maven Central fails (for example HTTP 429), propose a temporary mirror, configured outside the repository; do not change the build's repository configuration.
 - Tests use JUnit Platform and produce a Kover XML report at `build/reports/kover/report.xml`. Some tests need external tools. CI installs `tshark` and `scat`; dependent tests skip when the required tool is unavailable.
 
 ## Repository conventions
@@ -82,6 +85,13 @@ This Kotlin/JVM application provides CLI and HTTP interfaces over shared parsing
 - For local or development builds, retain the existing `staging` version behavior; do not treat it as a release version.
 - When changing version metadata, update only the build or release metadata required for that purpose; do not alter serialized API output or compatibility metadata.
 - Do not modify release workflows, Docker tags, publication configuration, or version substitution logic unless the task explicitly requires it.
+
+## Git workflow
+
+- Name branches for pull requests descriptively after the change, for example `fix-uecapability-band-parsing`. Do not use generic names.
+- Author commits with the developer's configured git identity.
+- Do not add `Co-authored-by` trailers or AI attribution lines to commit messages.
+- Each commit message needs a subject line and a short body explaining why the change was made.
 
 ## Pull-request requirements
 
