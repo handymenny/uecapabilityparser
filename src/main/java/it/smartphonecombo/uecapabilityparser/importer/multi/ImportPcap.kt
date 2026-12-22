@@ -20,7 +20,13 @@ object ImportPcap : ImportMultiCapabilities {
 
     fun parse(input: InputSource, srcName: String): MultiParsing? {
         val inputStream = input.inputStream()
-        val pcapStream = Pcap.openStream(inputStream)
+        val pcapStream =
+            try {
+                Pcap.openStream(inputStream)
+            } catch (ex: Exception) {
+                inputStream.close()
+                throw IllegalArgumentException(ex)
+            }
 
         var result: MultiParsing? = null
 
