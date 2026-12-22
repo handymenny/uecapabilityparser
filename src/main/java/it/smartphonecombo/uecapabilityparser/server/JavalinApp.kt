@@ -11,10 +11,14 @@ import io.javalin.http.Handler
 import io.javalin.http.HttpStatus
 import io.javalin.http.staticfiles.Location
 import it.smartphonecombo.uecapabilityparser.extension.badRequest
+import it.smartphonecombo.uecapabilityparser.extension.copyTo
 import it.smartphonecombo.uecapabilityparser.extension.custom
 import it.smartphonecombo.uecapabilityparser.extension.decodeFromInputSource
+import it.smartphonecombo.uecapabilityparser.extension.deleteIgnoreException
 import it.smartphonecombo.uecapabilityparser.extension.hasRat
 import it.smartphonecombo.uecapabilityparser.extension.internalError
+import it.smartphonecombo.uecapabilityparser.extension.moveTo
+import it.smartphonecombo.uecapabilityparser.extension.replaceAtomically
 import it.smartphonecombo.uecapabilityparser.extension.throwContentTooLargeIfContentTooLarge
 import it.smartphonecombo.uecapabilityparser.extension.toInputSource
 import it.smartphonecombo.uecapabilityparser.io.Custom
@@ -186,8 +190,9 @@ class JavalinApp {
 
             oldCapabilities = Json.custom().decodeFromInputSource<Capabilities>(capText)
             val inputMap =
-                indexLine.inputs.mapNotNull {
+                indexLine.inputs.map {
                     IOUtils.getInputSource("$store/input/$it", oldCapCompressed)
+                        ?: throw FileNotFoundException("/input/$it not found")
                 }
 
             val request =
@@ -214,9 +219,10 @@ class JavalinApp {
             val capChanged = oldCapabilities != newCapabilities
             if (capChanged) echoSafe("Capabilities $id changed")
 
-            index.reparsingIndex.put(ReparsingIndexLine(id))
-
-            if (!force && !capChanged) return // skip storage
+            if (!force && !capChanged) { // skip storage
+                index.reparsingIndex.put(ReparsingIndexLine(id))
+                return
+            }
 
             // restore newProcessingTime
             newProcessingTime?.let { newCapabilities.setMetadata("processingTime", it) }
@@ -227,25 +233,52 @@ class JavalinApp {
         }
 
         try {
-            // store in temp
-            val newIndex = parsingResult.store("$store/temp", compression)
-
-            // Move old -> bak
-            IOUtils.move("$store$capPath", "$store/backup$capPath", oldCapCompressed)
-            indexLine.inputs.forEach { input ->
-                IOUtils.move("$store/input/$input", "$store/backup/input/$input", oldCapCompressed)
-            }
-
-            // Move tmp -> store
-            IOUtils.move("$store/temp$capPath", "$store$capPath", compression)
-            newIndex.inputs.forEach { input ->
-                IOUtils.move("$store/temp/input/$input", "$store/input/$input", compression)
-            }
-            index.putLine(newIndex)
+            replaceItem(indexLine, parsingResult, index, store, compression)
+            index.reparsingIndex.put(ReparsingIndexLine(id))
         } catch (ex: Exception) {
-            echoSafe("Error storing reparsed ${indexLine.id}:\t${ex.message}", true)
-            index.reparsingIndex.put(ReparsingIndexLine(id, error = ex.message))
+            echoSafe("Error storing reparsed $id:\t${ex.message}", true)
+            // keep the old parser version, so that "auto" retries this item
+            index.reparsingIndex.put(
+                ReparsingIndexLine(id, parserVersion = indexLine.parserVersion, error = ex.message),
+            )
         }
+    }
+
+    /**
+     * Replace the stored files of [oldLine] with the ones of [parsing], keeping a copy of the old
+     * ones in the backup directory.
+     */
+    private fun replaceItem(
+        oldLine: IndexLine,
+        parsing: Parsing,
+        index: LibraryIndex,
+        store: String,
+        compression: Boolean,
+    ) {
+        val newLine = parsing.store("$store/temp", compression)
+        val tempFiles = newLine.files("$store/temp")
+        val oldFiles = oldLine.files(store)
+        val newFiles = newLine.files(store)
+
+        try {
+            oldFiles.zip(oldLine.files("$store/backup")).forEach { (old, backup) ->
+                backup.replaceAtomically { old.copyTo(it.path) }
+            }
+
+            // the output is the last file, so it's replaced only after all inputs
+            tempFiles.zip(newFiles).forEach { (temp, new) ->
+                new.replaceAtomically { temp.moveTo(it.path) }
+            }
+        } catch (ex: Exception) {
+            // remove the files that didn't replace an old one, e.g. if compression changed
+            (newFiles - oldFiles.toSet()).forEach { it.delete() }
+            throw ex
+        } finally {
+            tempFiles.forEach { it.delete() }
+        }
+
+        index.putLine(newLine)
+        (oldFiles - newFiles.toSet()).forEach { it.deleteIgnoreException() }
     }
 
     private fun guessRats(capabilities: Capabilities, inputsLength: Int): List<Rat> {
