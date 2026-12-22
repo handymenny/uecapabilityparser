@@ -1,0 +1,13 @@
+# scat, the external tool used to parse QMDL, DLF, HDF and SDM logs.
+# Single source for the versions: used by the CI tests and the Docker image,
+# and updated by Dependabot. Not needed to build the project.
+signalcat==2.1.2
+
+# Dependencies of scat
+bitarray==3.13.0
+bitstring==4.4.0
+packaging==26.4
+pyserial==3.5
+pyusb==1.3.1
+tibs==0.5.7
+zstandard==0.26.0
