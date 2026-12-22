@@ -268,6 +268,8 @@ class JavalinApp {
             }
         } catch (ex: Exception) {
             echoSafe("Error storing reparsed ${indexLine.id}:\t${ex.message}", true)
+            // only this item's files, other items are reparsed in parallel
+            File("$store/temp").walk().filter { it.name.startsWith(id) }.forEach { it.delete() }
             // keep the old parser version, so that "auto" retries this item
             index.reparsingIndex.put(
                 ReparsingIndexLine(id, parserVersion = indexLine.parserVersion, error = ex.message),
