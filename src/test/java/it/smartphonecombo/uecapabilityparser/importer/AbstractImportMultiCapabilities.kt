@@ -29,7 +29,7 @@ abstract class AbstractImportMultiCapabilities(
                 parser.parse(input, logType)
             }
 
-        val actual = multi?.parsingList?.map { it.capabilities }!!
+        val actual = multi.parsingList.map { it.capabilities }
 
         if (RECREATE_ORACLES) recreateCapabilitiesListOracles(oraclePath, actual)
 

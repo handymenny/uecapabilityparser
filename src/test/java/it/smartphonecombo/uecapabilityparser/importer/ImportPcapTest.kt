@@ -152,7 +152,7 @@ internal class ImportPcapTest :
     }
 
     private fun combos(bytes: ByteArray) =
-        ImportPcap.parse(bytes.toInputSource())!!.parsingList.map {
+        ImportPcap.parse(bytes.toInputSource()).parsingList.map {
             val capabilities = it.capabilities
             Triple(capabilities.lteCombos, capabilities.enDcCombos, capabilities.nrCombos)
         }

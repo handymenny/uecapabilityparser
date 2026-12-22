@@ -20,10 +20,9 @@ private const val DEFAULT_TIMEOUT_SECONDS = 300L
 
 object ImportScat : ImportMultiCapabilities {
 
-    override fun parse(input: InputSource): MultiParsing? = parse(input, LogType.QMDL)
+    override fun parse(input: InputSource): MultiParsing = parse(input, LogType.QMDL)
 
-    fun parse(input: InputSource, type: LogType): MultiParsing? {
-        var result: MultiParsing? = null
+    fun parse(input: InputSource, type: LogType): MultiParsing {
         var tempLogFile: File? = null
         var tempPcapFile: File? = null
         var process: Process? = null
@@ -70,23 +69,18 @@ object ImportScat : ImportMultiCapabilities {
 
             // also read what scat wrote before failing or being stopped
             val pcapInput = tempPcapFile.toInputSource()
-            try {
-                result = ImportPcap.parse(pcapInput, type.name)
-            } catch (ex: IllegalArgumentException) {
-                if (!timedOut) throw ex
-            }
+            val result = runCatching { ImportPcap.parse(pcapInput, type.name) }
 
             // the input may be fine if scat didn't have the time to write it
-            if (timedOut && result?.parsingList.isNullOrEmpty()) {
+            if (timedOut && result.getOrNull()?.parsingList.isNullOrEmpty()) {
                 throw TimeoutException("scat didn't exit within $timeout seconds")
             }
+            return result.getOrThrow()
         } finally {
             // scat must have exited before its files are deleted
             process?.let { killIfAlive(it) }
             cleanup(tempLogFile, tempPcapFile)
         }
-
-        return result
     }
 
     private fun killIfAlive(process: Process) {

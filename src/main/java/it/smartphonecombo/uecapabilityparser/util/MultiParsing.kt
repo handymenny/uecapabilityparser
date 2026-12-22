@@ -62,10 +62,8 @@ class MultiParsing(
                         LogType.NSG -> ImportNsgJson.parse(inputs.first())
                         else -> ImportScat.parse(inputs.first(), type)
                     }
-                if (subMultiParsing != null) {
-                    subMultiParsing.description = description
-                    subMultiParsingList.add(subMultiParsing)
-                }
+                subMultiParsing.description = description
+                subMultiParsingList.add(subMultiParsing)
                 continue
             }
 

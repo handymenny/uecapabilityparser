@@ -17,9 +17,9 @@ import kotlin.math.absoluteValue
 object ImportPcap : ImportMultiCapabilities {
     private val validRats = arrayOf(Rat.EUTRA, Rat.EUTRA_NR, Rat.NR)
 
-    override fun parse(input: InputSource): MultiParsing? = parse(input, "PCAP")
+    override fun parse(input: InputSource): MultiParsing = parse(input, "PCAP")
 
-    fun parse(input: InputSource, srcName: String): MultiParsing? {
+    fun parse(input: InputSource, srcName: String): MultiParsing {
         val inputStream = input.inputStream()
         val pcapStream =
             try {
@@ -28,8 +28,6 @@ object ImportPcap : ImportMultiCapabilities {
                 inputStream.close()
                 throw IllegalArgumentException(ex)
             }
-
-        var result: MultiParsing? = null
 
         try {
             val ueCapabilities = mutableListOf<UeCapInfo>()
@@ -133,7 +131,7 @@ object ImportPcap : ImportMultiCapabilities {
                     }
                 }
 
-            result =
+            val result =
                 MultiParsing(
                     inputsList,
                     typeList,
@@ -146,10 +144,10 @@ object ImportPcap : ImportMultiCapabilities {
             if (result.parsingList.isEmpty() && (error != null || inputsList.isNotEmpty())) {
                 throw IllegalArgumentException("No capabilities readable in $srcName", error)
             }
+            return result
         } finally {
             inputStream.close()
         }
-        return result
     }
 
     /** Errors are reported and don't discard the packets that can be read */

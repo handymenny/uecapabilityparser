@@ -8,5 +8,5 @@ sealed interface ImportMultiCapabilities {
     val debug
         get() = Config.getOrDefault("debug", "false").toBoolean()
 
-    fun parse(input: InputSource): MultiParsing?
+    fun parse(input: InputSource): MultiParsing
 }
