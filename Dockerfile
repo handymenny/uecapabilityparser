@@ -13,7 +13,6 @@ RUN gradle build --no-daemon -x check
 
 FROM eclipse-temurin:21.0.13.1_2-jre-noble AS deploy
 
-ARG SCAT_VERSION=2.1.2
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH="${PATH}:/scat/bin"
@@ -27,8 +26,9 @@ RUN groupadd -r -g 2000 java && useradd -m -d /home/java/ -s /bin/bash -u 2000 -
 COPY --from=build /home/gradle/build/libs/*-all.jar /app/uecapabilityparser.jar
 
 # Install scat
+COPY requirements-scat.txt /tmp/
 RUN python3 -m venv /scat \
-    && /scat/bin/python -m pip install --no-cache-dir signalcat==${SCAT_VERSION}
+    && /scat/bin/python -m pip install --no-cache-dir -r /tmp/requirements-scat.txt
 
 USER java
 WORKDIR /home/java

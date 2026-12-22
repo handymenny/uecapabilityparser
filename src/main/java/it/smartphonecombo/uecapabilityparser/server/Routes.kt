@@ -34,10 +34,13 @@ object Routes {
     }
 
     fun parseMultiPart(ctx: Context, store: String?, index: LibraryIndex, compression: Boolean) {
-        val requestsStr = ctx.formParam("requests")!!
+        val requestsStr =
+            ctx.formParam("requests") ?: throw IllegalArgumentException("Missing requests")
         val requestsJson = Json.custom().decodeFromString<List<RequestMultiPart>>(requestsStr)
         val files = ctx.uploadedFiles()
-        val parsed = MultiParsing.fromRequest(requestsJson, files)!!
+        val parsed =
+            MultiParsing.fromRequest(requestsJson, files)
+                ?: throw IllegalArgumentException("No input to parse")
         ctx.json(parsed.getMultiCapabilities())
         if (store != null) parsed.store(index, store, compression)
     }

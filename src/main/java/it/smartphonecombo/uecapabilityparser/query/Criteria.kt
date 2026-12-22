@@ -50,10 +50,10 @@ data class CriteriaString(
         if (field.isEmpty()) return evaluateEmpty(comparator)
 
         return when (comparator) {
-            Comparator.EQUALS -> field.equals(value!!, ignoreCase = true)
-            Comparator.NOT_EQUALS -> !field.equals(value!!, ignoreCase = true)
-            Comparator.CONTAINS -> field.contains(value!!, ignoreCase = true)
-            Comparator.NOT_CONTAINS -> !field.contains(value!!, ignoreCase = true)
+            Comparator.EQUALS -> field.equals(requireValue(value), ignoreCase = true)
+            Comparator.NOT_EQUALS -> !field.equals(requireValue(value), ignoreCase = true)
+            Comparator.CONTAINS -> field.contains(requireValue(value), ignoreCase = true)
+            Comparator.NOT_CONTAINS -> !field.contains(requireValue(value), ignoreCase = true)
             Comparator.IS_EMPTY -> false
             Comparator.IS_NOT_EMPTY -> true
             else -> throw IllegalArgumentException()
@@ -99,9 +99,9 @@ data class CriteriaBands(
         if (field.isEmpty()) return evaluateEmpty(comparator)
 
         return when (comparator) {
-            Comparator.HAS_ANY -> value!!.any { it.matchesAny(field) }
-            Comparator.HAS_ALL -> value!!.all { it.matchesAny(field) }
-            Comparator.HAS_NONE -> value!!.none { it.matchesAny(field) }
+            Comparator.HAS_ANY -> requireValue(value).any { it.matchesAny(field) }
+            Comparator.HAS_ALL -> requireValue(value).all { it.matchesAny(field) }
+            Comparator.HAS_NONE -> requireValue(value).none { it.matchesAny(field) }
             Comparator.IS_EMPTY -> false
             Comparator.IS_NOT_EMPTY -> true
             else -> throw IllegalArgumentException()
@@ -122,9 +122,12 @@ data class CriteriaCombos(
         if (fieldList.isEmpty()) return evaluateEmpty(comparator)
 
         return when (comparator) {
-            Comparator.HAS_ANY -> value!!.any { criteria -> criteria.matchesAny(fieldList) }
-            Comparator.HAS_ALL -> value!!.all { criteria -> criteria.matchesAny(fieldList) }
-            Comparator.HAS_NONE -> value!!.none { criteria -> criteria.matchesAny(fieldList) }
+            Comparator.HAS_ANY ->
+                requireValue(value).any { criteria -> criteria.matchesAny(fieldList) }
+            Comparator.HAS_ALL ->
+                requireValue(value).all { criteria -> criteria.matchesAny(fieldList) }
+            Comparator.HAS_NONE ->
+                requireValue(value).none { criteria -> criteria.matchesAny(fieldList) }
             Comparator.IS_EMPTY -> false
             Comparator.IS_NOT_EMPTY -> true
             else -> throw IllegalArgumentException()
@@ -132,7 +135,10 @@ data class CriteriaCombos(
     }
 }
 
-// Helper
+// Helpers
+private fun <T : Any> requireValue(value: T?): T =
+    requireNotNull(value) { "Missing criteria value" }
+
 private fun evaluateEmpty(comparator: Comparator): Boolean =
     when (comparator) {
         Comparator.IS_EMPTY -> true
