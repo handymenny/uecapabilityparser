@@ -139,6 +139,12 @@ class MultiParsing(
 
     companion object {
         fun fromRequest(reqList: List<RequestMultiPart>, files: List<UploadedFile>): MultiParsing? {
+            val indexes = reqList.flatMap { it.inputIndexes }
+            // invalid indexes: negative or not matching an uploaded file
+            require(indexes.all { it in files.indices }) { "Invalid input index" }
+            // repeated indexes, in one entry or across entries, would parse a file more than once
+            require(indexes.size == indexes.toSet().size) { "Repeated input index" }
+
             val inputsList: MutableList<List<InputSource>> = mutableListWithCapacity(reqList.size)
             val typeList: MutableList<LogType> = mutableListWithCapacity(reqList.size)
             val subTypesList: MutableList<List<String>> = mutableListWithCapacity(reqList.size)
