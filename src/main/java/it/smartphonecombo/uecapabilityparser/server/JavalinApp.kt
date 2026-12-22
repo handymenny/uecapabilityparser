@@ -228,9 +228,7 @@ class JavalinApp {
 
         try {
             // store in temp
-            parsingResult.store(index, "$store/temp", compression)
-
-            val newIndex = index.find(oldCapabilities.id)!!
+            val newIndex = parsingResult.store("$store/temp", compression)
 
             // Move old -> bak
             IOUtils.move("$store$capPath", "$store/backup$capPath", oldCapCompressed)
@@ -243,6 +241,7 @@ class JavalinApp {
             newIndex.inputs.forEach { input ->
                 IOUtils.move("$store/temp/input/$input", "$store/input/$input", compression)
             }
+            index.putLine(newIndex)
         } catch (ex: Exception) {
             echoSafe("Error storing reparsed ${indexLine.id}:\t${ex.message}", true)
             index.reparsingIndex.put(ReparsingIndexLine(id, error = ex.message))

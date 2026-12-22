@@ -38,8 +38,9 @@ object Routes {
         val requestsJson = Json.custom().decodeFromString<List<RequestMultiPart>>(requestsStr)
         val files = ctx.uploadedFiles()
         val parsed = MultiParsing.fromRequest(requestsJson, files)!!
-        ctx.json(parsed.getMultiCapabilities())
+        // store first: a result that can't be saved must not be reported as successful
         if (store != null) parsed.store(index, store, compression)
+        ctx.json(parsed.getMultiCapabilities())
     }
 
     fun csv(ctx: Context) {

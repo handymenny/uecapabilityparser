@@ -113,23 +113,36 @@ class MultiParsing(
         return parsedCapabilities
     }
 
+    /**
+     * Write all items to the library at [path] and add them to [libraryIndex]. Either everything is
+     * stored, or nothing is and an exception is thrown.
+     */
     fun store(libraryIndex: LibraryIndex, path: String, compression: Boolean): MultiIndexLine {
         val multiDir = "$path/multi"
         val outputPath = "$multiDir/$id.json"
+        val indexLines = mutableListWithCapacity<IndexLine>(parsingList.size)
+        val multiIndexLine: MultiIndexLine
 
-        val indexLines = parsingList.map { it.store(libraryIndex, path, compression) }
-        val indexLineIds = indexLines.map(IndexLine::id)
-        val multiIndexLine =
-            MultiIndexLine(
-                id,
-                timestamp = indexLines.lastOrNull()?.timestamp ?: Instant.now().toEpochMilli(),
-                description,
-                indexLineIds,
-                compression,
-            )
+        try {
+            parsingList.forEach { indexLines.add(it.store(path, compression)) }
 
-        val encodedString = Json.custom().encodeToString(multiIndexLine)
-        IOUtils.outputFile(encodedString.toByteArray(), outputPath, compression)
+            multiIndexLine =
+                MultiIndexLine(
+                    id,
+                    timestamp = indexLines.lastOrNull()?.timestamp ?: Instant.now().toEpochMilli(),
+                    description,
+                    indexLines.map(IndexLine::id),
+                    compression,
+                )
+
+            val encodedString = Json.custom().encodeToString(multiIndexLine)
+            IOUtils.outputFile(encodedString.toByteArray(), outputPath, compression)
+        } catch (ex: Exception) {
+            indexLines.flatMap { it.files(path) }.forEach { it.delete() }
+            throw ex
+        }
+
+        indexLines.forEach(libraryIndex::putLine)
         libraryIndex.putMultiLine(multiIndexLine)
 
         return multiIndexLine

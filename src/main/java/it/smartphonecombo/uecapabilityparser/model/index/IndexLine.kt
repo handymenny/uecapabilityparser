@@ -34,6 +34,13 @@ data class IndexLine(
         }
     }
 
+    /** Files of this item inside the library at [libraryPath], the output being the last one */
+    fun files(libraryPath: String): List<File> {
+        val extension = if (compressed) ".gz" else ""
+        val inputFiles = inputs.map { File("$libraryPath/input/$it$extension") }
+        return inputFiles + File("$libraryPath/output/$id.json$extension")
+    }
+
     companion object {
         fun fromFile(outputFile: File, inputFiles: List<File>): IndexLine {
             val compressed = outputFile.extension == "gz"

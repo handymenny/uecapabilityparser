@@ -10,7 +10,6 @@ import it.smartphonecombo.uecapabilityparser.model.Capabilities
 import it.smartphonecombo.uecapabilityparser.model.LogType
 import it.smartphonecombo.uecapabilityparser.model.Rat
 import it.smartphonecombo.uecapabilityparser.model.index.IndexLine
-import it.smartphonecombo.uecapabilityparser.model.index.LibraryIndex
 import it.smartphonecombo.uecapabilityparser.server.RequestParse
 import it.smartphonecombo.uecapabilityparser.util.ImportCapabilitiesHelpers.convertUeCapabilityToJson
 import it.smartphonecombo.uecapabilityparser.util.ImportQcHelpers.parseMultiple0xB826
@@ -93,31 +92,35 @@ class Parsing(
         return imports.parse(input)
     }
 
-    fun store(libraryIndex: LibraryIndex?, path: String, compression: Boolean): IndexLine {
-        val inputDir = "$path/input"
-        val outputDir = "$path/output"
+    /**
+     * Write inputs and output to the library at [path], without adding them to any index. On
+     * failure, the files of this item are deleted and the exception is rethrown.
+     */
+    fun store(path: String, compression: Boolean): IndexLine {
         val id = capabilities.id
-        val inputsPath =
-            getInputs().mapIndexed { index, data ->
-                val fileName = "$id-$index"
-                val inputPath = "$inputDir/$fileName"
-                IOUtils.outputFile(data!!.readBytes(), inputPath, compression)
-                fileName
-            }
-
-        val encodedString = Json.custom().encodeToString(capabilities)
-        val outputPath = "$outputDir/$id.json"
-        IOUtils.outputFile(encodedString.toByteArray(), outputPath, compression)
+        val inputs = getInputs().filterNotNull()
         val indexLine =
             IndexLine(
                 id,
                 capabilities.timestamp,
                 capabilities.getStringMetadata("description") ?: "",
-                inputsPath,
+                List(inputs.size) { "$id-$it" },
                 compression,
                 capabilities.parserVersion,
             )
-        libraryIndex?.putLine(indexLine)
+
+        try {
+            inputs.zip(indexLine.inputs).forEach { (data, fileName) ->
+                IOUtils.outputFile(data.readBytes(), "$path/input/$fileName", compression)
+            }
+
+            val encodedString = Json.custom().encodeToString(capabilities)
+            IOUtils.outputFile(encodedString.toByteArray(), "$path/output/$id.json", compression)
+        } catch (ex: Exception) {
+            indexLine.files(path).forEach { it.delete() }
+            throw ex
+        }
+
         return indexLine
     }
 
