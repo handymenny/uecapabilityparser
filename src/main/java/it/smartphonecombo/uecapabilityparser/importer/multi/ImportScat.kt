@@ -93,7 +93,7 @@ object ImportScat : ImportMultiCapabilities {
     private fun cleanup(vararg files: File?) {
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                files.forEach { it?.deleteIgnoreException() }
+                files.filterNotNull().forEach { it.deleteIgnoreException() }
             } catch (ex: Exception) {
                 ex.printStackTrace()
             }

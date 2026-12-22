@@ -30,7 +30,7 @@ object Routes {
     @OptIn(ExperimentalContracts::class)
     private fun validateId(id: String?) {
         kotlin.contracts.contract { returns() implies (id != null) }
-        if (id?.matches(idRegex) != true) throw IllegalArgumentException("Wrong id")
+        require(id?.matches(idRegex) == true) { "Wrong id" }
     }
 
     fun parseMultiPart(ctx: Context, store: String?, index: LibraryIndex, compression: Boolean) {

@@ -201,14 +201,11 @@ object Import0xB826 : ImportCapabilities {
 
         nrDcBands.sortDescending()
 
-        return if (bands.isNotEmpty()) {
-            ComboEnDc(bands, nrBands)
-        } else if (nrDcBands.isNotEmpty()) {
-            ComboNrDc(nrBands, nrDcBands)
-        } else if (ulTxSwitchConfig != null) {
-            ComboNr(nrBands, uplinkTxSwitch = listOf(ulTxSwitchConfig))
-        } else {
-            ComboNr(nrBands)
+        return when {
+            bands.isNotEmpty() -> ComboEnDc(bands, nrBands)
+            nrDcBands.isNotEmpty() -> ComboNrDc(nrBands, nrDcBands)
+            ulTxSwitchConfig != null -> ComboNr(nrBands, uplinkTxSwitch = listOf(ulTxSwitchConfig))
+            else -> ComboNr(nrBands)
         }
     }
 
@@ -354,26 +351,31 @@ object Import0xB826 : ImportCapabilities {
                 nrBand.scs = getSCSFromIndex(scsIndex)
             }
 
-            if (version >= 22) {
-                val maxBWindex = byte3.readNBits(1, offset = 7).insert(byte4.readNBits(6), 1)
-                nrBand.maxBandwidthDl = getBWFromIndexV17(maxBWindex)
-                val maxBwIndexUl = byte4.readNBits(2, offset = 6).insert(byte5.readNBits(5), 2)
-                nrBand.maxBandwidthUl = getBWFromIndexV17(maxBwIndexUl)
-            } else if (version >= 17) {
-                val maxBWindex = byte4.readNBits(6, offset = 2).insert(byte5.readNBits(1), 6)
-                nrBand.maxBandwidthDl = getBWFromIndexV17(maxBWindex)
-                val maxBwIndexUl = byte5.readNBits(7, offset = 1)
-                nrBand.maxBandwidthUl = getBWFromIndexV17(maxBwIndexUl)
-            } else if (version >= 10) {
-                val maxBWindex = byte4.readNBits(6, offset = 2)
-                nrBand.maxBandwidthDl = getBWFromIndexV10(maxBWindex)
-                val maxBwIndexUl = byte5.readNBits(6)
-                nrBand.maxBandwidthUl = getBWFromIndexV10(maxBwIndexUl)
-            } else {
-                val maxBWindex = byte4.readNBits(5, offset = 2)
-                nrBand.maxBandwidthDl = getBWFromIndexV8(maxBWindex)
-                val maxBwIndexUl = byte4.readNBits(1, offset = 7).insert(byte5.readNBits(4), 1)
-                nrBand.maxBandwidthUl = getBWFromIndexV8(maxBwIndexUl)
+            when {
+                version >= 22 -> {
+                    val maxBWindex = byte3.readNBits(1, offset = 7).insert(byte4.readNBits(6), 1)
+                    nrBand.maxBandwidthDl = getBWFromIndexV17(maxBWindex)
+                    val maxBwIndexUl = byte4.readNBits(2, offset = 6).insert(byte5.readNBits(5), 2)
+                    nrBand.maxBandwidthUl = getBWFromIndexV17(maxBwIndexUl)
+                }
+                version >= 17 -> {
+                    val maxBWindex = byte4.readNBits(6, offset = 2).insert(byte5.readNBits(1), 6)
+                    nrBand.maxBandwidthDl = getBWFromIndexV17(maxBWindex)
+                    val maxBwIndexUl = byte5.readNBits(7, offset = 1)
+                    nrBand.maxBandwidthUl = getBWFromIndexV17(maxBwIndexUl)
+                }
+                version >= 10 -> {
+                    val maxBWindex = byte4.readNBits(6, offset = 2)
+                    nrBand.maxBandwidthDl = getBWFromIndexV10(maxBWindex)
+                    val maxBwIndexUl = byte5.readNBits(6)
+                    nrBand.maxBandwidthUl = getBWFromIndexV10(maxBwIndexUl)
+                }
+                else -> {
+                    val maxBWindex = byte4.readNBits(5, offset = 2)
+                    nrBand.maxBandwidthDl = getBWFromIndexV8(maxBWindex)
+                    val maxBwIndexUl = byte4.readNBits(1, offset = 7).insert(byte5.readNBits(4), 1)
+                    nrBand.maxBandwidthUl = getBWFromIndexV8(maxBwIndexUl)
+                }
             }
 
             stream.skipBytes(1)

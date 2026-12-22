@@ -84,14 +84,12 @@ object Import0xB0CD : ImportCapabilities {
 
     /** Detect 0xB0CD version corresponding to the given headers */
     private fun getVersionFromHeaders(headers: List<String>): Int {
-        if (headers.lastOrNull() == "UL Max Antennas") {
-            return 32
-        } else if (headers.getOrNull(4) == "DL Max Antennas Index") {
-            return 40
-        } else if (headers.getOrNull(1) == "Num_Band") {
-            return 41
+        return when {
+            headers.lastOrNull() == "UL Max Antennas" -> 32
+            headers.getOrNull(4) == "DL Max Antennas Index" -> 40
+            headers.getOrNull(1) == "Num_Band" -> 41
+            else -> -1
         }
-        return -1
     }
 
     /** This method parses a single combination (combo) * */

@@ -1767,11 +1767,15 @@ object ImportCapabilityInformation : ImportCapabilities {
     }
 
     private fun parseSegSupported(capabilityV1690: JsonObject?, release: Int?): Boolean? {
-        // For rel16, absence of ul-RRC-Segmentation-r16 doesn't indicate the UE doesn't support it
-        val default = if (compareValues(release, 16) > 0) false else null
         val segSupported = capabilityV1690?.getString("ul-RRC-Segmentation-r16") != null
 
-        return if (segSupported) true else default
+        return when {
+            segSupported -> true
+            // For rel16, absence of ul-RRC-Segmentation-r16 doesn't indicate
+            // the UE doesn't support it
+            compareValues(release, 16) > 0 -> false
+            else -> null
+        }
     }
 
     private fun getUeType(cap: UENrCapabilityJson): UeType {
