@@ -80,7 +80,7 @@ class JavalinApp {
 
             config.routes.exception(Exception::class.java) { e, ctx ->
                 e.printStackTrace()
-                if (e is IllegalArgumentException || e is NullPointerException) {
+                if (e is IllegalArgumentException) {
                     ctx.badRequest()
                 } else {
                     ctx.internalError()

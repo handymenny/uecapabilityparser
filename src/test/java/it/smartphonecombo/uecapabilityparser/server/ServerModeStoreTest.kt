@@ -175,6 +175,22 @@ internal class ServerModeStoreTest {
     }
 
     @Test
+    fun getOutputDamaged() {
+        val outputDir = File("$tmpStorePath/output").apply { mkdirs() }
+        val output = File("$resourcesPath/oracleForStore/output/$storedId.json")
+        output.copyTo(File(outputDir, output.name))
+        Config["store"] = tmpStorePath
+
+        JavalinTest.test(JavalinApp().newServer()) { _, client ->
+            dispatcher.scheduler.advanceUntilIdle()
+            File(outputDir, output.name).writeText("{")
+
+            val response = client.get("${endpointStore}getOutput?id=$storedId")
+            Assertions.assertEquals(HttpStatus.INTERNAL_SERVER_ERROR.code, response.code)
+        }
+    }
+
+    @Test
     fun getOutput404() {
         Config["store"] = "$resourcesPath/oracleForStore"
         getTestError("${endpointStore}getOutput?id=${UUID.randomUUID()}", HttpStatus.NOT_FOUND.code)
