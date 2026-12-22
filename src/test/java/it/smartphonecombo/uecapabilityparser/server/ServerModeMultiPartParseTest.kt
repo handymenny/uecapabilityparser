@@ -732,6 +732,7 @@ internal class ServerModeMultiPartParseTest {
                 }
             },
             HttpStatus.BAD_REQUEST,
+            listOf("$inputPath/0xB0CD.txt"),
         )
 
     @Test
@@ -746,11 +747,25 @@ internal class ServerModeMultiPartParseTest {
                 }
             },
             HttpStatus.BAD_REQUEST,
+            listOf("$inputPath/0xB0CD.txt"),
         )
 
     @Test fun indexOutOfRange() = assertInvalidIndex(1)
 
     @Test fun negativeIndex() = assertInvalidIndex(-1)
+
+    @Test
+    fun emptyPcap() =
+        assertStatus(
+            buildJsonArray {
+                addJsonObject {
+                    put("type", "P")
+                    putJsonArray("inputIndexes") { add(0) }
+                }
+            },
+            HttpStatus.BAD_REQUEST,
+            listOf(File.createTempFile("empty-", ".pcap").apply { deleteOnExit() }.path),
+        )
 
     private fun assertInvalidIndex(index: Int) =
         assertStatus(
@@ -761,18 +776,17 @@ internal class ServerModeMultiPartParseTest {
                 }
             },
             HttpStatus.BAD_REQUEST,
+            listOf("$inputPath/0xB0CD.txt"),
         )
 
-    private fun assertStatus(request: JsonElement, status: HttpStatus) =
+    private fun assertStatus(
+        request: JsonElement,
+        status: HttpStatus,
+        files: List<String>,
+    ) =
         JavalinTest.test(app) { _, client ->
             val response =
-                client.request(
-                    multiPartRequest(
-                        client.origin + endpoint,
-                        request,
-                        listOf("$inputPath/0xB0CD.txt"),
-                    ),
-                )
+                client.request(multiPartRequest(client.origin + endpoint, request, files))
             Assertions.assertEquals(status.code, response.code)
         }
 
