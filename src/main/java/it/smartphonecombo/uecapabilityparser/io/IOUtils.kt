@@ -4,6 +4,7 @@ import it.smartphonecombo.uecapabilityparser.cli.Cli.echo
 import it.smartphonecombo.uecapabilityparser.extension.copyTo
 import it.smartphonecombo.uecapabilityparser.extension.gzipCompress
 import it.smartphonecombo.uecapabilityparser.extension.moveTo
+import it.smartphonecombo.uecapabilityparser.extension.replaceAtomically
 import it.smartphonecombo.uecapabilityparser.extension.toInputSource
 import it.smartphonecombo.uecapabilityparser.extension.typedList
 import it.smartphonecombo.uecapabilityparser.model.BwClass
@@ -13,6 +14,7 @@ import it.smartphonecombo.uecapabilityparser.model.combo.ComboNr
 import it.smartphonecombo.uecapabilityparser.model.combo.ComboNrDc
 import it.smartphonecombo.uecapabilityparser.model.combo.ICombo
 import java.io.File
+import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Paths
 
@@ -53,6 +55,8 @@ object IOUtils {
      * Output the given [byteArray] to [outputFile]
      *
      * if [compress] is true ".gz" is automatically appended to [outputFile]
+     *
+     * @throws IOException if the file can't be written. An existing file is left untouched.
      */
     fun outputFile(byteArray: ByteArray, outputFile: String, compress: Boolean) {
         var path = outputFile
@@ -63,11 +67,7 @@ object IOUtils {
             bytes = bytes.gzipCompress()
         }
 
-        try {
-            File(path).writeBytes(bytes)
-        } catch (ex: Exception) {
-            echoSafe("Error ${ex.localizedMessage}", true)
-        }
+        File(path).replaceAtomically { it.writeBytes(bytes) }
     }
 
     /** See [Files.createDirectories] */
