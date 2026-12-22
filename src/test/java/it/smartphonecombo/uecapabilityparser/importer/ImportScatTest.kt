@@ -1,8 +1,12 @@
 package it.smartphonecombo.uecapabilityparser.importer
 
 import it.smartphonecombo.uecapabilityparser.UtilityForTests.scatAvailable
+import it.smartphonecombo.uecapabilityparser.extension.toInputSource
 import it.smartphonecombo.uecapabilityparser.importer.multi.ImportScat
 import it.smartphonecombo.uecapabilityparser.model.LogType
+import it.smartphonecombo.uecapabilityparser.util.Config
+import java.io.File
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assumptions
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
@@ -27,6 +31,19 @@ internal class ImportScatTest :
     @Test
     fun testSDM() {
         parse("uecap.sdm", "uecap.sdm.json", LogType.SDM)
+    }
+
+    @Test
+    fun testTimeout() {
+        // 0 is an artificial value, rejected by --scat-timeout, which only accepts 1 or more.
+        Config["scatTimeout"] = "0"
+        try {
+            val input = File("src/test/resources/scat/input/hwcombos.qmdl").toInputSource()
+
+            assertNull(ImportScat.parse(input, LogType.QMDL))
+        } finally {
+            Config.clear()
+        }
     }
 
     companion object {

@@ -5,13 +5,18 @@ import it.smartphonecombo.uecapabilityparser.extension.toInputSource
 import it.smartphonecombo.uecapabilityparser.io.FileInputSource
 import it.smartphonecombo.uecapabilityparser.io.InputSource
 import it.smartphonecombo.uecapabilityparser.model.LogType
+import it.smartphonecombo.uecapabilityparser.util.Config
 import it.smartphonecombo.uecapabilityparser.util.MultiParsing
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.TimeoutException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+
+private const val DEFAULT_TIMEOUT_SECONDS = 300L
 
 object ImportScat : ImportMultiCapabilities {
 
@@ -21,6 +26,7 @@ object ImportScat : ImportMultiCapabilities {
         var result: MultiParsing? = null
         var tempLogFile: File? = null
         var tempPcapFile: File? = null
+        var process: Process? = null
         try {
             val extension = type.name.lowercase()
             val scatVendor = if (type == LogType.SDM) "sec" else "qc"
@@ -54,16 +60,30 @@ object ImportScat : ImportMultiCapabilities {
 
             builder.redirectError(redirectIO)
             builder.redirectOutput(redirectIO)
-            builder.start().waitFor()
+            process = builder.start()
+            val timeout = Config["scatTimeout"]?.toLong() ?: DEFAULT_TIMEOUT_SECONDS
+            if (!process.waitFor(timeout, TimeUnit.SECONDS)) {
+                throw TimeoutException("scat didn't exit within $timeout seconds")
+            }
             val pcapInput = tempPcapFile.toInputSource()
             result = ImportPcap.parse(pcapInput, type.name)
         } catch (ex: Exception) {
             ex.printStackTrace()
+        } finally {
+            // scat must have exited before its files are deleted
+            process?.let { killIfAlive(it) }
         }
 
         cleanup(tempLogFile, tempPcapFile)
 
         return result
+    }
+
+    private fun killIfAlive(process: Process) {
+        if (!process.isAlive) return
+
+        process.descendants().forEach { it.destroyForcibly() }
+        process.destroyForcibly().waitFor()
     }
 
     private fun cleanup(vararg files: File?) {

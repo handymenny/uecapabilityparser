@@ -20,6 +20,7 @@ import com.github.ajalt.clikt.parameters.types.choice
 import com.github.ajalt.clikt.parameters.types.file
 import com.github.ajalt.clikt.parameters.types.int
 import com.github.ajalt.clikt.parameters.types.long
+import com.github.ajalt.clikt.parameters.types.restrictTo
 import it.smartphonecombo.uecapabilityparser.extension.appendBeforeExtension
 import it.smartphonecombo.uecapabilityparser.extension.toInputSource
 import it.smartphonecombo.uecapabilityparser.io.IOUtils
@@ -110,6 +111,12 @@ object Cli : CliktCommand(name = "cli") {
 
     private val ueLog by option("-l", "--uelog", help = HelpMessage.UE_LOG, metavar = "FILE")
 
+    private val scatTimeout by
+        option("--scat-timeout", metavar = "Seconds", help = HelpMessage.SCAT_TIMEOUT)
+            .long()
+            .restrictTo(min = 1)
+            .default(300)
+
     private val debug by option("-d", "--debug", help = HelpMessage.DEBUG).flag()
 
     private val suppressAnnoyingMessage by
@@ -124,6 +131,7 @@ object Cli : CliktCommand(name = "cli") {
 
         // Set debug
         if (debug) Config["debug"] = debug.toString()
+        Config["scatTimeout"] = scatTimeout.toString()
 
         jsonFormat = if (jsonPrettyPrint) Json { prettyPrint = true } else Json
 
@@ -259,6 +267,12 @@ object Server : CliktCommand(name = "server") {
             .int()
             .default(2)
 
+    private val scatTimeout by
+        option("--scat-timeout", metavar = "Seconds", help = HelpMessage.SCAT_TIMEOUT)
+            .long()
+            .restrictTo(min = 1)
+            .default(300)
+
     private val customCss by
         option("--custom-css", metavar = "FILE", help = HelpMessage.CUSTOM_CSS)
             .file(mustExist = true, canBeDir = false, mustBeReadable = true)
@@ -281,6 +295,7 @@ object Server : CliktCommand(name = "server") {
         if (debug) Config["debug"] = debug.toString()
         Config["maxRequestSize"] = maxRequestSize.toString()
         Config["maxThreads"] = maxThreads.toString()
+        Config["scatTimeout"] = scatTimeout.toString()
         Config["customCss"] = customCss?.path ?: ""
         Config["customJs"] = customJs?.path ?: ""
 
