@@ -68,6 +68,7 @@ object UtilityForTests {
         json: JsonElement,
         files: List<String>,
         gzip: Boolean = false,
+        origin: String? = null,
     ): Request {
         val boundary = "Boundary-${UUID.randomUUID()}"
         val crlf = "\r\n"
@@ -107,6 +108,7 @@ object UtilityForTests {
         return Request.Builder()
             .url(url)
             .header("Content-Type", "multipart/form-data; boundary=$boundary")
+            .apply { origin?.let { header("Origin", it) } }
             .post(BodyPublishers.concat(*parts.toTypedArray()))
             .build()
     }
