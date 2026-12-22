@@ -228,8 +228,8 @@ class JavalinApp {
         }
 
         try {
-            // store in temp, we pass null so the index is updated only when the files are replaced
-            val newIndex = parsingResult.store(null, "$store/temp", compression)
+            // store in temp, the index is updated only when the files are replaced
+            val newIndex = parsingResult.store("$store/temp", compression)
             val oldFiles = indexLine.inputs.map { "/input/$it" } + capPath
             val newFiles = newIndex.inputs.map { "/input/$it" } + capPath
 

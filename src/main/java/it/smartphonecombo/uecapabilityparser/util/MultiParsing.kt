@@ -117,8 +117,8 @@ class MultiParsing(
         val multiDir = "$path/multi"
         val outputPath = "$multiDir/$id.json"
 
-        // we pass null so items are added to the index only when everything is written
-        val indexLines = parsingList.map { it.store(null, path, compression) }
+        // items are added to the index only when everything is written
+        val indexLines = parsingList.map { it.store(path, compression) }
         val indexLineIds = indexLines.map(IndexLine::id)
         val multiIndexLine =
             MultiIndexLine(

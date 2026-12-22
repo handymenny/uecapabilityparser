@@ -10,7 +10,6 @@ import it.smartphonecombo.uecapabilityparser.model.Capabilities
 import it.smartphonecombo.uecapabilityparser.model.LogType
 import it.smartphonecombo.uecapabilityparser.model.Rat
 import it.smartphonecombo.uecapabilityparser.model.index.IndexLine
-import it.smartphonecombo.uecapabilityparser.model.index.LibraryIndex
 import it.smartphonecombo.uecapabilityparser.server.RequestParse
 import it.smartphonecombo.uecapabilityparser.util.ImportCapabilitiesHelpers.convertUeCapabilityToJson
 import it.smartphonecombo.uecapabilityparser.util.ImportQcHelpers.parseMultiple0xB826
@@ -93,7 +92,7 @@ class Parsing(
         return imports.parse(input)
     }
 
-    fun store(libraryIndex: LibraryIndex?, path: String, compression: Boolean): IndexLine {
+    fun store(path: String, compression: Boolean): IndexLine {
         val inputDir = "$path/input"
         val outputDir = "$path/output"
         val id = capabilities.id
@@ -117,7 +116,6 @@ class Parsing(
                 compression,
                 capabilities.parserVersion,
             )
-        libraryIndex?.putLine(indexLine)
         return indexLine
     }
 
