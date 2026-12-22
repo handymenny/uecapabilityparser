@@ -38,16 +38,14 @@ object IOUtils {
      * Output the given [text] to [outputFile]
      *
      * if outputFile is null the text is sent to stdout.
+     *
+     * @throws IOException if the file can't be written.
      */
     fun outputFileOrStdout(text: String, outputFile: String?) {
-        try {
-            if (!outputFile.isNullOrBlank()) {
-                File(outputFile).writeText(text)
-            } else {
-                echoSafe(text)
-            }
-        } catch (ex: Exception) {
-            echoSafe("Error ${ex.localizedMessage}", true)
+        if (!outputFile.isNullOrBlank()) {
+            File(outputFile).writeText(text)
+        } else {
+            echoSafe(text)
         }
     }
 
