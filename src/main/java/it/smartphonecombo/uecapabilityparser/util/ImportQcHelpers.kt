@@ -74,14 +74,19 @@ object ImportQcHelpers {
         val inputArray = splitHex(input)
         val list = mutableListWithCapacity<Capabilities>(inputArray.size)
         val importer = if (lte) Import0xB0CDBin else Import0xB826
+        var error: Exception? = null
         for (it in inputArray) {
             if (it.isBlank()) continue
             try {
                 val inputStream = it.preformatHex().decodeHex().toInputSource()
                 list.add(importer.parse(inputStream))
-            } catch (err: IllegalArgumentException) {
-                throw IllegalArgumentException("Invalid hexdump", err)
+            } catch (err: Exception) {
+                System.err.println("Warning: skipped invalid hexdump: $err")
+                error = err
             }
+        }
+        if (list.isEmpty() && error != null) {
+            throw IllegalArgumentException("Invalid hexdump", error)
         }
 
         val lteCombos = if (lte) list.flatMap(Capabilities::lteCombos) else emptyList()

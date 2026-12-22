@@ -7,7 +7,6 @@ import it.smartphonecombo.uecapabilityparser.extension.readNBits
 import it.smartphonecombo.uecapabilityparser.extension.readUByte
 import it.smartphonecombo.uecapabilityparser.extension.readUShortLE
 import it.smartphonecombo.uecapabilityparser.extension.skipBytes
-import it.smartphonecombo.uecapabilityparser.extension.typedList
 import it.smartphonecombo.uecapabilityparser.io.IOUtils.echoSafe
 import it.smartphonecombo.uecapabilityparser.io.InputSource
 import it.smartphonecombo.uecapabilityparser.model.BwClass
@@ -109,15 +108,10 @@ object Import0xB826 : ImportCapabilities {
             )
         }
 
-        if (listCombo.isNotEmpty()) {
-            if (listCombo.first() is ComboEnDc) {
-                capabilities.enDcCombos = listCombo.typedList()
-            } else if (listCombo.first() is ComboNrDc) {
-                capabilities.nrDcCombos = listCombo.typedList()
-            } else {
-                capabilities.nrCombos = listCombo.typedList()
-            }
-        }
+        // a damaged log can mix combo types
+        capabilities.enDcCombos = listCombo.filterIsInstance<ComboEnDc>()
+        capabilities.nrDcCombos = listCombo.filterIsInstance<ComboNrDc>()
+        capabilities.nrCombos = listCombo.filterIsInstance<ComboNr>()
         return capabilities
     }
 

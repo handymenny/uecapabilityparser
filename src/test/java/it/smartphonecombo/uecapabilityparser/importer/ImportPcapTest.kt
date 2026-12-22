@@ -1,6 +1,13 @@
 package it.smartphonecombo.uecapabilityparser.importer
 
+import it.smartphonecombo.uecapabilityparser.extension.toInputSource
 import it.smartphonecombo.uecapabilityparser.importer.multi.ImportPcap
+import it.smartphonecombo.uecapabilityparser.model.LogType
+import it.smartphonecombo.uecapabilityparser.util.MultiParsing
+import java.io.File
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.Test
 
 internal class ImportPcapTest :
@@ -109,4 +116,44 @@ internal class ImportPcapTest :
     fun testPduSegmented() {
         parse("exportedPduMrdcSegmented.pcap", "exportedPduMrdcSegmented.json")
     }
+
+    private val pcap = File("src/test/resources/pcap/input/gsmTapDualSim.pcap").readBytes()
+
+    @Test
+    fun truncatedFile() {
+        // the first record again, cut after 10 bytes of data
+        assertSameAsUndamaged(pcap + pcap.copyOfRange(24, 50))
+    }
+
+    @Test
+    fun unreadablePacket() {
+        // the first record, cut after 2 bytes of GSMTAP header, inserted before all the others
+        val record = pcap.copyOfRange(24, 84)
+        ByteBuffer.wrap(record).order(ByteOrder.LITTLE_ENDIAN).putInt(8, 44).putInt(12, 44)
+
+        assertSameAsUndamaged(pcap.copyOfRange(0, 24) + record + pcap.copyOfRange(24, pcap.size))
+    }
+
+    @Test
+    fun unreadableCapabilityIsSkipped() {
+        val inputs = listOf(listOf("invalid".toInputSource()), listOf("".toInputSource()))
+        val types = listOf(LogType.E, LogType.QLTE)
+
+        val multi = MultiParsing(inputs, types, emptyList(), skipUnreadable = true)
+
+        Assertions.assertEquals(1, multi.parsingList.size)
+    }
+
+    private fun assertSameAsUndamaged(damaged: ByteArray) {
+        val expected = combos(pcap)
+
+        Assertions.assertTrue(expected.isNotEmpty())
+        Assertions.assertEquals(expected, combos(damaged))
+    }
+
+    private fun combos(bytes: ByteArray) =
+        ImportPcap.parse(bytes.toInputSource()).parsingList.map {
+            val capabilities = it.capabilities
+            Triple(capabilities.lteCombos, capabilities.enDcCombos, capabilities.nrCombos)
+        }
 }

@@ -32,6 +32,7 @@ class MultiParsing(
     private val jsonFormat: Json = Json,
     private var description: String = "",
     private var id: String = UUID.randomUUID().toString(),
+    private val skipUnreadable: Boolean = false,
 ) {
     private val subMultiParsingList = mutableListOf<MultiParsing>()
     val parsingList = parseCapabilities()
@@ -61,10 +62,8 @@ class MultiParsing(
                         LogType.NSG -> ImportNsgJson.parse(inputs.first())
                         else -> ImportScat.parse(inputs.first(), type)
                     }
-                if (subMultiParsing != null) {
-                    subMultiParsing.description = description
-                    subMultiParsingList.add(subMultiParsing)
-                }
+                subMultiParsing.description = description
+                subMultiParsingList.add(subMultiParsing)
                 continue
             }
 
@@ -96,18 +95,23 @@ class MultiParsing(
                 inputSource = SequenceInputSource(inputs)
             }
 
-            val parsing =
-                Parsing(
-                    inputSource,
-                    inputNRSource,
-                    inputENDCSource,
-                    defaultRat,
-                    type,
-                    description,
-                    jsonFormat,
+            try {
+                parsedCapabilities.add(
+                    Parsing(
+                        inputSource,
+                        inputNRSource,
+                        inputENDCSource,
+                        defaultRat,
+                        type,
+                        description,
+                        jsonFormat,
+                    ),
                 )
+            } catch (ex: Exception) {
+                if (!skipUnreadable) throw ex
 
-            parsedCapabilities.add(parsing)
+                System.err.println("Warning: skipped unreadable capability ($description): $ex")
+            }
         }
         parsedCapabilities.addAll(subMultiParsingList.flatMap { it.parsingList })
         return parsedCapabilities
@@ -140,6 +144,10 @@ class MultiParsing(
     companion object {
         fun fromRequest(reqList: List<RequestMultiPart>, files: List<UploadedFile>): MultiParsing? {
             val indexes = reqList.flatMap { it.inputIndexes }
+            // e.g. scat formats when scat is missing, INVALID entries are skipped below
+            require(reqList.all { it.type == LogType.INVALID || it.type in LogType.validEntries }) {
+                "Unsupported type"
+            }
             // invalid indexes: negative or not matching an uploaded file
             require(indexes.all { it in files.indices }) { "Invalid input index" }
             // repeated indexes, in one entry or across entries, would parse a file more than once

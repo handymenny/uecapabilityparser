@@ -192,7 +192,8 @@ object Cli : CliktCommand(name = "cli") {
 
         return try {
             MultiParsing(inputsSource, types, subTypesList, jsonFormat = jsonFormat).parsingList
-        } catch (ex: IllegalArgumentException) {
+        } catch (ex: Exception) {
+            // not only invalid inputs, e.g. scat can be missing or time out
             ex.printStackTrace()
             emptyList()
         }

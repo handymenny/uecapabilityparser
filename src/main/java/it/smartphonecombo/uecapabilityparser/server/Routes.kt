@@ -41,6 +41,7 @@ object Routes {
         val parsed =
             MultiParsing.fromRequest(requestsJson, files)
                 ?: throw IllegalArgumentException("No input to parse")
+        require(parsed.parsingList.isNotEmpty()) { "No capabilities found" }
         ctx.json(parsed.getMultiCapabilities())
         if (store != null) parsed.store(index, store, compression)
     }

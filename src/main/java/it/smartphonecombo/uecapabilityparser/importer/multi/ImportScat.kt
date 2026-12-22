@@ -20,10 +20,9 @@ private const val DEFAULT_TIMEOUT_SECONDS = 300L
 
 object ImportScat : ImportMultiCapabilities {
 
-    override fun parse(input: InputSource): MultiParsing? = parse(input, LogType.QMDL)
+    override fun parse(input: InputSource): MultiParsing = parse(input, LogType.QMDL)
 
-    fun parse(input: InputSource, type: LogType): MultiParsing? {
-        var result: MultiParsing? = null
+    fun parse(input: InputSource, type: LogType): MultiParsing {
         var tempLogFile: File? = null
         var tempPcapFile: File? = null
         var process: Process? = null
@@ -62,21 +61,26 @@ object ImportScat : ImportMultiCapabilities {
             builder.redirectOutput(redirectIO)
             process = builder.start()
             val timeout = Config["scatTimeout"]?.toLong() ?: DEFAULT_TIMEOUT_SECONDS
-            if (!process.waitFor(timeout, TimeUnit.SECONDS)) {
+            val timedOut = !process.waitFor(timeout, TimeUnit.SECONDS)
+            if (timedOut) killIfAlive(process)
+            if (process.exitValue() != 0) {
+                System.err.println("Warning: scat exit code ${process.exitValue()}")
+            }
+
+            // also read what scat wrote before failing or being stopped
+            val pcapInput = tempPcapFile.toInputSource()
+            val result = runCatching { ImportPcap.parse(pcapInput, type.name) }
+
+            // the input may be fine if scat didn't have the time to write it
+            if (timedOut && result.getOrNull()?.parsingList.isNullOrEmpty()) {
                 throw TimeoutException("scat didn't exit within $timeout seconds")
             }
-            val pcapInput = tempPcapFile.toInputSource()
-            result = ImportPcap.parse(pcapInput, type.name)
-        } catch (ex: Exception) {
-            ex.printStackTrace()
+            return result.getOrThrow()
         } finally {
             // scat must have exited before its files are deleted
             process?.let { killIfAlive(it) }
+            cleanup(tempLogFile, tempPcapFile)
         }
-
-        cleanup(tempLogFile, tempPcapFile)
-
-        return result
     }
 
     private fun killIfAlive(process: Process) {

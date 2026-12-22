@@ -181,13 +181,20 @@ object MtsAsn1Helpers {
         val ueCap = getRatContainersFromBytes(rrc, data) ?: JsonArray(emptyList())
         val map = mutableMapOf<String, JsonElement>()
 
+        var error: Exception? = null
         for (ueCapContainer in ueCap) {
             val ratType = Rat.of(ueCapContainer.getString("rat-Type"))
             val octetString = ueCapContainer.getString(octetStringKey)
             if (ratType != null && octetString != null) {
-                map += ratContainerToJson(ratType, octetString.decodeHex())
+                try {
+                    map += ratContainerToJson(ratType, octetString.decodeHex())
+                } catch (ex: Exception) {
+                    System.err.println("Warning: skipped unreadable $ratType container: $ex")
+                    error = ex
+                }
             }
         }
+        if (map.isEmpty()) error?.let { throw it }
         return JsonObject(map)
     }
 

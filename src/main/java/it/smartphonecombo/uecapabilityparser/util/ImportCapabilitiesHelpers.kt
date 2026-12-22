@@ -151,15 +151,25 @@ object ImportCapabilitiesHelpers {
         inputENDCText: InputSource?,
         defaultRat: Rat,
     ): Map<String, JsonElement> {
+        val inputs =
+            listOf(
+                defaultRat to inputMainText,
+                Rat.NR to inputNRText,
+                Rat.EUTRA_NR to inputENDCText,
+            )
         val ratContainerMap = mutableMapOf<String, JsonElement>()
-        ratContainerMap += MtsAsn1Helpers.getUeCapabilityJsonFromHex(defaultRat, inputMainText)
-        if (inputNRText != null) {
-            ratContainerMap += MtsAsn1Helpers.getUeCapabilityJsonFromHex(Rat.NR, inputNRText)
+        var error: Exception? = null
+
+        for ((rat, input) in inputs) {
+            if (input == null) continue
+            try {
+                ratContainerMap += MtsAsn1Helpers.getUeCapabilityJsonFromHex(rat, input)
+            } catch (ex: Exception) {
+                System.err.println("Warning: skipped unreadable $rat input: $ex")
+                error = ex
+            }
         }
-        if (inputENDCText != null) {
-            ratContainerMap +=
-                MtsAsn1Helpers.getUeCapabilityJsonFromHex(Rat.EUTRA_NR, inputENDCText)
-        }
+        if (ratContainerMap.isEmpty()) error?.let { throw it }
 
         return ratContainerMap
     }

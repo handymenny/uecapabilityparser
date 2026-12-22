@@ -18,26 +18,21 @@ import kotlinx.serialization.json.Json
 
 object ImportNsgJson : ImportMultiCapabilities {
 
-    override fun parse(input: InputSource): MultiParsing? {
-        var result: MultiParsing? = null
-        try {
-            val nsgLog = Json.custom().decodeFromInputSource<NsgJsonLog>(input)
+    override fun parse(input: InputSource): MultiParsing {
+        val nsgLog = Json.custom().decodeFromInputSource<NsgJsonLog>(input)
 
-            // get relevant pcap packets
-            val pcapPkts =
-                nsgLog.data.flatMap {
-                    it.messages.filter(NsgMessage::isUeCap).mapNotNull(NsgMessage::pcapPacket)
-                }
-            val byteArray = writeToByteArray(nsgLog.pcapHeader, pcapPkts)
+        // get relevant pcap packets
+        val pcapPkts =
+            nsgLog.data.flatMap {
+                it.messages.filter(NsgMessage::isUeCap).mapNotNull(NsgMessage::pcapPacket)
+            }
+        val byteArray = writeToByteArray(nsgLog.pcapHeader, pcapPkts)
 
-            val pcapInput = byteArray.toInputSource()
-            result = ImportPcap.parse(pcapInput, LogType.NSG.name)
+        val pcapInput = byteArray.toInputSource()
+        val result = ImportPcap.parse(pcapInput, LogType.NSG.name)
 
-            // add metadata to all capabilities
-            addMetadata(nsgLog, result)
-        } catch (ex: Exception) {
-            ex.printStackTrace()
-        }
+        // add metadata to all capabilities
+        addMetadata(nsgLog, result)
 
         return result
     }
@@ -59,14 +54,14 @@ object ImportNsgJson : ImportMultiCapabilities {
         return outputStream.toByteArray()
     }
 
-    private fun addMetadata(nsgLog: NsgJsonLog, result: MultiParsing?) {
+    private fun addMetadata(nsgLog: NsgJsonLog, result: MultiParsing) {
         // convert timestamp to date
         val formatter = DateTimeFormatter.ISO_LOCAL_DATE.withZone(ZoneId.of("UTC"))
         val instant = Instant.ofEpochMilli(nsgLog.startTime)
         val date = formatter.format(instant)
 
         // add metadata to all results,
-        result?.parsingList?.forEach {
+        result.parsingList.forEach {
             it.capabilities.addMetadata("deviceName", nsgLog.device.name.capitalize())
             it.capabilities.addMetadata("deviceType", nsgLog.device.type)
             it.capabilities.addMetadata("simId", nsgLog.device.subscription)

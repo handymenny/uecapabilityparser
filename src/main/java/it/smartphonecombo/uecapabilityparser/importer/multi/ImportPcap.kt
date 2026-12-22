@@ -1,6 +1,7 @@
 package it.smartphonecombo.uecapabilityparser.importer.multi
 
 import io.pkts.Pcap
+import io.pkts.packet.Packet
 import it.smartphonecombo.uecapabilityparser.extension.getString
 import it.smartphonecombo.uecapabilityparser.extension.toInputSource
 import it.smartphonecombo.uecapabilityparser.io.InputSource
@@ -16,9 +17,9 @@ import kotlin.math.absoluteValue
 object ImportPcap : ImportMultiCapabilities {
     private val validRats = arrayOf(Rat.EUTRA, Rat.EUTRA_NR, Rat.NR)
 
-    override fun parse(input: InputSource): MultiParsing? = parse(input, "PCAP")
+    override fun parse(input: InputSource): MultiParsing = parse(input, "PCAP")
 
-    fun parse(input: InputSource, srcName: String): MultiParsing? {
+    fun parse(input: InputSource, srcName: String): MultiParsing {
         val inputStream = input.inputStream()
         val pcapStream =
             try {
@@ -28,8 +29,6 @@ object ImportPcap : ImportMultiCapabilities {
                 throw IllegalArgumentException(ex)
             }
 
-        var result: MultiParsing? = null
-
         try {
             val ueCapabilities = mutableListOf<UeCapInfo>()
             val ueRadioCaps = mutableListOf<UeRadioCap>()
@@ -37,8 +36,14 @@ object ImportPcap : ImportMultiCapabilities {
             val b826 = mutableListOf<CaCombosSupported>()
             var prevFragments = listOf<PduContainer>()
 
-            pcapStream.loop { pkt ->
-                var container = PduContainer.from(pkt) ?: return@loop true
+            var error: Exception? = null
+            val onError = { ex: Exception ->
+                System.err.println("Warning: $srcName is damaged, some data can't be read: $ex")
+                error = ex
+            }
+
+            pcapStream.forEachReadable(onError) { pkt ->
+                var container = PduContainer.from(pkt) ?: return@forEachReadable
 
                 // defragment if needed
                 if (container.needDefragmentation) {
@@ -66,8 +71,6 @@ object ImportPcap : ImportMultiCapabilities {
 
                 // collect ue radio cap if available
                 container.getRadioCap()?.let { ueRadioCaps.add(it) }
-
-                true
             }
 
             val groupedCapabilities =
@@ -128,12 +131,39 @@ object ImportPcap : ImportMultiCapabilities {
                     }
                 }
 
-            result = MultiParsing(inputsList, typeList, subTypesList, descriptions)
-        } catch (ex: Exception) {
-            ex.printStackTrace()
+            val result =
+                MultiParsing(
+                    inputsList,
+                    typeList,
+                    subTypesList,
+                    descriptions,
+                    skipUnreadable = true,
+                )
+
+            // nothing found because of errors or because all capabilities were skipped
+            if (result.parsingList.isEmpty() && (error != null || inputsList.isNotEmpty())) {
+                throw IllegalArgumentException("No capabilities readable in $srcName", error)
+            }
+            return result
+        } finally {
+            inputStream.close()
         }
-        inputStream.close()
-        return result
+    }
+
+    /** Errors are reported and don't discard the packets that can be read */
+    private fun Pcap.forEachReadable(onError: (Exception) -> Unit, action: (Packet) -> Unit) {
+        try {
+            loop { pkt ->
+                try {
+                    action(pkt)
+                } catch (ex: Exception) {
+                    onError(ex)
+                }
+                true
+            }
+        } catch (ex: Exception) {
+            onError(ex)
+        }
     }
 
     private fun processUeRadioCap(cap: UeRadioCap): Pair<List<InputSource>, List<String>> {
