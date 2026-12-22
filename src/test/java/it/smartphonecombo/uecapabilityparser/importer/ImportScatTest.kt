@@ -6,7 +6,8 @@ import it.smartphonecombo.uecapabilityparser.importer.multi.ImportScat
 import it.smartphonecombo.uecapabilityparser.model.LogType
 import it.smartphonecombo.uecapabilityparser.util.Config
 import java.io.File
-import org.junit.jupiter.api.Assertions.assertNull
+import java.util.concurrent.TimeoutException
+import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assumptions
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
@@ -40,7 +41,9 @@ internal class ImportScatTest :
         try {
             val input = File("src/test/resources/scat/input/hwcombos.qmdl").toInputSource()
 
-            assertNull(ImportScat.parse(input, LogType.QMDL))
+            assertThrows(TimeoutException::class.java) {
+                ImportScat.parse(input, LogType.QMDL)
+            }
         } finally {
             Config.clear()
         }

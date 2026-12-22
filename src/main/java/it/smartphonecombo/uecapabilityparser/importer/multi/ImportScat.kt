@@ -62,19 +62,29 @@ object ImportScat : ImportMultiCapabilities {
             builder.redirectOutput(redirectIO)
             process = builder.start()
             val timeout = Config["scatTimeout"]?.toLong() ?: DEFAULT_TIMEOUT_SECONDS
-            if (!process.waitFor(timeout, TimeUnit.SECONDS)) {
+            val timedOut = !process.waitFor(timeout, TimeUnit.SECONDS)
+            if (timedOut) killIfAlive(process)
+            if (process.exitValue() != 0) {
+                System.err.println("Warning: scat exit code ${process.exitValue()}")
+            }
+
+            // also read what scat wrote before failing or being stopped
+            val pcapInput = tempPcapFile.toInputSource()
+            try {
+                result = ImportPcap.parse(pcapInput, type.name)
+            } catch (ex: IllegalArgumentException) {
+                if (!timedOut) throw ex
+            }
+
+            // the input may be fine if scat didn't have the time to write it
+            if (timedOut && result?.parsingList.isNullOrEmpty()) {
                 throw TimeoutException("scat didn't exit within $timeout seconds")
             }
-            val pcapInput = tempPcapFile.toInputSource()
-            result = ImportPcap.parse(pcapInput, type.name)
-        } catch (ex: Exception) {
-            ex.printStackTrace()
         } finally {
             // scat must have exited before its files are deleted
             process?.let { killIfAlive(it) }
+            cleanup(tempLogFile, tempPcapFile)
         }
-
-        cleanup(tempLogFile, tempPcapFile)
 
         return result
     }

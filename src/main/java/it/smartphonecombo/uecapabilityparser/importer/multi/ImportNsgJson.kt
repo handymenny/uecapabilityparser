@@ -36,7 +36,7 @@ object ImportNsgJson : ImportMultiCapabilities {
             // add metadata to all capabilities
             addMetadata(nsgLog, result)
         } catch (ex: Exception) {
-            ex.printStackTrace()
+            throw IllegalArgumentException(ex)
         }
 
         return result
