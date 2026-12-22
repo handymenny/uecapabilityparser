@@ -75,3 +75,11 @@ jobs:
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: '*.zip'
+
+  docker:
+    name: Docker
+    needs: pre-release
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/docker.yaml
