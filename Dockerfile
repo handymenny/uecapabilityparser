@@ -6,7 +6,7 @@ WORKDIR /home/gradle/
 RUN git config --global --add safe.directory "*" \
     && rev=$(git rev-parse --short --verify HEAD) \
     && sed -i "s/\(project.version=\)staging$/\1commit@$rev/g" src/main/resources/application.properties \
-    || true
+    || echo "WARNING: could not set project.version from git, keeping the current value" >&2
 # Build jar
 RUN gradle build --no-daemon -x check
 
