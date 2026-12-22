@@ -1,6 +1,7 @@
 package it.smartphonecombo.uecapabilityparser.cli
 
 import com.github.ajalt.clikt.core.CliktCommand
+import com.github.ajalt.clikt.core.CliktError
 import com.github.ajalt.clikt.core.Context
 import com.github.ajalt.clikt.core.context
 import com.github.ajalt.clikt.core.subcommands
@@ -135,17 +136,8 @@ object Cli : CliktCommand(name = "cli") {
 
         jsonFormat = if (jsonPrettyPrint) Json { prettyPrint = true } else Json
 
-        val inputsSource = inputsList.map { inputs -> inputs.map { it.toInputSource() } }
-
-        val multiParsing =
-            MultiParsing(
-                inputsSource,
-                typeList.map(LogType::of),
-                subTypesList,
-                jsonFormat = jsonFormat,
-            )
-
-        val parsingList = multiParsing.parsingList
+        val parsingList =
+            parseCliInputs().ifEmpty { throw CliktError(HelpMessage.ERROR_PARSING_FAILED) }
 
         for (i in parsingList.indices) {
             val parsing = parsingList[i]
@@ -189,6 +181,19 @@ object Cli : CliktCommand(name = "cli") {
                     jsonOutput,
                 )
             }
+        }
+    }
+
+    /** Returns an empty list if the inputs are invalid or contain no capabilities */
+    private fun parseCliInputs(): List<Parsing> {
+        val inputsSource = inputsList.map { inputs -> inputs.map { it.toInputSource() } }
+        val types = typeList.map(LogType::of)
+
+        return try {
+            MultiParsing(inputsSource, types, subTypesList, jsonFormat = jsonFormat).parsingList
+        } catch (ex: IllegalArgumentException) {
+            ex.printStackTrace()
+            emptyList()
         }
     }
 
