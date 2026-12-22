@@ -31,6 +31,7 @@ import it.smartphonecombo.uecapabilityparser.server.ServerMode
 import it.smartphonecombo.uecapabilityparser.util.Config
 import it.smartphonecombo.uecapabilityparser.util.MultiParsing
 import it.smartphonecombo.uecapabilityparser.util.Parsing
+import java.io.IOException
 import kotlinx.serialization.json.Json
 
 object Clikt : CliktCommand(name = "uecapabilityparser") {
@@ -148,7 +149,7 @@ object Cli : CliktCommand(name = "cli") {
                         i == 0 -> it
                         else -> it.appendBeforeExtension("-${i+1}-")
                     }
-                IOUtils.outputFileOrStdout(parsing.ueLog, ueLogOutput)
+                writeCliOutput(parsing.ueLog, ueLogOutput)
             }
             csv?.let {
                 val csvOutput =
@@ -171,12 +172,12 @@ object Cli : CliktCommand(name = "cli") {
             val jsonOutput = if (it == "-") null else it
             if (parsingList.size > 1) {
                 val parsedCapabilities = parsingList.map(Parsing::capabilities)
-                IOUtils.outputFileOrStdout(
+                writeCliOutput(
                     jsonFormat.encodeToString(parsedCapabilities),
                     jsonOutput,
                 )
             } else {
-                IOUtils.outputFileOrStdout(
+                writeCliOutput(
                     jsonFormat.encodeToString(parsingList.first().capabilities),
                     jsonOutput,
                 )
@@ -197,35 +198,43 @@ object Cli : CliktCommand(name = "cli") {
         }
     }
 
+    private fun writeCliOutput(text: String, outputFile: String?) {
+        try {
+            IOUtils.outputFileOrStdout(text, outputFile)
+        } catch (ex: IOException) {
+            throw CliktError("Error ${ex.localizedMessage}", ex)
+        }
+    }
+
     private fun csvOutput(cap: Capabilities, csvPath: String?, type: LogType, newFmt: Boolean) {
         if (type in LogType.lteOnlyTypes) {
-            return IOUtils.outputFileOrStdout(IOUtils.toCsv(cap.lteCombos, newFmt), csvPath)
+            return writeCliOutput(IOUtils.toCsv(cap.lteCombos, newFmt), csvPath)
         }
 
         val lteCombos = cap.lteCombos
         if (lteCombos.isNotEmpty()) {
-            IOUtils.outputFileOrStdout(
+            writeCliOutput(
                 IOUtils.toCsv(lteCombos, newFmt),
                 csvPath?.appendBeforeExtension("-LTECA"),
             )
         }
         val nrCombos = cap.nrCombos
         if (nrCombos.isNotEmpty()) {
-            IOUtils.outputFileOrStdout(
+            writeCliOutput(
                 IOUtils.toCsv(nrCombos),
                 csvPath?.appendBeforeExtension("-NRCA"),
             )
         }
         val enDcCombos = cap.enDcCombos
         if (enDcCombos.isNotEmpty()) {
-            IOUtils.outputFileOrStdout(
+            writeCliOutput(
                 IOUtils.toCsv(enDcCombos),
                 csvPath?.appendBeforeExtension("-ENDC"),
             )
         }
         val nrDcCombos = cap.nrDcCombos
         if (nrDcCombos.isNotEmpty()) {
-            IOUtils.outputFileOrStdout(
+            writeCliOutput(
                 IOUtils.toCsv(nrDcCombos),
                 csvPath?.appendBeforeExtension("-NRDC"),
             )

@@ -20,6 +20,12 @@ internal class CliErrorTest {
 
     @Test fun emptyPcap() = assertParsingFailed(byteArrayOf(), "-j")
 
+    @Test fun unwritableJson() = assertWriteFailed("-j")
+
+    @Test fun unwritableCsv() = assertWriteFailed("-c")
+
+    @Test fun unwritableUeLog() = assertWriteFailed("-l")
+
     private fun assertParsingFailed(pcap: ByteArray, outputOption: String) {
         val input = File(tempDir, "input.pcap").apply { writeBytes(pcap) }
         val output = File(tempDir, "output")
@@ -38,5 +44,23 @@ internal class CliErrorTest {
         assertEquals(1, result.statusCode)
         assertTrue(HelpMessage.ERROR_PARSING_FAILED in result.stderr)
         assertFalse(output.exists())
+    }
+
+    private fun assertWriteFailed(outputOption: String) {
+        val output = File(tempDir, "missing/output")
+
+        val result =
+            Cli.test(
+                "-i",
+                "src/test/resources/cli/input/carrierPolicy.xml",
+                "-t",
+                "C",
+                outputOption,
+                output.path,
+                "--suppress-annoying-messages",
+            )
+
+        assertEquals(1, result.statusCode)
+        assertTrue("missing" in result.stderr)
     }
 }
