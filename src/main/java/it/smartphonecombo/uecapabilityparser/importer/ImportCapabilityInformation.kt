@@ -1614,15 +1614,9 @@ object ImportCapabilityInformation : ImportCapabilities {
         val bandCombinationsList =
             nrCapability.rootJson.getArrayAtPath(bandCombinationsPath) ?: return emptyList()
 
-        val bandCombinationsListV1720 =
-            nrCapability.rootJson.getArrayAtPath(
-                "rf-Parameters.supportedBandCombinationList-UplinkTxSwitch-v1720",
-            )
-
-        val bandCombinationsListV1800 =
-            nrCapability.rootJson.getArrayAtPath(
-                "rf-Parameters.supportedBandCombinationList-UplinkTxSwitch-v1800",
-            )
+        // Extensions of the r16 list, they have the same combos in the same order
+        val bandCombinationsListV1720 = getUlTxSwitchExtension(nrCapability, "v1720")
+        val bandCombinationsListV1800 = getUlTxSwitchExtension(nrCapability, "v1800")
 
         val list = mutableListWithCapacity<ComboNr>(bandCombinationsList.size)
         for ((comboIndex, bandCombination) in bandCombinationsList.withIndex()) {
@@ -1717,6 +1711,11 @@ object ImportCapabilityInformation : ImportCapabilities {
         }
         return list
     }
+
+    private fun getUlTxSwitchExtension(nrCapability: UENrCapabilityJson, version: String) =
+        nrCapability.rootJson.getArrayAtPath(
+            "rf-Parameters.supportedBandCombinationList-UplinkTxSwitch-$version",
+        )
 
     // Return R18 ul tx switch configs by band indexes. The order of UL1 and UL2 doesn't matter
     private fun getUlTxSwitchR18Configs(
