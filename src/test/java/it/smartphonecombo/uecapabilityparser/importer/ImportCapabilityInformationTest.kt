@@ -193,6 +193,13 @@ internal class ImportCapabilityInformationTest :
         parse("ueCapNrUlTxSwitchR16_2.json", "ueCapNrUlTxSwitchR16_2.json")
     }
 
+    // R16 combos with 2 UL layers on both bands, not valid for R16
+    // Source: https://uecaps.hennes.xyz/store/getInput?id=9b56104c-5384-4d2f-ad4f-d4e216142be7-0
+    @Test
+    fun ueCapNrUlTxSwitchR16_3() {
+        parse("ueCapNrUlTxSwitchR16_3.json", "ueCapNrUlTxSwitchR16_3.json")
+    }
+
     @Test
     fun ueCapNrUlTxSwitchR17() {
         parse("ueCapNrUlTxSwitchR17.json", "ueCapNrUlTxSwitchR17.json")
@@ -206,6 +213,21 @@ internal class ImportCapabilityInformationTest :
     @Test
     fun ueCapNrUlTxSwitchR17_3() {
         parse("ueCapNrUlTxSwitchR17_3.json", "ueCapNrUlTxSwitchR17_3.json")
+    }
+
+    // Decoded from the raw bytes, the text in the log misses the 2T2T option
+    // Source:
+    // https://uecapability.smartphonecombo.it/store/getInput?id=275e2dbc-ed2b-4eb4-a979-d41ab40f7ab3-0
+    @Test
+    fun ueCapNrUlTxSwitchR17_4() {
+        parse("ueCapNrUlTxSwitchR17_4.json", "ueCapNrUlTxSwitchR17_4.json")
+    }
+
+    // Source:
+    // https://uecapability.smartphonecombo.it/store/getInput?id=631912a6-f4fb-4c5d-865d-4dd32bd23c00-1
+    @Test
+    fun ueCapNrUlTxSwitchR17_5() {
+        parse("ueCapNrUlTxSwitchR17_5.json", "ueCapNrUlTxSwitchR17_5.json")
     }
 
     // Source:

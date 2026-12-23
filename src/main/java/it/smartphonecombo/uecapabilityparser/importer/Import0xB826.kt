@@ -13,9 +13,7 @@ import it.smartphonecombo.uecapabilityparser.io.InputSource
 import it.smartphonecombo.uecapabilityparser.model.BwClass
 import it.smartphonecombo.uecapabilityparser.model.Capabilities
 import it.smartphonecombo.uecapabilityparser.model.Mimo
-import it.smartphonecombo.uecapabilityparser.model.UplinkTxSwitchConfig
 import it.smartphonecombo.uecapabilityparser.model.UplinkTxSwitchOption
-import it.smartphonecombo.uecapabilityparser.model.UplinkTxSwitchType
 import it.smartphonecombo.uecapabilityparser.model.bandwidth.Bandwidth
 import it.smartphonecombo.uecapabilityparser.model.bandwidth.InvalidBandwidth
 import it.smartphonecombo.uecapabilityparser.model.bandwidth.toBandwidth
@@ -29,6 +27,7 @@ import it.smartphonecombo.uecapabilityparser.model.component.IComponent
 import it.smartphonecombo.uecapabilityparser.model.modulation.ModulationOrder
 import it.smartphonecombo.uecapabilityparser.model.modulation.toModulation
 import it.smartphonecombo.uecapabilityparser.util.ImportQcHelpers
+import it.smartphonecombo.uecapabilityparser.util.UplinkTxSwitchHelper
 import java.io.BufferedInputStream
 import java.io.IOException
 import java.io.InputStream
@@ -219,7 +218,11 @@ object Import0xB826 : ImportCapabilities {
         return when {
             bands.isNotEmpty() -> ComboEnDc(bands, nrBands)
             nrDcBands.isNotEmpty() -> ComboNrDc(nrBands, nrDcBands)
-            ulTxSwitchConfig != null -> ComboNr(nrBands, uplinkTxSwitch = listOf(ulTxSwitchConfig))
+            ulTxSwitchConfig != null ->
+                ComboNr(
+                    nrBands,
+                    ulTxSwitchConfigs = UplinkTxSwitchHelper.infer(ulTxSwitchConfig, nrBands),
+                )
             else -> ComboNr(nrBands)
         }
     }
@@ -608,20 +611,18 @@ object Import0xB826 : ImportCapabilities {
         return (1 shl shiftAmount) * 15
     }
 
-    private fun parseUlTxSwitch(bytes: Int, version: Int): UplinkTxSwitchConfig? {
+    /** The log has only the option, the release and the modes are inferred from the UL bands */
+    private fun parseUlTxSwitch(bytes: Int, version: Int): UplinkTxSwitchOption? {
         if (version < 13) return null
 
         val offset = if (version < 22 || version == 25) 10 else 13
 
         val ulTxSwitch = bytes.readNBits(2, offset = offset)
-        val ulTxSwitchOption =
-            when (ulTxSwitch) {
-                1 -> UplinkTxSwitchOption.SWITCHED_UL
-                2 -> UplinkTxSwitchOption.DUAL_UL
-                3 -> UplinkTxSwitchOption.BOTH
-                else -> return null
-            }
-
-        return UplinkTxSwitchConfig(UplinkTxSwitchType.R16, ulTxSwitchOption)
+        return when (ulTxSwitch) {
+            1 -> UplinkTxSwitchOption.SWITCHED_UL
+            2 -> UplinkTxSwitchOption.DUAL_UL
+            3 -> UplinkTxSwitchOption.BOTH
+            else -> null
+        }
     }
 }

@@ -4720,9 +4720,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -4784,9 +4787,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -4848,9 +4854,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -4912,9 +4921,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -4976,9 +4988,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -5040,9 +5055,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -5104,9 +5122,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -5168,9 +5189,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -5232,9 +5256,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -5296,9 +5323,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -5360,9 +5390,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -5424,9 +5457,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -5488,9 +5524,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -5552,9 +5591,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -5616,9 +5658,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -5699,9 +5744,12 @@
                     4
                 ]
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -5782,9 +5830,12 @@
                     4
                 ]
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -5865,9 +5916,12 @@
                     4
                 ]
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -5932,9 +5986,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -5999,9 +6056,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6066,9 +6126,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6133,9 +6196,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6200,9 +6266,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6267,9 +6336,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6334,9 +6406,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6401,9 +6476,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6468,9 +6546,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6535,9 +6616,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6602,9 +6686,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6669,9 +6756,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6736,9 +6826,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6803,9 +6896,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6870,9 +6966,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6940,9 +7039,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -7010,9 +7112,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -7080,9 +7185,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -7150,9 +7258,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -7220,9 +7331,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -7290,9 +7404,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -7360,9 +7477,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -7430,9 +7550,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -7500,9 +7623,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -7570,9 +7696,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -7640,9 +7769,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -7710,9 +7842,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -7780,9 +7915,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -7850,9 +7988,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -7920,9 +8061,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -8005,9 +8149,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -8087,9 +8234,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -8172,9 +8322,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -8254,9 +8407,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -8339,9 +8495,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -8421,91 +8580,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 83,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 2
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 30
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 79,
-                    "bwClassDl": "C",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    }
-                },
-                {
-                    "band": 41,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "ulTxSwitch": true
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "uplinkTxSwitch": [
-                {
-                    "type": "R16",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -8585,9 +8665,97 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 83,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 30
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 79,
+                    "bwClassDl": "C",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    }
+                },
+                {
+                    "band": 41,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "ulTxSwitch": true
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -8667,9 +8835,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -8749,9 +8920,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -8831,9 +9005,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -8913,9 +9090,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -8998,9 +9178,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9083,9 +9266,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9168,9 +9354,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9253,9 +9442,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9338,9 +9530,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9423,9 +9618,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9511,9 +9709,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9599,9 +9800,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9687,9 +9891,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9772,9 +9979,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9857,9 +10067,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9942,9 +10155,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10009,9 +10225,12 @@
                     1
                 ]
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10076,9 +10295,12 @@
                     1
                 ]
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10143,9 +10365,12 @@
                     1
                 ]
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10207,9 +10432,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10271,9 +10499,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10335,9 +10566,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10399,9 +10633,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10463,9 +10700,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10527,9 +10767,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10591,9 +10834,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10655,9 +10901,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10719,9 +10968,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10783,9 +11035,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10847,9 +11102,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10911,9 +11169,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10975,9 +11236,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11039,9 +11303,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11103,9 +11370,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11167,9 +11437,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11231,9 +11504,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11295,9 +11571,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11359,9 +11638,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11423,9 +11705,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11487,9 +11772,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11551,9 +11839,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11615,9 +11906,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11679,9 +11973,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11743,9 +12040,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11807,9 +12107,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11871,9 +12174,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11935,9 +12241,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11999,9 +12308,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12063,9 +12375,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12127,9 +12442,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12191,9 +12509,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12255,9 +12576,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12319,9 +12643,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12383,9 +12710,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12447,9 +12777,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12511,9 +12844,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12575,9 +12911,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12639,9 +12978,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12703,9 +13045,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12767,9 +13112,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12831,9 +13179,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12895,9 +13246,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12959,9 +13313,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -13023,9 +13380,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]

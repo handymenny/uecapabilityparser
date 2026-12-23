@@ -4280,9 +4280,12 @@
                     1
                 ]
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -4363,9 +4366,12 @@
                     4
                 ]
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -4430,9 +4436,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -4497,9 +4506,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -4578,9 +4590,12 @@
                     4
                 ]
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -4645,1198 +4660,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 83,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 30
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 41,
-                    "bwClassDl": "C",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 2
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "mixed",
-                        "value": [
-                            100,
-                            90
-                        ]
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 90
-                    },
-                    "ulTxSwitch": true
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "uplinkTxSwitch": [
-                {
-                    "type": "R16",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 83,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 30
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 79,
-                    "bwClassDl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    }
-                },
-                {
-                    "band": 41,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 2
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "ulTxSwitch": true
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "uplinkTxSwitch": [
-                {
-                    "type": "R16",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 80,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 40
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 79,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 2
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 41,
-                    "bwClassDl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    }
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "uplinkTxSwitch": [
-                {
-                    "type": "R16",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 80,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 40
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 79,
-                    "bwClassDl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    }
-                },
-                {
-                    "band": 41,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 2
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "ulTxSwitch": true
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "uplinkTxSwitch": [
-                {
-                    "type": "R16",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 83,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 30
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 79,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 2
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 41,
-                    "bwClassDl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    }
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "uplinkTxSwitch": [
-                {
-                    "type": "R16",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 80,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 40
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 41,
-                    "bwClassDl": "C",
-                    "bwClassUl": "C",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 2
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "mixed",
-                        "value": [
-                            100,
-                            90
-                        ]
-                    },
-                    "maxBwUl": {
-                        "type": "mixed",
-                        "value": [
-                            100,
-                            90
-                        ]
-                    },
-                    "ulTxSwitch": true
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "uplinkTxSwitch": [
-                {
-                    "type": "R17_1T2T",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 83,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 30
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 41,
-                    "bwClassDl": "C",
-                    "bwClassUl": "C",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 2
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "mixed",
-                        "value": [
-                            100,
-                            90
-                        ]
-                    },
-                    "maxBwUl": {
-                        "type": "mixed",
-                        "value": [
-                            100,
-                            90
-                        ]
-                    },
-                    "ulTxSwitch": true
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "uplinkTxSwitch": [
-                {
-                    "type": "R17_1T2T",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 83,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 30
-                    }
-                },
-                {
-                    "band": 79,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 41,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "ulTxSwitch": true
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "uplinkTxSwitch": [
-                {
-                    "type": "R18_1T",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 83,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 30
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 79,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    }
-                },
-                {
-                    "band": 41,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "ulTxSwitch": true
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "uplinkTxSwitch": [
-                {
-                    "type": "R18_1T",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 83,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 30
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 79,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 41,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    }
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "uplinkTxSwitch": [
-                {
-                    "type": "R18_1T",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 83,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 30
-                    }
-                },
-                {
-                    "band": 79,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 2
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 41,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 2
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "ulTxSwitch": true
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "uplinkTxSwitch": [
-                {
-                    "type": "R18_2T",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 83,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 30
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 79,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 2
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    }
-                },
-                {
-                    "band": 41,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 2
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "ulTxSwitch": true
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "uplinkTxSwitch": [
-                {
-                    "type": "R18_1T",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 83,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 30
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 79,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 2
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 41,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 2
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    }
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "uplinkTxSwitch": [
-                {
-                    "type": "R18_1T",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 83,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 30
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 41,
-                    "bwClassDl": "C",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 2
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "mixed",
-                        "value": [
-                            100,
-                            90
-                        ]
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 28,
-                    "bwClassDl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 2
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "maxScs": 15,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 30
-                    }
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "uplinkTxSwitch": [
-                {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -5895,6 +4724,1154 @@
                         "value": 90
                     },
                     "ulTxSwitch": true
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 83,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 30
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 79,
+                    "bwClassDl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    }
+                },
+                {
+                    "band": 41,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "ulTxSwitch": true
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 80,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 40
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 79,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 41,
+                    "bwClassDl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    }
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 80,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 40
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 79,
+                    "bwClassDl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    }
+                },
+                {
+                    "band": 41,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "ulTxSwitch": true
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 83,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 30
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 79,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 41,
+                    "bwClassDl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    }
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 80,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 40
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 41,
+                    "bwClassDl": "C",
+                    "bwClassUl": "C",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "mixed",
+                        "value": [
+                            100,
+                            90
+                        ]
+                    },
+                    "maxBwUl": {
+                        "type": "mixed",
+                        "value": [
+                            100,
+                            90
+                        ]
+                    },
+                    "ulTxSwitch": true
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 83,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 30
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 41,
+                    "bwClassDl": "C",
+                    "bwClassUl": "C",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "mixed",
+                        "value": [
+                            100,
+                            90
+                        ]
+                    },
+                    "maxBwUl": {
+                        "type": "mixed",
+                        "value": [
+                            100,
+                            90
+                        ]
+                    },
+                    "ulTxSwitch": true
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 83,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 30
+                    }
+                },
+                {
+                    "band": 79,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 41,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "ulTxSwitch": true
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 83,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 30
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 79,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    }
+                },
+                {
+                    "band": 41,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "ulTxSwitch": true
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 83,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 30
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 79,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 41,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    }
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 83,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 30
+                    }
+                },
+                {
+                    "band": 79,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 41,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "ulTxSwitch": true
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T",
+                        "MODE_1T2T",
+                        "MODE_2T2T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 83,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 30
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 79,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    }
+                },
+                {
+                    "band": 41,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "ulTxSwitch": true
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T",
+                        "MODE_1T2T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 83,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 30
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 79,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 41,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    }
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T",
+                        "MODE_1T2T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 83,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 30
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 41,
+                    "bwClassDl": "C",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "mixed",
+                        "value": [
+                            100,
+                            90
+                        ]
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "ulTxSwitch": true
                 },
                 {
                     "band": 28,
@@ -5918,9 +5895,99 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 83,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 30
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 41,
+                    "bwClassDl": "C",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "mixed",
+                        "value": [
+                            100,
+                            90
+                        ]
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 90
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 28,
+                    "bwClassDl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "maxScs": 15,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 30
+                    }
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6017,9 +6084,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6116,9 +6186,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6203,9 +6276,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6315,9 +6391,14 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R18_2T",
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T",
+                        "MODE_1T2T",
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6427,9 +6508,13 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R18_1T",
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T",
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6539,9 +6624,13 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R18_1T",
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T",
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6619,9 +6708,12 @@
                     4
                 ]
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6700,9 +6792,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6767,9 +6862,12 @@
                     1
                 ]
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -6831,9 +6929,12 @@
                 "type": "single",
                 "value": 0
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]

@@ -423,9 +423,12 @@
                     4
                 ]
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -490,9 +493,12 @@
                     4
                 ]
             },
-            "uplinkTxSwitch": [
+            "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
