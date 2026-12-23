@@ -86,7 +86,7 @@ object ImportQcHelpers {
             }
         }
         if (list.isEmpty() && error != null) {
-            throw IllegalArgumentException("Invalid hexdump", error)
+            throw IllegalArgumentException("Invalid hexdump: ${error.message}", error)
         }
 
         val lteCombos = if (lte) list.flatMap(Capabilities::lteCombos) else emptyList()
