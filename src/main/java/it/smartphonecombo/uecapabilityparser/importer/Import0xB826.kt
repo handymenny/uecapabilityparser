@@ -219,7 +219,8 @@ object Import0xB826 : ImportCapabilities {
         return when {
             bands.isNotEmpty() -> ComboEnDc(bands, nrBands)
             nrDcBands.isNotEmpty() -> ComboNrDc(nrBands, nrDcBands)
-            ulTxSwitchConfig != null -> ComboNr(nrBands, uplinkTxSwitch = listOf(ulTxSwitchConfig))
+            ulTxSwitchConfig != null ->
+                ComboNr(nrBands, ulTxSwitchConfigs = listOf(ulTxSwitchConfig))
             else -> ComboNr(nrBands)
         }
     }

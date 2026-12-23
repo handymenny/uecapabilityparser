@@ -14,7 +14,7 @@ import kotlinx.serialization.Transient
 data class ComboNr(
     @SerialName("components") override val masterComponents: List<ComponentNr>,
     override val bcs: BCS = EmptyBCS,
-    val uplinkTxSwitch: List<UplinkTxSwitchConfig> = emptyList(),
+    val ulTxSwitchConfigs: List<UplinkTxSwitchConfig> = emptyList(),
 ) : ICombo {
     @Transient
     override var featureSet: Int = 0
@@ -24,8 +24,8 @@ data class ComboNr(
         masterComponents: List<ComponentNr>,
         featureSet: Int,
         bcs: BCS = EmptyBCS,
-        uplinkTxSwitch: List<UplinkTxSwitchConfig> = emptyList(),
-    ) : this(masterComponents, bcs, uplinkTxSwitch) {
+        ulTxSwitchConfigs: List<UplinkTxSwitchConfig> = emptyList(),
+    ) : this(masterComponents, bcs, ulTxSwitchConfigs) {
         this.featureSet = featureSet
     }
 

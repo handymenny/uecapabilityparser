@@ -1841,10 +1841,10 @@ object ImportCapabilityInformation : ImportCapabilities {
 
     private fun sanitizeUlTxSwitch(nrCombos: List<ComboNr>): List<ComboNr> {
         // nothing to do here
-        if (nrCombos.all { it.uplinkTxSwitch.isEmpty() }) return nrCombos
+        if (nrCombos.all { it.ulTxSwitchConfigs.isEmpty() }) return nrCombos
 
         return nrCombos.map { combo ->
-            if (combo.uplinkTxSwitch.isEmpty()) return@map combo
+            if (combo.ulTxSwitchConfigs.isEmpty()) return@map combo
 
             val layersWith2tx = combo.componentsNr.count { it.ulTxSwitch && it.mimoUL.max() >= 2 }
             val multiple2tx = layersWith2tx > 1
@@ -1855,7 +1855,7 @@ object ImportCapabilityInformation : ImportCapabilities {
                 combo.componentsNr.any { it.ulTxSwitch && it.classUL > "A".toBwClass() }
 
             val newUlTxSwitch =
-                combo.uplinkTxSwitch.mapNotNull {
+                combo.ulTxSwitchConfigs.mapNotNull {
                     when (it.type) {
                         // According to 3GPP TS 38.306 16.7.0, drop R16 (1Tx-2Tx) if 2 layers
                         // support 2TX
@@ -1873,10 +1873,10 @@ object ImportCapabilityInformation : ImportCapabilities {
                 }
 
             // if nothing changed, don't allocate a new combo
-            if (combo.uplinkTxSwitch == newUlTxSwitch) {
+            if (combo.ulTxSwitchConfigs == newUlTxSwitch) {
                 combo
             } else {
-                combo.copy(uplinkTxSwitch = newUlTxSwitch.distinct())
+                combo.copy(ulTxSwitchConfigs = newUlTxSwitch.distinct())
             }
         }
     }
