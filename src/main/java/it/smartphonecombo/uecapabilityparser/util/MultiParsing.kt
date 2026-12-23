@@ -20,6 +20,7 @@ import it.smartphonecombo.uecapabilityparser.model.index.IndexLine
 import it.smartphonecombo.uecapabilityparser.model.index.LibraryIndex
 import it.smartphonecombo.uecapabilityparser.model.index.MultiIndexLine
 import it.smartphonecombo.uecapabilityparser.server.RequestMultiPart
+import it.smartphonecombo.uecapabilityparser.util.ImportQcHelpers.splitPmFrom0xB826
 import java.time.Instant
 import java.util.*
 import kotlinx.serialization.json.Json
@@ -95,6 +96,17 @@ class MultiParsing(
                 inputSource = SequenceInputSource(inputs)
             }
 
+            // The RF and PM lists are independent, so each one has its own capabilities and input
+            if (type == LogType.QNR) {
+                val split = splitPmFrom0xB826(inputSource.readText())
+                if (split != null) {
+                    val prefix = if (description.isEmpty()) "" else "$description - "
+                    parsedCapabilities.addParsing(split.first.toInputSource(), type, "${prefix}RF")
+                    parsedCapabilities.addParsing(split.second.toInputSource(), type, "${prefix}PM")
+                    continue
+                }
+            }
+
             try {
                 parsedCapabilities.add(
                     Parsing(
@@ -115,6 +127,20 @@ class MultiParsing(
         }
         parsedCapabilities.addAll(subMultiParsingList.flatMap { it.parsingList })
         return parsedCapabilities
+    }
+
+    private fun MutableList<Parsing>.addParsing(
+        input: InputSource,
+        type: LogType,
+        description: String,
+    ) {
+        try {
+            add(Parsing(input, null, null, Rat.EUTRA, type, description, jsonFormat))
+        } catch (ex: Exception) {
+            if (!skipUnreadable) throw ex
+
+            System.err.println("Warning: skipped unreadable capability ($description): $ex")
+        }
     }
 
     fun store(libraryIndex: LibraryIndex, path: String, compression: Boolean): MultiIndexLine {

@@ -118,6 +118,25 @@ object Import0xB826 : ImportCapabilities {
     }
 
     /**
+     * Returns true if the combos in [input] come from the PM list, it only reads the header.
+     *
+     * Logs that are empty, without a source or that can't be read are not considered PM.
+     */
+    fun isFromPm(input: InputSource): Boolean =
+        try {
+            BufferedInputStream(input.inputStream()).use { stream ->
+                val capabilities = Capabilities()
+                ImportQcHelpers.getQcDiagLogSize(stream, input.size().toInt(), capabilities)
+                val version = stream.readUShortLE()
+                stream.skipBytes(2)
+                val numCombos = getNumCombos(stream, version, capabilities)
+                getSource(version, stream) == "PM" && numCombos > 0
+            }
+        } catch (_: Exception) {
+            false
+        }
+
+    /**
      * Returns the source of the combos list.
      *
      * It can be "RF", "PM", "RF_ENDC", "RF_NRCA" or "RF_NRDC".

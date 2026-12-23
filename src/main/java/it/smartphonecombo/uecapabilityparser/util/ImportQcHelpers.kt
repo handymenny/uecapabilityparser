@@ -1,6 +1,7 @@
 package it.smartphonecombo.uecapabilityparser.util
 
 import it.smartphonecombo.uecapabilityparser.extension.decodeHex
+import it.smartphonecombo.uecapabilityparser.extension.distinctAndSorted
 import it.smartphonecombo.uecapabilityparser.extension.mutableListWithCapacity
 import it.smartphonecombo.uecapabilityparser.extension.preformatHex
 import it.smartphonecombo.uecapabilityparser.extension.readUShortLE
@@ -62,6 +63,26 @@ object ImportQcHelpers {
         }
     }
 
+    /**
+     * Split the 0xB826 hexdumps in [input] between the ones from RF and the ones from PM.
+     *
+     * Return null if there is nothing to split. The hexdumps without a source are kept with RF.
+     */
+    fun splitPmFrom0xB826(input: String): Pair<String, String>? {
+        val hexdumps = splitHex(input).filter(String::isNotBlank).map(String::preformatHex)
+        val (pm, rf) =
+            hexdumps.partition {
+                try {
+                    Import0xB826.isFromPm(it.decodeHex().toInputSource())
+                } catch (_: IllegalArgumentException) {
+                    false
+                }
+            }
+        if (pm.isEmpty() || rf.isEmpty()) return null
+
+        return Pair(rf.joinToString("\n\n"), pm.joinToString("\n\n"))
+    }
+
     fun parseMultiple0xB826(input: String): Capabilities {
         return parseMultipleQcDiag(input, false)
     }
@@ -90,9 +111,12 @@ object ImportQcHelpers {
         }
 
         val lteCombos = if (lte) list.flatMap(Capabilities::lteCombos) else emptyList()
-        val enDcCombos = if (!lte) list.flatMap(Capabilities::enDcCombos) else emptyList()
-        val nrCombos = if (!lte) list.flatMap(Capabilities::nrCombos) else emptyList()
-        val nrDcCombos = if (!lte) list.flatMap(Capabilities::nrDcCombos) else emptyList()
+        val enDcCombos =
+            if (!lte) list.flatMap(Capabilities::enDcCombos).distinctAndSorted() else emptyList()
+        val nrCombos =
+            if (!lte) list.flatMap(Capabilities::nrCombos).distinctAndSorted() else emptyList()
+        val nrDcCombos =
+            if (!lte) list.flatMap(Capabilities::nrDcCombos).distinctAndSorted() else emptyList()
 
         val metadataList = list.map(Capabilities::metadata)
 
