@@ -20,6 +20,26 @@ internal class CliErrorTest {
 
     @Test fun emptyPcap() = assertParsingFailed(byteArrayOf(), "-j")
 
+    @Test
+    fun encrypted0xB826() {
+        val output = File(tempDir, "output")
+
+        val result =
+            Cli.test(
+                "-i",
+                "src/test/resources/cli/input/0xB826Encrypted.txt",
+                "-t",
+                "QNR",
+                "-j",
+                output.path,
+                "--suppress-annoying-messages",
+            )
+
+        assertEquals(1, result.statusCode)
+        assertTrue(HelpMessage.ERROR_PARSING_FAILED in result.stderr)
+        assertFalse(output.exists())
+    }
+
     @Test fun unwritableJson() = assertWriteFailed("-j")
 
     @Test fun unwritableCsv() = assertWriteFailed("-c")

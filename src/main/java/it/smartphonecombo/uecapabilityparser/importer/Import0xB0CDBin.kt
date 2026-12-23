@@ -79,6 +79,8 @@ object Import0xB0CDBin : ImportCapabilities {
             }
 
             val numCombos = stream.readUByte()
+            // It's always 0 if this is a 0xB826
+            require(numCombos > 0) { "the log may be invalid or encrypted" }
             if (debug) {
                 echoSafe("Num Combos $numCombos\n")
             }

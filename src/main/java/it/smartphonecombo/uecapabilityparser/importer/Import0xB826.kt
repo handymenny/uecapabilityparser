@@ -78,6 +78,8 @@ object Import0xB826 : ImportCapabilities {
             if (debug) {
                 echoSafe("Num Combos $numCombos\n")
             }
+            // Every combo needs more than one byte
+            requireValidHeader(numCombos <= logSize)
             capabilities.setMetadata("numCombos", numCombos)
 
             val source: String? = getSource(version, stream)
@@ -130,6 +132,8 @@ object Import0xB826 : ImportCapabilities {
 
         // Parse source field
         val sourceIndex = stream.readUByte()
+        // The known indexes are up to 5, leave some room for the unknown ones
+        requireValidHeader(sourceIndex < 16)
         return getSourceFromIndex(sourceIndex)
     }
 
@@ -152,8 +156,17 @@ object Import0xB826 : ImportCapabilities {
             echoSafe("Total Numb Combos $totalCombos\n")
             echoSafe("Index $index\n")
         }
-        return stream.readUShortLE()
+        val numCombos = stream.readUShortLE()
+        requireValidHeader(index + numCombos <= totalCombos)
+        return numCombos
     }
+
+    /**
+     * The fields of the header are random if the log is encrypted or not a 0xB826, so fail if they
+     * aren't consistent instead of returning garbage combos.
+     */
+    private fun requireValidHeader(valid: Boolean) =
+        require(valid) { "the log may be invalid or encrypted" }
 
     /** Parses a combo */
     private fun parseCombo(stream: InputStream, version: Int, source: String?): ICombo {
