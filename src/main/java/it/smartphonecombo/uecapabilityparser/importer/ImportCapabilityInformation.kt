@@ -30,7 +30,6 @@ import it.smartphonecombo.uecapabilityparser.model.Rat
 import it.smartphonecombo.uecapabilityparser.model.SingleBCS
 import it.smartphonecombo.uecapabilityparser.model.UplinkTxSwitchConfig
 import it.smartphonecombo.uecapabilityparser.model.UplinkTxSwitchOption
-import it.smartphonecombo.uecapabilityparser.model.UplinkTxSwitchType
 import it.smartphonecombo.uecapabilityparser.model.band.BandBoxed
 import it.smartphonecombo.uecapabilityparser.model.band.BandLteDetails
 import it.smartphonecombo.uecapabilityparser.model.band.BandNrDetails
@@ -70,8 +69,8 @@ import it.smartphonecombo.uecapabilityparser.model.ratcapabilities.IRatCapabilit
 import it.smartphonecombo.uecapabilityparser.model.ratcapabilities.RatCapabilitiesLte
 import it.smartphonecombo.uecapabilityparser.model.ratcapabilities.RatCapabilitiesNr
 import it.smartphonecombo.uecapabilityparser.model.ratcapabilities.UeType
-import it.smartphonecombo.uecapabilityparser.model.toBwClass
 import it.smartphonecombo.uecapabilityparser.model.toMimo
+import it.smartphonecombo.uecapabilityparser.util.UplinkTxSwitchHelper
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -170,7 +169,7 @@ object ImportCapabilityInformation : ImportCapabilities {
                     )
                     .typedList<ComboNr>()
             // sanitize UL TX Switch
-            comboList.nrCombos = sanitizeUlTxSwitch(saCombosWithFreatures)
+            comboList.nrCombos = saCombosWithFreatures.map(UplinkTxSwitchHelper::resolve)
 
             val nrDcCombos = getNrDcBandCombinations(nr, nrCaCombos)
             val nrDcComboWithFeatures =
@@ -1615,6 +1614,7 @@ object ImportCapabilityInformation : ImportCapabilities {
             nrCapability.rootJson.getArrayAtPath(bandCombinationsPath) ?: return emptyList()
 
         // Extensions of the r16 list, they have the same combos in the same order
+        val bandCombinationsListV1700 = getUlTxSwitchExtension(nrCapability, "v1700")
         val bandCombinationsListV1720 = getUlTxSwitchExtension(nrCapability, "v1720")
         val bandCombinationsListV1800 = getUlTxSwitchExtension(nrCapability, "v1800")
 
@@ -1638,8 +1638,13 @@ object ImportCapabilityInformation : ImportCapabilities {
             val bandPairs = bandCombination.getArray("supportedBandPairListNR-r16") ?: continue
             val configsR18 =
                 getUlTxSwitchR18Configs(bandCombinationsListV1800?.getOrNull(comboIndex))
+            // Same pairs of supportedBandPairListNR-r16, in the same order
+            val bandPairsV1700 =
+                bandCombinationsListV1700
+                    ?.getOrNull(comboIndex)
+                    ?.getArray("supportedBandPairListNR-v1700")
 
-            for (pairs in bandPairs) {
+            for ((pairIndex, pairs) in bandPairs.withIndex()) {
                 // -1 because index start from 1
                 val ul1 = pairs.getInt("bandIndexUL1-r16")?.minus(1)
                 val ul2 = pairs.getInt("bandIndexUL2-r16")?.minus(1)
@@ -1666,7 +1671,7 @@ object ImportCapabilityInformation : ImportCapabilities {
                     }
                 if (ulTxSwitchOptionR16 != UplinkTxSwitchOption.NONE) {
                     ulTxSwitchConfigs.add(
-                        UplinkTxSwitchConfig(UplinkTxSwitchType.R16, ulTxSwitchOptionR16),
+                        UplinkTxSwitchConfig(16, UplinkTxSwitchHelper.modes1T, ulTxSwitchOptionR16),
                     )
                 }
 
@@ -1682,9 +1687,16 @@ object ImportCapabilityInformation : ImportCapabilities {
                             .run { UplinkTxSwitchOption.valueOf(this) }
                     }
 
-                if (ulTxSwitchOptionR17 != UplinkTxSwitchOption.NONE) {
+                // The option is per combo and SUL doesn't have it: only the 2T2T period tells which
+                // pairs support 2Tx-2Tx
+                val has2T2TPeriod =
+                    bandPairsV1700
+                        ?.getOrNull(pairIndex)
+                        ?.getString("uplinkTxSwitchingPeriod2T2T-r17") != null
+
+                if (has2T2TPeriod && ulTxSwitchOptionR17 != UplinkTxSwitchOption.NONE) {
                     ulTxSwitchConfigs.add(
-                        UplinkTxSwitchConfig(UplinkTxSwitchType.R17_2T2T, ulTxSwitchOptionR17),
+                        UplinkTxSwitchConfig(17, UplinkTxSwitchHelper.modes2T, ulTxSwitchOptionR17),
                     )
                 }
 
@@ -1736,9 +1748,11 @@ object ImportCapabilityInformation : ImportCapabilities {
             // The 1T period is mandatory, the 2T period is present only if 2Tx-2Tx is supported
             val periods = pair.getObject("uplinkTxSwitchingPeriodForBandPair-r18")
             val supports2T = periods?.getString("switchingPeriodFor2T-r18") != null
-            val type = if (supports2T) UplinkTxSwitchType.R18_2T else UplinkTxSwitchType.R18_1T
 
-            configs[setOf(ul1, ul2)] = UplinkTxSwitchConfig(type, option)
+            val modes =
+                if (supports2T) UplinkTxSwitchHelper.allModes else UplinkTxSwitchHelper.modes1T
+
+            configs[setOf(ul1, ul2)] = UplinkTxSwitchConfig(18, modes, option)
         }
         return configs
     }
@@ -1836,47 +1850,5 @@ object ImportCapabilityInformation : ImportCapabilities {
         val isRedCap = redCapParameters?.getString("supportOfRedCap-r17") != null
 
         return if (isRedCap) UeType.RED_CAP_R17 else defaultType
-    }
-
-    private fun sanitizeUlTxSwitch(nrCombos: List<ComboNr>): List<ComboNr> {
-        // nothing to do here
-        if (nrCombos.all { it.ulTxSwitchConfigs.isEmpty() }) return nrCombos
-
-        return nrCombos.map { combo ->
-            if (combo.ulTxSwitchConfigs.isEmpty()) return@map combo
-
-            val layersWith2tx = combo.componentsNr.count { it.ulTxSwitch && it.mimoUL.max() >= 2 }
-            val multiple2tx = layersWith2tx > 1
-
-            // An ul tx switching pair has bw class B or above
-            // (comparable order: NONE, INVALID, A, B...)
-            val has3ccOrMore =
-                combo.componentsNr.any { it.ulTxSwitch && it.classUL > "A".toBwClass() }
-
-            val newUlTxSwitch =
-                combo.ulTxSwitchConfigs.mapNotNull {
-                    when (it.type) {
-                        // According to 3GPP TS 38.306 16.7.0, drop R16 (1Tx-2Tx) if 2 layers
-                        // support 2TX
-                        UplinkTxSwitchType.R16 if multiple2tx -> null
-                        // 2T2T needs two non-contiguous 2Tx carriers
-                        UplinkTxSwitchType.R17_2T2T if !multiple2tx -> null
-                        // For 3CCs the applicable feature is R17 1T2T, R16 1T2T doesn't support 3CC
-                        UplinkTxSwitchType.R16 if has3ccOrMore ->
-                            it.copy(type = UplinkTxSwitchType.R17_1T2T)
-                        // 2Tx-2Tx needs two 2Tx carriers, otherwise only 1Tx-2Tx is possible
-                        UplinkTxSwitchType.R18_2T if !multiple2tx ->
-                            it.copy(type = UplinkTxSwitchType.R18_1T)
-                        else -> it
-                    }
-                }
-
-            // if nothing changed, don't allocate a new combo
-            if (combo.ulTxSwitchConfigs == newUlTxSwitch) {
-                combo
-            } else {
-                combo.copy(ulTxSwitchConfigs = newUlTxSwitch.distinct())
-            }
-        }
     }
 }

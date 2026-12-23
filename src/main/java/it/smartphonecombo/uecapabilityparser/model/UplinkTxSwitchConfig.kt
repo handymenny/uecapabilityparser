@@ -22,13 +22,15 @@ enum class UplinkTxSwitchOption {
 }
 
 @Serializable
-enum class UplinkTxSwitchType {
-    R16, // 1Tx-2Tx across 2 carriers
-    R17_1T2T, // 1Tx-2Tx across 3 carriers (1 + 2 contiguous)
-    R17_2T2T, // 2Tx-2Tx across 3 carriers (1 + 2 contiguous)
-    R18_1T, //  1Tx-1Tx, 1Tx-2Tx across 4 carriers
-    R18_2T, // 2Tx-2Tx across 4 carriers
+enum class UplinkTxSwitchMode {
+    MODE_1T1T, // 1Tx-1Tx
+    MODE_1T2T, // 1Tx-2Tx
+    MODE_2T2T, // 2Tx-2Tx
 }
 
 @Serializable
-data class UplinkTxSwitchConfig(val type: UplinkTxSwitchType, val option: UplinkTxSwitchOption)
+data class UplinkTxSwitchConfig(
+    val release: Int,
+    val modes: List<UplinkTxSwitchMode>,
+    val option: UplinkTxSwitchOption,
+)

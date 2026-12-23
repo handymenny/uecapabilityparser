@@ -8441,7 +8441,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -8524,7 +8527,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -8607,7 +8613,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -8690,7 +8699,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -8773,7 +8785,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -8856,7 +8871,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -8937,7 +8955,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9018,7 +9039,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9099,7 +9123,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9180,7 +9207,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9261,7 +9291,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9342,7 +9375,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9423,7 +9459,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T1T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9504,7 +9543,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T1T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9585,7 +9627,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9666,7 +9711,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -9689,195 +9737,6 @@
                         "type": "single",
                         "value": 20
                     }
-                },
-                {
-                    "band": 78,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 8
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 1,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 50
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 50
-                    },
-                    "ulTxSwitch": true
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "ulTxSwitchConfigs": [
-                {
-                    "type": "R18_1T",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 81,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 20
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 78,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 8
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    }
-                },
-                {
-                    "band": 1,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 50
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 50
-                    },
-                    "ulTxSwitch": true
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "ulTxSwitchConfigs": [
-                {
-                    "type": "R18_1T",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 81,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 20
-                    },
-                    "ulTxSwitch": true
                 },
                 {
                     "band": 78,
@@ -9939,6 +9798,201 @@
                     "maxBwUl": {
                         "type": "single",
                         "value": 50
+                    },
+                    "ulTxSwitch": true
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 81,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 20
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 78,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 8
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    }
+                },
+                {
+                    "band": 1,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 50
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 50
+                    },
+                    "ulTxSwitch": true
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 81,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 20
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 78,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 8
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 1,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 50
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 50
                     }
                 }
             ],
@@ -9948,7 +10002,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R18_1T",
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10042,7 +10099,12 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R18_2T",
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T",
+                        "MODE_1T2T",
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10136,7 +10198,11 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R18_1T",
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T",
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10230,7 +10296,11 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R18_1T",
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T",
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10311,464 +10381,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 81,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 20
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 78,
-                    "bwClassDl": "C",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 2
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 1,
-                    "bwClassDl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "maxScs": 15,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 50
-                    }
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "ulTxSwitchConfigs": [
-                {
-                    "type": "R16",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 81,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 20
-                    }
-                },
-                {
-                    "band": 78,
-                    "bwClassDl": "C",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 1,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 50
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 50
-                    },
-                    "ulTxSwitch": true
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "ulTxSwitchConfigs": [
-                {
-                    "type": "R18_1T",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 81,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 20
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 78,
-                    "bwClassDl": "C",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    }
-                },
-                {
-                    "band": 1,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 50
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 50
-                    },
-                    "ulTxSwitch": true
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "ulTxSwitchConfigs": [
-                {
-                    "type": "R18_1T",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 81,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 20
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 78,
-                    "bwClassDl": "C",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 1,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 50
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 50
-                    }
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "ulTxSwitchConfigs": [
-                {
-                    "type": "R18_1T",
-                    "option": "SWITCHED_UL"
-                }
-            ]
-        },
-        {
-            "components": [
-                {
-                    "band": 81,
-                    "bwClassUl": "A",
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 1
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 20
-                    }
-                },
-                {
-                    "band": 78,
-                    "bwClassDl": "C",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 2
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "bw90mhzSupported": true,
-                    "maxScs": 30,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 100
-                    },
-                    "ulTxSwitch": true
-                },
-                {
-                    "band": 1,
-                    "bwClassDl": "A",
-                    "bwClassUl": "A",
-                    "mimoDl": {
-                        "type": "single",
-                        "value": 4
-                    },
-                    "mimoUl": {
-                        "type": "single",
-                        "value": 2
-                    },
-                    "modulationDl": {
-                        "type": "single",
-                        "value": "qam1024"
-                    },
-                    "modulationUl": {
-                        "type": "single",
-                        "value": "qam256"
-                    },
-                    "maxScs": 15,
-                    "maxBwDl": {
-                        "type": "single",
-                        "value": 50
-                    },
-                    "maxBwUl": {
-                        "type": "single",
-                        "value": 50
-                    },
-                    "ulTxSwitch": true
-                }
-            ],
-            "bcs": {
-                "type": "single",
-                "value": 0
-            },
-            "ulTxSwitchConfigs": [
-                {
-                    "type": "R18_2T",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T1T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10822,7 +10438,91 @@
                     "maxBwUl": {
                         "type": "single",
                         "value": 100
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 1,
+                    "bwClassDl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "maxScs": 15,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 50
                     }
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 81,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 20
+                    }
+                },
+                {
+                    "band": 78,
+                    "bwClassDl": "C",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "ulTxSwitch": true
                 },
                 {
                     "band": 1,
@@ -10834,7 +10534,7 @@
                     },
                     "mimoUl": {
                         "type": "single",
-                        "value": 2
+                        "value": 1
                     },
                     "modulationDl": {
                         "type": "single",
@@ -10862,7 +10562,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R18_1T",
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -10886,6 +10589,199 @@
                         "value": 20
                     },
                     "ulTxSwitch": true
+                },
+                {
+                    "band": 78,
+                    "bwClassDl": "C",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    }
+                },
+                {
+                    "band": 1,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 50
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 50
+                    },
+                    "ulTxSwitch": true
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 81,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 20
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 78,
+                    "bwClassDl": "C",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 1,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 50
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 50
+                    }
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 81,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 20
+                    }
                 },
                 {
                     "band": 78,
@@ -10947,6 +10843,204 @@
                     "maxBwUl": {
                         "type": "single",
                         "value": 50
+                    },
+                    "ulTxSwitch": true
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T",
+                        "MODE_1T2T",
+                        "MODE_2T2T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 81,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 20
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 78,
+                    "bwClassDl": "C",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    }
+                },
+                {
+                    "band": 1,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 50
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 50
+                    },
+                    "ulTxSwitch": true
+                }
+            ],
+            "bcs": {
+                "type": "single",
+                "value": 0
+            },
+            "ulTxSwitchConfigs": [
+                {
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T",
+                        "MODE_1T2T"
+                    ],
+                    "option": "SWITCHED_UL"
+                }
+            ]
+        },
+        {
+            "components": [
+                {
+                    "band": 81,
+                    "bwClassUl": "A",
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 1
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 20
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 78,
+                    "bwClassDl": "C",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "bw90mhzSupported": true,
+                    "maxScs": 30,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 100
+                    },
+                    "ulTxSwitch": true
+                },
+                {
+                    "band": 1,
+                    "bwClassDl": "A",
+                    "bwClassUl": "A",
+                    "mimoDl": {
+                        "type": "single",
+                        "value": 4
+                    },
+                    "mimoUl": {
+                        "type": "single",
+                        "value": 2
+                    },
+                    "modulationDl": {
+                        "type": "single",
+                        "value": "qam1024"
+                    },
+                    "modulationUl": {
+                        "type": "single",
+                        "value": "qam256"
+                    },
+                    "maxScs": 15,
+                    "maxBwDl": {
+                        "type": "single",
+                        "value": 50
+                    },
+                    "maxBwUl": {
+                        "type": "single",
+                        "value": 50
                     }
                 }
             ],
@@ -10956,7 +11050,11 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R18_1T",
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T",
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11037,7 +11135,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T1T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11118,7 +11219,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11212,7 +11316,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R18_1T",
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11306,7 +11413,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R18_1T",
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11400,7 +11510,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R18_1T",
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11494,7 +11607,12 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R18_2T",
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T",
+                        "MODE_1T2T",
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11588,7 +11706,11 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R18_1T",
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T",
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11682,7 +11804,11 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R18_1T",
+                    "release": 18,
+                    "modes": [
+                        "MODE_1T1T",
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11763,7 +11889,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11844,7 +11973,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -11925,7 +12057,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12006,7 +12141,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12073,7 +12211,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12140,7 +12281,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12207,7 +12351,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12274,7 +12421,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12341,7 +12491,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12408,7 +12561,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12475,7 +12631,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12542,7 +12701,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12609,7 +12771,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12676,7 +12841,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12743,7 +12911,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12810,7 +12981,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12877,7 +13051,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -12944,7 +13121,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -13008,7 +13188,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -13072,7 +13255,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -13136,7 +13322,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -13200,7 +13389,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -13264,7 +13456,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -13328,7 +13523,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -13392,7 +13590,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_2T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_2T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
@@ -13456,7 +13657,10 @@
             },
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R17_1T2T",
+                    "release": 17,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]

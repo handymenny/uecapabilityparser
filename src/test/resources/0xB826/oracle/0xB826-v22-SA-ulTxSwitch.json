@@ -1596,7 +1596,10 @@
             ],
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "BOTH"
                 }
             ]
@@ -2347,7 +2350,10 @@
             ],
             "ulTxSwitchConfigs": [
                 {
-                    "type": "R16",
+                    "release": 16,
+                    "modes": [
+                        "MODE_1T2T"
+                    ],
                     "option": "SWITCHED_UL"
                 }
             ]
