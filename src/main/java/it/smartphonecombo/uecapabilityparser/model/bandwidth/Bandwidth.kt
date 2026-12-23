@@ -30,7 +30,7 @@ sealed interface Bandwidth : Comparable<Bandwidth> {
                 } else if (list.size == 1 || list.distinct().count() == 1) {
                     from(list.first())
                 } else {
-                    MixedBandwidth(list.sortedDescending())
+                    MixedBandwidth(list)
                 }
 
             return result

@@ -212,4 +212,12 @@ internal class ImportCapabilityInformationTest :
     fun ueCapNrWithEutraAndMrdc() {
         parse("ueCapNrWithEutraAndMrdc.json", "ueCapNrWithEutraAndMrdc.json")
     }
+
+    // The carriers with the widest bandwidth don't always have the highest mimo
+    // Source:
+    // https://uecapability.smartphonecombo.it/store/getInput?id=7c8c4471-b6c2-47e8-8516-128e09ede359-0
+    @Test
+    fun ueCapNrMixedMimoAndBw() {
+        parse("ueCapNrMixedMimoAndBw.json", "ueCapNrMixedMimoAndBw.json")
+    }
 }

@@ -34,7 +34,7 @@ sealed interface Modulation : Comparable<Modulation> {
                 } else if (modulationList.size == 1 || modulationList.distinct().count() == 1) {
                     from(modulationList.first())
                 } else {
-                    MixedModulation(modulationList.sortedDescending())
+                    MixedModulation(modulationList)
                 }
 
             return result
