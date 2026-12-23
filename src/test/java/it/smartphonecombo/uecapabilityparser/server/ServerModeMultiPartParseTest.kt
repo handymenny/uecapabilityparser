@@ -162,6 +162,36 @@ internal class ServerModeMultiPartParseTest {
     }
 
     @Test
+    fun b0CDFromMixedScat() {
+        javalinJsonTest(
+            request =
+                buildJsonArray {
+                    addJsonObject {
+                        put("type", "QLTE")
+                        putJsonArray("inputIndexes") { add(0) }
+                    }
+                },
+            files = listOf("$inputPath/0xB0CDAnd0xB826Scat.txt"),
+            oraclePath = "$oraclePath/0xB0CDFromMixedScat.json",
+        )
+    }
+
+    @Test
+    fun b826FromMixedScat() {
+        javalinJsonTest(
+            request =
+                buildJsonArray {
+                    addJsonObject {
+                        put("type", "QNR")
+                        putJsonArray("inputIndexes") { add(0) }
+                    }
+                },
+            files = listOf("$inputPath/0xB0CDAnd0xB826Scat.txt"),
+            oraclePath = "$oraclePath/0xB826FromMixedScat.json",
+        )
+    }
+
+    @Test
     fun b826Multi0x9801() {
         javalinJsonTest(
             request =
@@ -765,6 +795,19 @@ internal class ServerModeMultiPartParseTest {
             },
             HttpStatus.BAD_REQUEST,
             listOf(File.createTempFile("empty-", ".pcap").apply { deleteOnExit() }.path),
+        )
+
+    @Test
+    fun encrypted0xB826() =
+        assertStatus(
+            buildJsonArray {
+                addJsonObject {
+                    put("type", "QNR")
+                    putJsonArray("inputIndexes") { add(0) }
+                }
+            },
+            HttpStatus.BAD_REQUEST,
+            listOf("$inputPath/0xB826Encrypted.txt"),
         )
 
     @Test
