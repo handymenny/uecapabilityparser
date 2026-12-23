@@ -7,6 +7,7 @@ import it.smartphonecombo.uecapabilityparser.extension.readNBits
 import it.smartphonecombo.uecapabilityparser.extension.readUByte
 import it.smartphonecombo.uecapabilityparser.extension.readUShortLE
 import it.smartphonecombo.uecapabilityparser.extension.skipBytes
+import it.smartphonecombo.uecapabilityparser.extension.sortComponentsDescending
 import it.smartphonecombo.uecapabilityparser.io.IOUtils.echoSafe
 import it.smartphonecombo.uecapabilityparser.io.InputSource
 import it.smartphonecombo.uecapabilityparser.model.BwClass
@@ -195,11 +196,11 @@ object Import0xB826 : ImportCapabilities {
             }
         }
 
-        bands.sortDescending()
+        bands.sortComponentsDescending()
 
-        nrBands.sortDescending()
+        nrBands.sortComponentsDescending()
 
-        nrDcBands.sortDescending()
+        nrDcBands.sortComponentsDescending()
 
         return when {
             bands.isNotEmpty() -> ComboEnDc(bands, nrBands)

@@ -13,6 +13,8 @@ import it.smartphonecombo.uecapabilityparser.extension.getString
 import it.smartphonecombo.uecapabilityparser.extension.isSUL
 import it.smartphonecombo.uecapabilityparser.extension.merge
 import it.smartphonecombo.uecapabilityparser.extension.mutableListWithCapacity
+import it.smartphonecombo.uecapabilityparser.extension.sortComponentsDescending
+import it.smartphonecombo.uecapabilityparser.extension.sortedComponentsDescending
 import it.smartphonecombo.uecapabilityparser.extension.typedList
 import it.smartphonecombo.uecapabilityparser.io.IOUtils.echoSafe
 import it.smartphonecombo.uecapabilityparser.io.InputSource
@@ -698,7 +700,7 @@ object ImportCapabilityInformation : ImportCapabilities {
     }
 
     private fun List<List<ComponentLte>>.mergeBcs(bcsList: List<BCS>) =
-        zip(bcsList) { bands, bcs -> ComboLte(bands.sortedDescending(), bcs) }
+        zip(bcsList) { bands, bcs -> ComboLte(bands.sortedComponentsDescending(), bcs) }
 
     private fun linkFeaturesAndCarrier(
         combos: List<ICombo>,
@@ -793,10 +795,10 @@ object ImportCapabilityInformation : ImportCapabilities {
             }
         }
 
-        newNrComponents.sortDescending()
+        newNrComponents.sortComponentsDescending()
 
         return if (newLteComponents.isNotEmpty()) {
-            newLteComponents.sortDescending()
+            newLteComponents.sortComponentsDescending()
             val comboEnDc = combo as ComboEnDc
             val (bcsNr, bcsEutra, bcsIntraEnDc) =
                 mergeAndSplitEnDcBCS(
@@ -1584,7 +1586,7 @@ object ImportCapabilityInformation : ImportCapabilities {
         val diffFallbackCombList = requestedDiffFallbackCombList?.mapNotNull { combination ->
             val componentsArray = combination.asArrayOrNull() ?: return@mapNotNull null
             val components = componentsArray.map { parseBandParameters(it, 14) }
-            ComboLte(components.sortedDescending())
+            ComboLte(components.sortedComponentsDescending())
         }
 
         ueCapFilter.diffFallbackCombList = diffFallbackCombList ?: emptyList()

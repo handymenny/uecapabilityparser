@@ -1,9 +1,11 @@
 package it.smartphonecombo.uecapabilityparser.model.component
 
 import it.smartphonecombo.uecapabilityparser.extension.Band
+import it.smartphonecombo.uecapabilityparser.extension.sortMixedFeaturesOrNull
 import it.smartphonecombo.uecapabilityparser.model.BwClass
 import it.smartphonecombo.uecapabilityparser.model.EmptyMimo
 import it.smartphonecombo.uecapabilityparser.model.Mimo
+import it.smartphonecombo.uecapabilityparser.model.bandwidth.EmptyBandwidth
 import it.smartphonecombo.uecapabilityparser.model.modulation.EmptyModulation
 import it.smartphonecombo.uecapabilityparser.model.modulation.Modulation
 import kotlinx.serialization.SerialName
@@ -30,6 +32,17 @@ data class ComponentLte(
             { it.mimoDL },
             { it.mimoUL },
         )
+    }
+
+    override fun sortMixedFeatures() {
+        sortMixedFeaturesOrNull(EmptyBandwidth, mimoDL, modDL)?.let { (_, mimo, mod) ->
+            mimoDL = mimo
+            modDL = mod
+        }
+        sortMixedFeaturesOrNull(EmptyBandwidth, mimoUL, modUL)?.let { (_, mimo, mod) ->
+            mimoUL = mimo
+            modUL = mod
+        }
     }
 
     override fun clone() = copy()

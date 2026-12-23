@@ -2,6 +2,7 @@ package it.smartphonecombo.uecapabilityparser.importer
 
 import it.smartphonecombo.uecapabilityparser.extension.firstOrNull
 import it.smartphonecombo.uecapabilityparser.extension.mutableListWithCapacity
+import it.smartphonecombo.uecapabilityparser.extension.sortComponentsDescending
 import it.smartphonecombo.uecapabilityparser.io.InputSource
 import it.smartphonecombo.uecapabilityparser.model.BCS
 import it.smartphonecombo.uecapabilityparser.model.BwClass
@@ -43,7 +44,7 @@ object ImportMTKLte : ImportCapabilities {
                 val bcs = bcsIterator.next()
                 val bands = parseCombo(iterator) ?: continue
 
-                bands.sortDescending()
+                bands.sortComponentsDescending()
 
                 listCombos.add(ComboLte(bands, bcs))
             }

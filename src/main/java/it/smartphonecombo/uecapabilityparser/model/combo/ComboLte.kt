@@ -1,5 +1,6 @@
 package it.smartphonecombo.uecapabilityparser.model.combo
 
+import it.smartphonecombo.uecapabilityparser.extension.sortComponentsDescending
 import it.smartphonecombo.uecapabilityparser.io.IOUtils
 import it.smartphonecombo.uecapabilityparser.model.BCS
 import it.smartphonecombo.uecapabilityparser.model.BwClass
@@ -157,7 +158,7 @@ data class ComboLte(
                 matchingComponent.modUL = ulComponent.modUL
             }
 
-            components.sortDescending()
+            components.sortComponentsDescending()
             return components
         }
     }

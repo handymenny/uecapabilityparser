@@ -3,6 +3,7 @@ package it.smartphonecombo.uecapabilityparser.importer
 import it.smartphonecombo.uecapabilityparser.extension.component6
 import it.smartphonecombo.uecapabilityparser.extension.component7
 import it.smartphonecombo.uecapabilityparser.extension.mutableListWithCapacity
+import it.smartphonecombo.uecapabilityparser.extension.sortComponentsDescending
 import it.smartphonecombo.uecapabilityparser.extension.typedList
 import it.smartphonecombo.uecapabilityparser.io.InputSource
 import it.smartphonecombo.uecapabilityparser.model.BwClass
@@ -73,8 +74,8 @@ object ImportNrCapPrune : ImportCapabilities {
             }
         }
 
-        lteBands.sortDescending()
-        nrBands.sortDescending()
+        lteBands.sortComponentsDescending()
+        nrBands.sortComponentsDescending()
 
         return if (lteBands.isEmpty() && nrBands.isEmpty()) {
             null

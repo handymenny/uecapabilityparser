@@ -1,6 +1,7 @@
 package it.smartphonecombo.uecapabilityparser.model.component
 
 import it.smartphonecombo.uecapabilityparser.extension.Band
+import it.smartphonecombo.uecapabilityparser.extension.sortMixedFeaturesOrNull
 import it.smartphonecombo.uecapabilityparser.model.BwClass
 import it.smartphonecombo.uecapabilityparser.model.EmptyMimo
 import it.smartphonecombo.uecapabilityparser.model.Mimo
@@ -49,6 +50,19 @@ data class ComponentNr(
 
     val isFR2: Boolean
         get() = band > 256
+
+    override fun sortMixedFeatures() {
+        sortMixedFeaturesOrNull(maxBandwidthDl, mimoDL, modDL)?.let { (bw, mimo, mod) ->
+            maxBandwidthDl = bw
+            mimoDL = mimo
+            modDL = mod
+        }
+        sortMixedFeaturesOrNull(maxBandwidthUl, mimoUL, modUL)?.let { (bw, mimo, mod) ->
+            maxBandwidthUl = bw
+            mimoUL = mimo
+            modUL = mod
+        }
+    }
 
     override fun clone() = copy()
 
