@@ -20,7 +20,7 @@ data class ShannonComponentLte(
     /**
      * First 8 bits encode mimo, second 8 bits encode bw class. Bw class is encoded setting to 1 the
      * bit representing the bw class index. Ex. 1000 0000 = class A (index 0), 0100 0000 = class B
-     * (index 1), 00100 0000 = class C (index 2)
+     * (index 1), 0010 0000 = class C (index 2)
      *
      * Mimo is encoded as enum, 0 -> 2, 1 -> 4
      */
@@ -28,7 +28,7 @@ data class ShannonComponentLte(
     /**
      * First 8 bits encode mimo, second 8 bits encode bw class. Bw class is encoded setting to 1 the
      * bit representing the bw class index. Ex. 1000 0000 = class A (index 0), 0100 0000 = class B
-     * (index 1), 00100 0000 = class C (index 2)
+     * (index 1), 0010 0000 = class C (index 2)
      *
      * Mimo is encoded as enum, 0 -> 1, 1 -> 2
      */
