@@ -306,4 +306,28 @@ internal class Import0xB826Test :
     fun parseV24SA6rxContiguous() {
         parse("0xB826-v24-SA-6rxContiguous.bin", "0xB826-v24-SA-6rxContiguous.json")
     }
+
+    // Source: https://uecaps.hennes.xyz/store/getInput?id=834f0139-a7a3-4919-befa-45133a2942a6-0
+    @Test
+    fun parseV25NSA() {
+        parse("0xB826-v25-NSA.bin", "0xB826-v25-NSA.json")
+    }
+
+    // Source: https://uecaps.hennes.xyz/store/getInput?id=834f0139-a7a3-4919-befa-45133a2942a6-0
+    @Test
+    fun parseV25SA() {
+        parse("0xB826-v25-SA.bin", "0xB826-v25-SA.json")
+    }
+
+    // Source: https://uecaps.hennes.xyz/store/getInput?id=6cf469d9-bd08-4c0b-92a7-52214c431c1f-0
+    @Test
+    fun parseV26NSA() {
+        parse("0xB826-v26-NSA.bin", "0xB826-v26-NSA.json")
+    }
+
+    // Source: https://uecaps.hennes.xyz/store/getInput?id=417972c0-59ac-41ee-9e3d-8290ab6c0064-0
+    @Test
+    fun parseV26SAulTxSwitch() {
+        parse("0xB826-v26-SA-ulTxSwitch.bin", "0xB826-v26-SA-ulTxSwitch.json")
+    }
 }
