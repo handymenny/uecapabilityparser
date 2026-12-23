@@ -51,7 +51,7 @@ object Import0xB826 : ImportCapabilities {
      * It supports 0xB826 with or without header.
      *
      * It has been tested with the following 0xB826 versions: 2, 3, 4, 6, 7, 8, 9, 10, 13, 14, 17,
-     * 21, 22, 23, 24.
+     * 21, 22, 23, 24, 25, 26.
      */
     override fun parse(input: InputSource): Capabilities {
         val capabilities = Capabilities()
@@ -157,7 +157,7 @@ object Import0xB826 : ImportCapabilities {
 
     /** Parses a combo */
     private fun parseCombo(stream: InputStream, version: Int, source: String?): ICombo {
-        if (version in 8..<22) {
+        if (version in 8..<22 || version == 25) {
             stream.skipBytes(3)
         }
 
@@ -171,7 +171,8 @@ object Import0xB826 : ImportCapabilities {
         when (version) {
             7 -> stream.skipBytes(2)
             in 9..13 -> stream.skipBytes(8)
-            in 14..21 -> stream.skipBytes(24)
+            in 14..21,
+            25 -> stream.skipBytes(24)
             in 22..Int.MAX_VALUE -> stream.skipBytes(13)
         }
 
@@ -215,7 +216,8 @@ object Import0xB826 : ImportCapabilities {
         val offset =
             when (version) {
                 in 3..7 -> 1
-                in 8..21 -> 3
+                in 8..21,
+                25 -> 3
                 in 22..Int.MAX_VALUE -> 6
                 else -> 0
             }
@@ -345,7 +347,7 @@ object Import0xB826 : ImportCapabilities {
             val byte4 = stream.readUByte()
             val byte5 = stream.readUByte()
 
-            if (version < 22) {
+            if (version < 22 || version == 25) {
                 val scsLeft = byte4.readNBits(2)
                 val scsRight = byte3.readNBits(1, offset = 7)
                 val scsIndex = scsRight.insert(scsLeft, 1)
@@ -353,16 +355,16 @@ object Import0xB826 : ImportCapabilities {
             }
 
             when {
+                version in 17..21 || version == 25 -> {
+                    val maxBWindex = byte4.readNBits(6, offset = 2).insert(byte5.readNBits(1), 6)
+                    nrBand.maxBandwidthDl = getBWFromIndexV17(maxBWindex)
+                    val maxBwIndexUl = byte5.readNBits(7, offset = 1)
+                    nrBand.maxBandwidthUl = getBWFromIndexV17(maxBwIndexUl)
+                }
                 version >= 22 -> {
                     val maxBWindex = byte3.readNBits(1, offset = 7).insert(byte4.readNBits(6), 1)
                     nrBand.maxBandwidthDl = getBWFromIndexV17(maxBWindex)
                     val maxBwIndexUl = byte4.readNBits(2, offset = 6).insert(byte5.readNBits(5), 2)
-                    nrBand.maxBandwidthUl = getBWFromIndexV17(maxBwIndexUl)
-                }
-                version >= 17 -> {
-                    val maxBWindex = byte4.readNBits(6, offset = 2).insert(byte5.readNBits(1), 6)
-                    nrBand.maxBandwidthDl = getBWFromIndexV17(maxBWindex)
-                    val maxBwIndexUl = byte5.readNBits(7, offset = 1)
                     nrBand.maxBandwidthUl = getBWFromIndexV17(maxBwIndexUl)
                 }
                 version >= 10 -> {
@@ -383,10 +385,10 @@ object Import0xB826 : ImportCapabilities {
         } else {
             stream.skipBytes(3)
         }
-        if (version >= 22) {
-            stream.skipBytes(2)
-        } else if (version >= 17) {
+        if (version in 17..21 || version == 25) {
             stream.skipBytes(1)
+        } else if (version >= 22) {
+            stream.skipBytes(2)
         }
         return component
     }
@@ -596,7 +598,7 @@ object Import0xB826 : ImportCapabilities {
     private fun parseUlTxSwitch(bytes: Int, version: Int): UplinkTxSwitchConfig? {
         if (version < 13) return null
 
-        val offset = if (version < 22) 10 else 13
+        val offset = if (version < 22 || version == 25) 10 else 13
 
         val ulTxSwitch = bytes.readNBits(2, offset = offset)
         val ulTxSwitchOption =
