@@ -286,4 +286,24 @@ internal class Import0xB826Test :
     fun parseV22SAulTxSwitch() {
         parse("0xB826-v22-SA-ulTxSwitch.bin", "0xB826-v22-SA-ulTxSwitch.json")
     }
+
+    // Source:
+    // https://uecapability.smartphonecombo.it/store/getInput?id=fc3d3389-338a-47c9-a53f-522102ebcd81-0
+    @Test
+    fun parseV22SA6rxContiguous() {
+        parse("0xB826-v22-SA-6rxContiguous.bin", "0xB826-v22-SA-6rxContiguous.json")
+    }
+
+    // Source:
+    // https://uecapability.smartphonecombo.it/store/getInput?id=ec3a38f0-dd68-41fa-9df1-b9c2973f1a1e-0
+    @Test
+    fun parseV23SA8rxContiguous() {
+        parse("0xB826-v23-SA-8rxContiguous.bin", "0xB826-v23-SA-8rxContiguous.json")
+    }
+
+    // Source: https://uecaps.hennes.xyz/store/getInput?id=6f22125a-faef-480b-ac4c-76916a0b387e-0
+    @Test
+    fun parseV24SA6rxContiguous() {
+        parse("0xB826-v24-SA-6rxContiguous.bin", "0xB826-v24-SA-6rxContiguous.json")
+    }
 }
