@@ -52,7 +52,15 @@ sealed interface Mimo : Comparable<Mimo> {
             if (index > 80) {
                 return when (index) {
                     81 -> SingleMimo(8)
+                    82 -> MixedMimo(listOf(8, 4))
+                    // 8_8
+                    84 -> SingleMimo(8)
                     85 -> SingleMimo(6)
+                    86 -> MixedMimo(listOf(4, 8))
+                    87 -> MixedMimo(listOf(6, 4))
+                    88 -> MixedMimo(listOf(4, 6))
+                    // 6_6
+                    89 -> SingleMimo(6)
                     else -> {
                         echoSafe("Unknown Qc Mimo index $index", err = true)
                         EmptyMimo
