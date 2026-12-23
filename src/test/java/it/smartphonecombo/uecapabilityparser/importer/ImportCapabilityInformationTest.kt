@@ -134,6 +134,11 @@ internal class ImportCapabilityInformationTest :
     }
 
     @Test
+    fun ueCapNrFr2Bw400() {
+        parse("ueCapNrFr2Bw400.json", "ueCapNrFr2Bw400.json")
+    }
+
+    @Test
     fun ueCapNrSUL() {
         parse("ueCapNrSUL.json", "ueCapNrSUL.json")
     }
