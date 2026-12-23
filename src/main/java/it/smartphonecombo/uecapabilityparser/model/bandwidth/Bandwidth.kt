@@ -60,7 +60,7 @@ data class SingleBandwidth(@SerialName("value") private val bandwidth: Int) : Ba
 
 @Serializable
 @SerialName("mixed")
-data class MixedBandwidth(@SerialName("value") private val list: List<Int>) : Bandwidth {
+data class MixedBandwidth(@SerialName("value") val list: List<Int>) : Bandwidth {
     override fun toString(): String = list.joinToString(", ")
 
     override fun average(): Double = list.average()

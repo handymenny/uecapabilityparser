@@ -118,14 +118,14 @@ data class SingleMimo(@SerialName("value") private val mimo: Int) : Mimo {
 
 @Serializable
 @SerialName("mixed")
-data class MixedMimo(@SerialName("value") private val mimoList: List<Int>) : Mimo {
-    override fun toCompactStr(): String = mimoList.joinToString("")
+data class MixedMimo(@SerialName("value") val list: List<Int>) : Mimo {
+    override fun toCompactStr(): String = list.joinToString("")
 
-    override fun toString(): String = mimoList.joinToString(", ")
+    override fun toString(): String = list.joinToString(", ")
 
-    override fun average(): Double = mimoList.average()
+    override fun average(): Double = list.average()
 
-    override fun max(): Int = mimoList.max()
+    override fun max(): Int = list.max()
 }
 
 fun Int.toMimo(): Mimo = Mimo.from(this)

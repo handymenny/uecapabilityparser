@@ -65,8 +65,7 @@ data class SingleModulation(@SerialName("value") private val modulation: Modulat
 
 @Serializable
 @SerialName("mixed")
-data class MixedModulation(@SerialName("value") private val list: List<ModulationOrder>) :
-    Modulation {
+data class MixedModulation(@SerialName("value") val list: List<ModulationOrder>) : Modulation {
     override fun toString(): String = list.joinToString(", ")
 
     override fun average(): Double = list.map(ModulationOrder::ordinal).average()
