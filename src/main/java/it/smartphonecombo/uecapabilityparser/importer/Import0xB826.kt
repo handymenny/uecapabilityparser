@@ -126,10 +126,15 @@ object Import0xB826 : ImportCapabilities {
         try {
             BufferedInputStream(input.inputStream()).use { stream ->
                 val capabilities = Capabilities()
-                ImportQcHelpers.getQcDiagLogSize(stream, input.size().toInt(), capabilities)
+                ImportQcHelpers.getQcDiagLogSize(
+                    stream,
+                    input.size().toInt(),
+                    capabilities,
+                    verbose = false,
+                )
                 val version = stream.readUShortLE()
                 stream.skipBytes(2)
-                val numCombos = getNumCombos(stream, version, capabilities)
+                val numCombos = getNumCombos(stream, version, capabilities, verbose = false)
                 getSource(version, stream) == "PM" && numCombos > 0
             }
         } catch (_: Exception) {
@@ -159,7 +164,12 @@ object Import0xB826 : ImportCapabilities {
      * Return the num of combos in this log. Also set index and totalCombos in [capabilities] if
      * available.
      */
-    private fun getNumCombos(stream: InputStream, version: Int, capabilities: Capabilities): Int {
+    private fun getNumCombos(
+        stream: InputStream,
+        version: Int,
+        capabilities: Capabilities,
+        verbose: Boolean = debug,
+    ): Int {
         // Version < 3 only has the num of combos of this log
         // version > 3 also have the total combos of the series and the index of this specific log
         if (version <= 3) {
@@ -170,7 +180,7 @@ object Import0xB826 : ImportCapabilities {
         capabilities.setMetadata("totalCombos", totalCombos)
         val index = stream.readUShortLE()
         capabilities.setMetadata("index", index)
-        if (debug) {
+        if (verbose) {
             echoSafe("Total Numb Combos $totalCombos\n")
             echoSafe("Index $index\n")
         }

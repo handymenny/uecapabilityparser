@@ -152,7 +152,12 @@ object ImportQcHelpers {
      *
      * Note: it advances the [stream].
      */
-    fun getQcDiagLogSize(stream: InputStream, streamLength: Int, capabilities: Capabilities): Int {
+    fun getQcDiagLogSize(
+        stream: InputStream,
+        streamLength: Int,
+        capabilities: Capabilities,
+        verbose: Boolean = debug,
+    ): Int {
         // Set mark for future reset
         stream.mark(32)
 
@@ -174,7 +179,7 @@ object ImportQcHelpers {
 
         val logItem = stream.readUShortLE().toString(16).uppercase()
         capabilities.setMetadata("logItem", "0x$logItem")
-        if (debug) {
+        if (verbose) {
             echoSafe("Log Item: 0x$logItem")
         }
         // Skip the rest of the header
