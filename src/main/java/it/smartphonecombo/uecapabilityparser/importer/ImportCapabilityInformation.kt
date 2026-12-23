@@ -35,6 +35,7 @@ import it.smartphonecombo.uecapabilityparser.model.band.BandLteDetails
 import it.smartphonecombo.uecapabilityparser.model.band.BandNrDetails
 import it.smartphonecombo.uecapabilityparser.model.band.DuplexBandTable
 import it.smartphonecombo.uecapabilityparser.model.band.IBandDetails
+import it.smartphonecombo.uecapabilityparser.model.bandwidth.Bandwidth
 import it.smartphonecombo.uecapabilityparser.model.bandwidth.BwTableNr
 import it.smartphonecombo.uecapabilityparser.model.bandwidth.BwsBitMap
 import it.smartphonecombo.uecapabilityparser.model.bandwidth.BwsNr
@@ -505,25 +506,14 @@ object ImportCapabilityInformation : ImportCapabilities {
 
         for (component in nrComponents.toHashSet()) {
             val band = bandList[component.band] ?: continue
-            if (component.channelBW90mhz && !band.bw90MHzSupported()) {
-                val newBandwidths =
-                    band.bandwidths.map { bwsNr ->
-                        val (scs, bwsDL, bwsUL) = bwsNr
-                        if (scs == 30 || scs == 60) {
-                            val newBwsDL = bwsDL.takeIf(IntArray::isNotEmpty)?.plus(90)
-                            val newBwsUL = bwsUL.takeIf(IntArray::isNotEmpty)?.plus(90)
-                            newBwsDL?.sortDescending()
-                            newBwsUL?.sortDescending()
-
-                            if (newBwsDL != null || newBwsUL != null) {
-                                return@map BwsNr(scs, newBwsDL ?: bwsDL, newBwsUL ?: bwsUL)
-                            }
-                        }
-                        return@map bwsNr
-                    }
-
-                band.bandwidths = newBandwidths
-            }
+            band.bandwidths =
+                band.bandwidths.map { (scs, bwsDL, bwsUL) ->
+                    BwsNr(
+                        scs,
+                        addOptionalBw(bwsDL, scs, component, component.maxBandwidthDl),
+                        addOptionalBw(bwsUL, scs, component, component.maxBandwidthUl),
+                    )
+                }
             if (component.mimoDL > band.mimoDL) {
                 band.mimoDL = component.mimoDL
             }
@@ -700,6 +690,25 @@ object ImportCapabilityInformation : ImportCapabilities {
 
     private fun List<List<ComponentLte>>.mergeBcs(bcsList: List<BCS>) =
         zip(bcsList) { bands, bcs -> ComboLte(bands.sortedComponentsDescending(), bcs) }
+
+    /** Add to [bws] the bandwidths that channelBWs can't report: 90MHz (FR1) and 400MHz (FR2) */
+    private fun addOptionalBw(
+        bws: IntArray,
+        scs: Int,
+        component: ComponentNr,
+        maxBw: Bandwidth,
+    ): IntArray {
+        val optionalBw =
+            when (scs) {
+                30,
+                60 -> if (component.channelBW90mhz) 90 else null
+                120 -> if (component.scs == 120 && maxBw.max() == 400) 400 else null
+                else -> null
+            }
+
+        if (optionalBw == null || bws.isEmpty() || optionalBw in bws) return bws
+        return bws.plus(optionalBw).sortedArrayDescending()
+    }
 
     private fun linkFeaturesAndCarrier(
         combos: List<ICombo>,
