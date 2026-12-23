@@ -1608,7 +1608,7 @@ object ImportCapabilityInformation : ImportCapabilities {
         return ueCapFilter
     }
 
-    // R16-17 ul tx switch NRCA/SUL parsing. NRDC, ENDC, ul tx switch R18 not supported
+    // R16-18 ul tx switch NRCA/SUL parsing. NRDC and ENDC not supported
     private fun getUlTxSwitchBandCombinations(nrCapability: UENrCapabilityJson): List<ComboNr> {
         val bandCombinationsPath = "rf-Parameters.supportedBandCombinationList-UplinkTxSwitch-r16"
         val bandCombinationsList =
@@ -1617,6 +1617,11 @@ object ImportCapabilityInformation : ImportCapabilities {
         val bandCombinationsListV1720 =
             nrCapability.rootJson.getArrayAtPath(
                 "rf-Parameters.supportedBandCombinationList-UplinkTxSwitch-v1720",
+            )
+
+        val bandCombinationsListV1800 =
+            nrCapability.rootJson.getArrayAtPath(
+                "rf-Parameters.supportedBandCombinationList-UplinkTxSwitch-v1800",
             )
 
         val list = mutableListWithCapacity<ComboNr>(bandCombinationsList.size)
@@ -1637,6 +1642,8 @@ object ImportCapabilityInformation : ImportCapabilities {
             val bcs = BCS.fromBinaryString(bcsString)
 
             val bandPairs = bandCombination.getArray("supportedBandPairListNR-r16") ?: continue
+            val configsR18 =
+                getUlTxSwitchR18Configs(bandCombinationsListV1800?.getOrNull(comboIndex))
 
             for (pairs in bandPairs) {
                 // -1 because index start from 1
@@ -1645,15 +1652,11 @@ object ImportCapabilityInformation : ImportCapabilities {
 
                 if (ul1 == null || ul2 == null) continue
 
-                var isSUL = false
-                val newBands = nrBands.mapIndexed { index, band ->
-                    if (index == ul1 || index == ul2) {
-                        if (band.isSUL) isSUL = true
-                        band.copy(ulTxSwitch = true)
-                    } else {
-                        band
-                    }
-                }
+                // Mark the two bands of the pair as switching
+                val newBands = markUlTxSwitch(nrBands, ul1, ul2)
+                // It's a SUL pair if one of those two bands is SUL, other SUL bands in the combo
+                // don't count
+                val isSUL = newBands.any { it.ulTxSwitch && it.isSUL }
 
                 val ulTxSwitchConfigs = mutableListWithCapacity<UplinkTxSwitchConfig>(3)
 
@@ -1691,12 +1694,60 @@ object ImportCapabilityInformation : ImportCapabilities {
                     )
                 }
 
+                // R18 TX switch option
+                val bandPair = setOf(ul1, ul2)
+                configsR18[bandPair]?.let {
+                    // Listed in both R16 and R18: add the R18 config to the combo of the R16 pair
+                    ulTxSwitchConfigs.add(it)
+                    // Already added here, so only the R18-only pairs are left for the loop below
+                    configsR18.remove(bandPair)
+                }
+
                 val combo = ComboNr(newBands, featureSetCombination, bcs, ulTxSwitchConfigs)
                 list.add(combo)
+            }
+
+            // Band pairs listed only in R18
+            // The loop above creates a combo for each R16 pair, so these pairs don't have one yet:
+            // add a combo for each of them, with only the R18 config
+            for ((bandIndexes, config) in configsR18) {
+                val newBands = markUlTxSwitch(nrBands, bandIndexes.first(), bandIndexes.last())
+                list.add(ComboNr(newBands, featureSetCombination, bcs, listOf(config)))
             }
         }
         return list
     }
+
+    // Return R18 ul tx switch configs by band indexes. The order of UL1 and UL2 doesn't matter
+    private fun getUlTxSwitchR18Configs(
+        bandCombinationV1800: JsonElement?,
+    ): MutableMap<Set<Int>, UplinkTxSwitchConfig> {
+        val configs = mutableMapOf<Set<Int>, UplinkTxSwitchConfig>()
+        val bandPairs = bandCombinationV1800?.getArray("supportedBandPairListNR-r18").orEmpty()
+
+        for (pair in bandPairs) {
+            // -1 because index start from 1
+            val ul1 = pair.getInt("bandIndexUL1-r18")?.minus(1) ?: continue
+            val ul2 = pair.getInt("bandIndexUL2-r18")?.minus(1) ?: continue
+
+            val optionStr = pair.getString("uplinkTxSwitchingOptionForBandPair-r18")
+            val option = UplinkTxSwitchOption.valueOf(optionStr)
+            if (option == UplinkTxSwitchOption.NONE) continue
+
+            // The 1T period is mandatory, the 2T period is present only if 2Tx-2Tx is supported
+            val periods = pair.getObject("uplinkTxSwitchingPeriodForBandPair-r18")
+            val supports2T = periods?.getString("switchingPeriodFor2T-r18") != null
+            val type = if (supports2T) UplinkTxSwitchType.R18_2T else UplinkTxSwitchType.R18_1T
+
+            configs[setOf(ul1, ul2)] = UplinkTxSwitchConfig(type, option)
+        }
+        return configs
+    }
+
+    private fun markUlTxSwitch(bands: List<ComponentNr>, ul1: Int, ul2: Int): List<ComponentNr> =
+        bands.mapIndexed { index, band ->
+            if (index == ul1 || index == ul2) band.copy(ulTxSwitch = true) else band
+        }
 
     private fun parseReceivedFilters(
         receivedFilters: JsonObject,
@@ -1814,6 +1865,9 @@ object ImportCapabilityInformation : ImportCapabilities {
                         // For 3CCs the applicable feature is R17 1T2T, R16 1T2T doesn't support 3CC
                         UplinkTxSwitchType.R16 if has3ccOrMore ->
                             it.copy(type = UplinkTxSwitchType.R17_1T2T)
+                        // 2Tx-2Tx needs two 2Tx carriers, otherwise only 1Tx-2Tx is possible
+                        UplinkTxSwitchType.R18_2T if !multiple2tx ->
+                            it.copy(type = UplinkTxSwitchType.R18_1T)
                         else -> it
                     }
                 }
