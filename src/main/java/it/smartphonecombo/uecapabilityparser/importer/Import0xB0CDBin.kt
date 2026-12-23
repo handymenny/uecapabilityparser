@@ -5,6 +5,7 @@ import it.smartphonecombo.uecapabilityparser.extension.mutableListWithCapacity
 import it.smartphonecombo.uecapabilityparser.extension.readUByte
 import it.smartphonecombo.uecapabilityparser.extension.readUShortLE
 import it.smartphonecombo.uecapabilityparser.extension.skipBytes
+import it.smartphonecombo.uecapabilityparser.extension.sortComponentsDescending
 import it.smartphonecombo.uecapabilityparser.io.IOUtils.echoSafe
 import it.smartphonecombo.uecapabilityparser.io.InputSource
 import it.smartphonecombo.uecapabilityparser.model.BwClass
@@ -130,7 +131,7 @@ object Import0xB0CDBin : ImportCapabilities {
             stream.skipBytes(2)
         }
 
-        bands.sortDescending()
+        bands.sortComponentsDescending()
 
         return ComboLte(bands)
     }

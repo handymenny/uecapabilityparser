@@ -17,6 +17,9 @@ sealed interface IComponent : Comparable<IComponent> {
     var modDL: Modulation
     var modUL: Modulation
 
+    /** Sort the carriers of the mixed features, keeping the features of a carrier together */
+    fun sortMixedFeatures()
+
     fun toCompactStr(): String {
         val classDlStr = if (classDL != BwClass.NONE) classDL.toString() else "*"
         val mimoDlStr = if (mimoDL != EmptyMimo) mimoDL.toCompactStr() else ""

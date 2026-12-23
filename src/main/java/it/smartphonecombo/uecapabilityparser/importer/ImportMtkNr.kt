@@ -1,6 +1,7 @@
 package it.smartphonecombo.uecapabilityparser.importer
 
 import it.smartphonecombo.uecapabilityparser.extension.mutableListWithCapacity
+import it.smartphonecombo.uecapabilityparser.extension.sortedComponentsDescending
 import it.smartphonecombo.uecapabilityparser.io.InputSource
 import it.smartphonecombo.uecapabilityparser.model.BwClass
 import it.smartphonecombo.uecapabilityparser.model.Capabilities
@@ -597,8 +598,8 @@ object ImportMtkNr : ImportCapabilities {
     ): ICombo? {
         if (nrComponents.isEmpty() && lteComponents.isEmpty()) return null
 
-        val sortedNr = nrComponents.sortedDescending().filterIsInstance<ComponentNr>()
-        val sortedLte = lteComponents.sortedDescending().filterIsInstance<ComponentLte>()
+        val sortedNr = nrComponents.sortedComponentsDescending().filterIsInstance<ComponentNr>()
+        val sortedLte = lteComponents.sortedComponentsDescending().filterIsInstance<ComponentLte>()
 
         return if (sortedLte.isEmpty()) {
             // NR-CA or NR-DC

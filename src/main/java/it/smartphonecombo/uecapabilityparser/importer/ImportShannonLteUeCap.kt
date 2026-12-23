@@ -3,6 +3,7 @@
 package it.smartphonecombo.uecapabilityparser.importer
 
 import it.smartphonecombo.uecapabilityparser.extension.mutableListWithCapacity
+import it.smartphonecombo.uecapabilityparser.extension.sortedComponentsDescending
 import it.smartphonecombo.uecapabilityparser.io.InputSource
 import it.smartphonecombo.uecapabilityparser.model.Capabilities
 import it.smartphonecombo.uecapabilityparser.model.combo.ComboLte
@@ -46,7 +47,7 @@ object ImportShannonLteUeCap : ImportCapabilities {
     ): List<ComponentLte> {
         val components = shComponents.map { processShannonComponentLte(it) }
 
-        return components.sortedDescending()
+        return components.sortedComponentsDescending()
     }
 
     private fun processShannonComponentLte(shComponent: ShannonComponentLte): ComponentLte {

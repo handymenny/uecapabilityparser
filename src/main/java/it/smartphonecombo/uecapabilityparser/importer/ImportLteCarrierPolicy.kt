@@ -1,6 +1,7 @@
 package it.smartphonecombo.uecapabilityparser.importer
 
 import it.smartphonecombo.uecapabilityparser.extension.mutableListWithCapacity
+import it.smartphonecombo.uecapabilityparser.extension.sortComponentsDescending
 import it.smartphonecombo.uecapabilityparser.io.InputSource
 import it.smartphonecombo.uecapabilityparser.model.BCS
 import it.smartphonecombo.uecapabilityparser.model.BwClass
@@ -75,7 +76,7 @@ object ImportLteCarrierPolicy : ImportCapabilities {
                 return null
             }
 
-        parsedComponents.sortDescending()
+        parsedComponents.sortComponentsDescending()
 
         return ComboLte(parsedComponents, bcsArray)
     }
