@@ -1617,6 +1617,7 @@ object ImportCapabilityInformation : ImportCapabilities {
         val bandCombinationsListV1700 = getUlTxSwitchExtension(nrCapability, "v1700")
         val bandCombinationsListV1720 = getUlTxSwitchExtension(nrCapability, "v1720")
         val bandCombinationsListV1800 = getUlTxSwitchExtension(nrCapability, "v1800")
+        val bandCombinationsListV1840 = getUlTxSwitchExtension(nrCapability, "v1840")
 
         val list = mutableListWithCapacity<ComboNr>(bandCombinationsList.size)
         for ((comboIndex, bandCombination) in bandCombinationsList.withIndex()) {
@@ -1637,7 +1638,10 @@ object ImportCapabilityInformation : ImportCapabilities {
 
             val bandPairs = bandCombination.getArray("supportedBandPairListNR-r16") ?: continue
             val configsR18 =
-                getUlTxSwitchR18Configs(bandCombinationsListV1800?.getOrNull(comboIndex))
+                getUlTxSwitchR18Configs(
+                    bandCombinationsListV1800?.getOrNull(comboIndex),
+                    bandCombinationsListV1840?.getOrNull(comboIndex),
+                )
             // Same pairs of supportedBandPairListNR-r16, in the same order
             val bandPairsV1700 =
                 bandCombinationsListV1700
@@ -1732,11 +1736,14 @@ object ImportCapabilityInformation : ImportCapabilities {
     // Return R18 ul tx switch configs by band indexes. The order of UL1 and UL2 doesn't matter
     private fun getUlTxSwitchR18Configs(
         bandCombinationV1800: JsonElement?,
+        bandCombinationV1840: JsonElement?,
     ): MutableMap<Set<Int>, UplinkTxSwitchConfig> {
         val configs = mutableMapOf<Set<Int>, UplinkTxSwitchConfig>()
         val bandPairs = bandCombinationV1800?.getArray("supportedBandPairListNR-r18").orEmpty()
+        // Same pairs of supportedBandPairListNR-r18, in the same order
+        val bandPairsV1840 = bandCombinationV1840?.getArray("supportedBandPairListNR-v1840")
 
-        for (pair in bandPairs) {
+        for ((pairIndex, pair) in bandPairs.withIndex()) {
             // -1 because index start from 1
             val ul1 = pair.getInt("bandIndexUL1-r18")?.minus(1) ?: continue
             val ul2 = pair.getInt("bandIndexUL2-r18")?.minus(1) ?: continue
@@ -1748,11 +1755,14 @@ object ImportCapabilityInformation : ImportCapabilities {
             // The 1T period is mandatory, the 2T period is present only if 2Tx-2Tx is supported
             val periods = pair.getObject("uplinkTxSwitchingPeriodForBandPair-r18")
             val supports2T = periods?.getString("switchingPeriodFor2T-r18") != null
+            val twoBands1T1T =
+                bandPairsV1840?.getOrNull(pairIndex)?.getString("configured1T1T-OnTwoBands-r18") !=
+                    null
 
             val modes =
                 if (supports2T) UplinkTxSwitchHelper.allModes else UplinkTxSwitchHelper.modes1T
 
-            configs[setOf(ul1, ul2)] = UplinkTxSwitchConfig(18, modes, option)
+            configs[setOf(ul1, ul2)] = UplinkTxSwitchConfig(18, modes, option, twoBands1T1T)
         }
         return configs
     }

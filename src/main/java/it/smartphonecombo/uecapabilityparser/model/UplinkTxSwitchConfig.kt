@@ -1,6 +1,7 @@
 package it.smartphonecombo.uecapabilityparser.model
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 
 @Serializable
 enum class UplinkTxSwitchOption {
@@ -33,4 +34,6 @@ data class UplinkTxSwitchConfig(
     val release: Int,
     val modes: List<UplinkTxSwitchMode>,
     val option: UplinkTxSwitchOption,
+    // configured1T1T-OnTwoBands-r18, used only for parsing
+    @Transient internal val twoBands1T1T: Boolean = false,
 )

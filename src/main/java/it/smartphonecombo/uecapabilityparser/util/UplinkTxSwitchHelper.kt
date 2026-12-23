@@ -41,6 +41,7 @@ internal object UplinkTxSwitchHelper {
 
         // 1Tx-1Tx supports only switchedUL, except for R18 across more than two bands
         if (highestMode == UplinkTxSwitchMode.MODE_1T1T && (!isR18 || totalUlBands <= 2)) {
+            if (isR18 && !config.twoBands1T1T) return null
             if (option == UplinkTxSwitchOption.DUAL_UL) return null
             option = UplinkTxSwitchOption.SWITCHED_UL
         }
@@ -78,7 +79,7 @@ internal object UplinkTxSwitchHelper {
 
         val config =
             when {
-                ulBands.size > 2 -> UplinkTxSwitchConfig(18, allModes, option)
+                ulBands.size > 2 -> UplinkTxSwitchConfig(18, allModes, option, twoBands1T1T = true)
                 ulBands.all { it.mimoUL.max() >= 2 } -> UplinkTxSwitchConfig(17, modes2T, option)
                 // resolve() changes it to R17 if one of the bands has a class above A
                 else -> UplinkTxSwitchConfig(16, modes1T, option)
