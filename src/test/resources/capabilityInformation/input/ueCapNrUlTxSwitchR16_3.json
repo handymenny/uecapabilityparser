@@ -1,0 +1,4000 @@
+{
+  "nr": {
+    "accessStratumRelease": "rel17",
+    "pdcp-Parameters": {
+      "supportedROHC-Profiles": {
+        "profile0x0000": true,
+        "profile0x0001": true,
+        "profile0x0002": true,
+        "profile0x0003": false,
+        "profile0x0004": true,
+        "profile0x0006": false,
+        "profile0x0101": false,
+        "profile0x0102": false,
+        "profile0x0103": false,
+        "profile0x0104": false
+      },
+      "maxNumberROHC-ContextSessions": "cs16",
+      "continueROHC-Context": "supported",
+      "shortSN": "supported"
+    },
+    "rlc-Parameters": {
+      "am-WithShortSN": "supported",
+      "um-WithShortSN": "supported",
+      "um-WithLongSN": "supported"
+    },
+    "mac-Parameters": {
+      "mac-ParametersXDD-Diff": {
+        "logicalChannelSR-DelayTimer": "supported",
+        "longDRX-Cycle": "supported",
+        "shortDRX-Cycle": "supported",
+        "enhancedSkipUplinkTxDynamic-r16": "supported",
+        "enhancedSkipUplinkTxConfigured-r16": "supported"
+      }
+    },
+    "phy-Parameters": {
+      "phy-ParametersCommon": {
+        "dynamicPRB-BundlingDL": "supported",
+        "dynamicHARQ-ACK-Codebook": "supported",
+        "semiStaticHARQ-ACK-Codebook": "supported",
+        "dynamicBetaOffsetInd-HARQ-ACK-CSI": "supported",
+        "ra-Type0-PUSCH": "supported",
+        "dynamicSwitchRA-Type0-1-PDSCH": "supported",
+        "dynamicSwitchRA-Type0-1-PUSCH": "supported",
+        "pdsch-MappingTypeA": "supported",
+        "pusch-RepetitionMultiSlots": "supported",
+        "configuredUL-GrantType1": "supported",
+        "configuredUL-GrantType2": "supported",
+        "rateMatchingResrcSetSemi-Static": "supported",
+        "rateMatchingResrcSetDynamic": "supported",
+        "bwp-SwitchingDelay": "type2",
+        "maxNumberSearchSpaces": "n10",
+        "rateMatchingCtrlResrcSetDynamic": "supported",
+        "maxLayersMIMO-Indication": "supported",
+        "spCellPlacement": {
+          "fr1fdd-FR1TDD-CA-SpCellOnFR1FDD": "supported",
+          "fr1fdd-FR1TDD-CA-SpCellOnFR1TDD": "supported"
+        },
+        "pusch-RepetitionTypeA-r16": {
+          "non-SharedSpectrumChAccess-r16": "supported"
+        }
+      },
+      "phy-ParametersXDD-Diff": {
+        "dl-SchedulingOffset-PDSCH-TypeA": "supported",
+        "ul-SchedulingOffset": "supported"
+      },
+      "phy-ParametersFRX-Diff": {
+        "twoFL-DMRS": "11",
+        "supportedDMRS-TypeDL": "type1And2",
+        "supportedDMRS-TypeUL": "type1And2",
+        "csi-ReportWithoutPMI": "supported",
+        "onePortsPTRS": "00",
+        "pucch-F2-WithFH": "supported",
+        "pucch-F3-WithFH": "supported",
+        "pucch-F4-WithFH": "supported",
+        "pucch-F0-2WithoutFH": "notSupported",
+        "pucch-F1-3-4WithoutFH": "notSupported",
+        "uci-CodeBlockSegmentation": "supported",
+        "tpc-SRS-RNTI": "supported",
+        "absoluteTPC-Command": "supported",
+        "pusch-HalfPi-BPSK": "supported",
+        "pucch-F3-4-HalfPi-BPSK": "supported",
+        "almostContiguousCP-OFDM-UL": "supported",
+        "multipleCORESET": "supported",
+        "mux-SR-HARQ-ACK-CSI-PUCCH-OncePerSlot": {
+          "sameSymbol": "supported"
+        },
+        "mux-SR-HARQ-ACK-PUCCH": "supported",
+        "dl-SchedulingOffset-PDSCH-TypeA": "supported",
+        "ul-SchedulingOffset": "supported",
+        "oneFL-DMRS-TwoAdditionalDMRS-UL": "supported",
+        "twoFL-DMRS-TwoAdditionalDMRS-UL": "supported",
+        "mux-HARQ-ACK-PUSCH-DiffSymbol": "supported",
+        "maxLayersMIMO-Adaptation-r16": "supported"
+      },
+      "phy-ParametersFR1": {
+        "pdsch-256QAM-FR1": "supported",
+        "pdsch-RE-MappingFR1-PerSymbol": "n20",
+        "pdsch-RE-MappingFR1-PerSlot": "n64"
+      }
+    },
+    "rf-Parameters": {
+      "supportedBandListNR": [
+        {
+          "bandNR": 79,
+          "modifiedMPR-Behaviour": "00000000",
+          "mimo-ParametersPerBand": {
+            "tci-StatePDSCH": {
+              "maxNumberConfiguredTCI-StatesPerCC": "n128",
+              "maxNumberActiveTCI-PerBWP": "n4"
+            },
+            "pusch-TransCoherence": "nonCoherent",
+            "periodicBeamReport": "supported",
+            "aperiodicBeamReport": "supported",
+            "maxNumberNonGroupBeamReporting": "n4",
+            "maxNumberCSI-RS-BFD": 2,
+            "maxNumberSSB-BFD": 2,
+            "maxNumberCSI-RS-SSB-CBD": 16,
+            "beamReportTiming": {
+              "scs-15kHz": "sym8",
+              "scs-30kHz": "sym14"
+            },
+            "beamManagementSSB-CSI-RS": {
+              "maxNumberSSB-CSI-RS-ResourceOneTx": "n16",
+              "maxNumberCSI-RS-Resource": "n64",
+              "maxNumberCSI-RS-ResourceTwoTx": "n0",
+              "supportedCSI-RS-Density": "oneAndThree",
+              "maxNumberAperiodicCSI-RS-Resource": "n16"
+            },
+            "codebookParameters": {
+              "type1": {
+                "singlePanel": {
+                  "supportedCSI-RS-ResourceList": [
+                    {
+                      "maxNumberTxPortsPerResource": "p32",
+                      "maxNumberResourcesPerBand": 9,
+                      "totalNumberTxPortsPerBand": 80
+                    }
+                  ],
+                  "modes": "mode1",
+                  "maxNumberCSI-RS-PerResourceSet": 4
+                }
+              }
+            },
+            "csi-RS-IM-ReceptionForFeedback": {
+              "maxConfigNumberNZP-CSI-RS-PerCC": 6,
+              "maxConfigNumberPortsAcrossNZP-CSI-RS-PerCC": 48,
+              "maxConfigNumberCSI-IM-PerCC": "n8",
+              "maxNumberSimultaneousNZP-CSI-RS-PerCC": 5,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-PerCC": 40
+            },
+            "csi-ReportFramework": {
+              "maxNumberPeriodicCSI-PerBWP-ForCSI-Report": 2,
+              "maxNumberAperiodicCSI-PerBWP-ForCSI-Report": 2,
+              "maxNumberSemiPersistentCSI-PerBWP-ForCSI-Report": 0,
+              "maxNumberPeriodicCSI-PerBWP-ForBeamReport": 2,
+              "maxNumberAperiodicCSI-PerBWP-ForBeamReport": 2,
+              "maxNumberAperiodicCSI-triggeringStatePerCC": "n63",
+              "maxNumberSemiPersistentCSI-PerBWP-ForBeamReport": 0,
+              "simultaneousCSI-ReportsPerCC": 5
+            },
+            "csi-RS-ForTracking": {
+              "maxBurstLength": 2,
+              "maxSimultaneousResourceSetsPerCC": 4,
+              "maxConfiguredResourceSetsPerCC": 32,
+              "maxConfiguredResourceSetsAllCC": 64
+            },
+            "lowPAPR-DMRS-PDSCH-r16": "supported",
+            "lowPAPR-DMRS-PUSCHwithoutPrecoding-r16": "supported",
+            "lowPAPR-DMRS-PUCCH-r16": "supported",
+            "lowPAPR-DMRS-PUSCHwithPrecoding-r16": "supported"
+          },
+          "multipleTCI": "supported",
+          "bwp-SameNumerology": "upto4",
+          "pusch-256QAM": "supported",
+          "ue-PowerClass": "pc2",
+          "channelBWs-DL": {
+            "fr1": {
+              "scs-15kHz": "0101011100",
+              "scs-30kHz": "0101011111",
+              "scs-60kHz": "0000000000"
+            }
+          },
+          "channelBWs-UL": {
+            "fr1": {
+              "scs-15kHz": "0101011100",
+              "scs-30kHz": "0101011111",
+              "scs-60kHz": "0000000000"
+            }
+          },
+          "maxUplinkDutyCycle-PC2-FR1": "n100",
+          "channelBWs-DL-v1590": {
+            "fr1": {
+              "scs-30kHz": "1000000000000000"
+            }
+          },
+          "channelBWs-UL-v1590": {
+            "fr1": {
+              "scs-30kHz": "1000000000000000"
+            }
+          }
+        },
+        {
+          "bandNR": 28,
+          "mimo-ParametersPerBand": {
+            "tci-StatePDSCH": {
+              "maxNumberConfiguredTCI-StatesPerCC": "n128",
+              "maxNumberActiveTCI-PerBWP": "n4"
+            },
+            "pusch-TransCoherence": "nonCoherent",
+            "periodicBeamReport": "supported",
+            "aperiodicBeamReport": "supported",
+            "maxNumberNonGroupBeamReporting": "n4",
+            "maxNumberCSI-RS-BFD": 2,
+            "maxNumberSSB-BFD": 2,
+            "maxNumberCSI-RS-SSB-CBD": 16,
+            "beamReportTiming": {
+              "scs-15kHz": "sym8",
+              "scs-30kHz": "sym14"
+            },
+            "beamManagementSSB-CSI-RS": {
+              "maxNumberSSB-CSI-RS-ResourceOneTx": "n16",
+              "maxNumberCSI-RS-Resource": "n64",
+              "maxNumberCSI-RS-ResourceTwoTx": "n0",
+              "supportedCSI-RS-Density": "oneAndThree",
+              "maxNumberAperiodicCSI-RS-Resource": "n16"
+            },
+            "codebookParameters": {
+              "type1": {
+                "singlePanel": {
+                  "supportedCSI-RS-ResourceList": [
+                    {
+                      "maxNumberTxPortsPerResource": "p32",
+                      "maxNumberResourcesPerBand": 9,
+                      "totalNumberTxPortsPerBand": 80
+                    }
+                  ],
+                  "modes": "mode1",
+                  "maxNumberCSI-RS-PerResourceSet": 4
+                }
+              }
+            },
+            "csi-RS-IM-ReceptionForFeedback": {
+              "maxConfigNumberNZP-CSI-RS-PerCC": 6,
+              "maxConfigNumberPortsAcrossNZP-CSI-RS-PerCC": 48,
+              "maxConfigNumberCSI-IM-PerCC": "n8",
+              "maxNumberSimultaneousNZP-CSI-RS-PerCC": 5,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-PerCC": 40
+            },
+            "csi-ReportFramework": {
+              "maxNumberPeriodicCSI-PerBWP-ForCSI-Report": 2,
+              "maxNumberAperiodicCSI-PerBWP-ForCSI-Report": 2,
+              "maxNumberSemiPersistentCSI-PerBWP-ForCSI-Report": 0,
+              "maxNumberPeriodicCSI-PerBWP-ForBeamReport": 2,
+              "maxNumberAperiodicCSI-PerBWP-ForBeamReport": 2,
+              "maxNumberAperiodicCSI-triggeringStatePerCC": "n63",
+              "maxNumberSemiPersistentCSI-PerBWP-ForBeamReport": 0,
+              "simultaneousCSI-ReportsPerCC": 5
+            },
+            "csi-RS-ForTracking": {
+              "maxBurstLength": 2,
+              "maxSimultaneousResourceSetsPerCC": 4,
+              "maxConfiguredResourceSetsPerCC": 32,
+              "maxConfiguredResourceSetsAllCC": 64
+            },
+            "lowPAPR-DMRS-PDSCH-r16": "supported",
+            "lowPAPR-DMRS-PUSCHwithoutPrecoding-r16": "supported",
+            "lowPAPR-DMRS-PUCCH-r16": "supported",
+            "lowPAPR-DMRS-PUSCHwithPrecoding-r16": "supported"
+          },
+          "multipleTCI": "supported",
+          "bwp-SameNumerology": "upto4",
+          "pusch-256QAM": "supported",
+          "ue-PowerClass": "pc3",
+          "rateMatchingLTE-CRS": "supported",
+          "channelBWs-DL": {
+            "fr1": {
+              "scs-15kHz": "1111110000",
+              "scs-30kHz": "0111110000",
+              "scs-60kHz": "0000000000"
+            }
+          },
+          "channelBWs-UL": {
+            "fr1": {
+              "scs-15kHz": "1111110000",
+              "scs-30kHz": "0111110000",
+              "scs-60kHz": "0000000000"
+            }
+          }
+        },
+        {
+          "bandNR": 41,
+          "modifiedMPR-Behaviour": "11100000",
+          "mimo-ParametersPerBand": {
+            "tci-StatePDSCH": {
+              "maxNumberConfiguredTCI-StatesPerCC": "n128",
+              "maxNumberActiveTCI-PerBWP": "n4"
+            },
+            "pusch-TransCoherence": "nonCoherent",
+            "periodicBeamReport": "supported",
+            "aperiodicBeamReport": "supported",
+            "maxNumberNonGroupBeamReporting": "n4",
+            "maxNumberCSI-RS-BFD": 2,
+            "maxNumberSSB-BFD": 2,
+            "maxNumberCSI-RS-SSB-CBD": 16,
+            "beamReportTiming": {
+              "scs-15kHz": "sym8",
+              "scs-30kHz": "sym14"
+            },
+            "beamManagementSSB-CSI-RS": {
+              "maxNumberSSB-CSI-RS-ResourceOneTx": "n16",
+              "maxNumberCSI-RS-Resource": "n64",
+              "maxNumberCSI-RS-ResourceTwoTx": "n0",
+              "supportedCSI-RS-Density": "oneAndThree",
+              "maxNumberAperiodicCSI-RS-Resource": "n16"
+            },
+            "codebookParameters": {
+              "type1": {
+                "singlePanel": {
+                  "supportedCSI-RS-ResourceList": [
+                    {
+                      "maxNumberTxPortsPerResource": "p32",
+                      "maxNumberResourcesPerBand": 9,
+                      "totalNumberTxPortsPerBand": 80
+                    }
+                  ],
+                  "modes": "mode1",
+                  "maxNumberCSI-RS-PerResourceSet": 4
+                }
+              }
+            },
+            "csi-RS-IM-ReceptionForFeedback": {
+              "maxConfigNumberNZP-CSI-RS-PerCC": 6,
+              "maxConfigNumberPortsAcrossNZP-CSI-RS-PerCC": 48,
+              "maxConfigNumberCSI-IM-PerCC": "n8",
+              "maxNumberSimultaneousNZP-CSI-RS-PerCC": 5,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-PerCC": 40
+            },
+            "csi-ReportFramework": {
+              "maxNumberPeriodicCSI-PerBWP-ForCSI-Report": 2,
+              "maxNumberAperiodicCSI-PerBWP-ForCSI-Report": 2,
+              "maxNumberSemiPersistentCSI-PerBWP-ForCSI-Report": 0,
+              "maxNumberPeriodicCSI-PerBWP-ForBeamReport": 2,
+              "maxNumberAperiodicCSI-PerBWP-ForBeamReport": 2,
+              "maxNumberAperiodicCSI-triggeringStatePerCC": "n63",
+              "maxNumberSemiPersistentCSI-PerBWP-ForBeamReport": 0,
+              "simultaneousCSI-ReportsPerCC": 5
+            },
+            "csi-RS-ForTracking": {
+              "maxBurstLength": 2,
+              "maxSimultaneousResourceSetsPerCC": 4,
+              "maxConfiguredResourceSetsPerCC": 32,
+              "maxConfiguredResourceSetsAllCC": 64
+            },
+            "lowPAPR-DMRS-PDSCH-r16": "supported",
+            "lowPAPR-DMRS-PUSCHwithoutPrecoding-r16": "supported",
+            "lowPAPR-DMRS-PUCCH-r16": "supported",
+            "lowPAPR-DMRS-PUSCHwithPrecoding-r16": "supported"
+          },
+          "multipleTCI": "supported",
+          "bwp-SameNumerology": "upto4",
+          "pusch-256QAM": "supported",
+          "ue-PowerClass": "pc2",
+          "channelBWs-DL": {
+            "fr1": {
+              "scs-15kHz": "1111111100",
+              "scs-30kHz": "0111111111",
+              "scs-60kHz": "0000000000"
+            }
+          },
+          "channelBWs-UL": {
+            "fr1": {
+              "scs-15kHz": "1111111100",
+              "scs-30kHz": "0111111111",
+              "scs-60kHz": "0000000000"
+            }
+          },
+          "maxUplinkDutyCycle-PC2-FR1": "n100",
+          "channelBWs-DL-v1590": {
+            "fr1": {
+              "scs-15kHz": "0110000000000000",
+              "scs-30kHz": "1110000000000000"
+            }
+          },
+          "channelBWs-UL-v1590": {
+            "fr1": {
+              "scs-15kHz": "0110000000000000",
+              "scs-30kHz": "1110000000000000"
+            }
+          }
+        },
+        {
+          "bandNR": 78,
+          "modifiedMPR-Behaviour": "00000000",
+          "mimo-ParametersPerBand": {
+            "tci-StatePDSCH": {
+              "maxNumberConfiguredTCI-StatesPerCC": "n128",
+              "maxNumberActiveTCI-PerBWP": "n4"
+            },
+            "pusch-TransCoherence": "nonCoherent",
+            "periodicBeamReport": "supported",
+            "aperiodicBeamReport": "supported",
+            "maxNumberNonGroupBeamReporting": "n4",
+            "maxNumberCSI-RS-BFD": 2,
+            "maxNumberSSB-BFD": 2,
+            "maxNumberCSI-RS-SSB-CBD": 16,
+            "beamReportTiming": {
+              "scs-15kHz": "sym8",
+              "scs-30kHz": "sym14"
+            },
+            "beamManagementSSB-CSI-RS": {
+              "maxNumberSSB-CSI-RS-ResourceOneTx": "n16",
+              "maxNumberCSI-RS-Resource": "n64",
+              "maxNumberCSI-RS-ResourceTwoTx": "n0",
+              "supportedCSI-RS-Density": "oneAndThree",
+              "maxNumberAperiodicCSI-RS-Resource": "n16"
+            },
+            "codebookParameters": {
+              "type1": {
+                "singlePanel": {
+                  "supportedCSI-RS-ResourceList": [
+                    {
+                      "maxNumberTxPortsPerResource": "p32",
+                      "maxNumberResourcesPerBand": 9,
+                      "totalNumberTxPortsPerBand": 80
+                    }
+                  ],
+                  "modes": "mode1",
+                  "maxNumberCSI-RS-PerResourceSet": 4
+                }
+              }
+            },
+            "csi-RS-IM-ReceptionForFeedback": {
+              "maxConfigNumberNZP-CSI-RS-PerCC": 6,
+              "maxConfigNumberPortsAcrossNZP-CSI-RS-PerCC": 48,
+              "maxConfigNumberCSI-IM-PerCC": "n8",
+              "maxNumberSimultaneousNZP-CSI-RS-PerCC": 5,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-PerCC": 40
+            },
+            "csi-ReportFramework": {
+              "maxNumberPeriodicCSI-PerBWP-ForCSI-Report": 2,
+              "maxNumberAperiodicCSI-PerBWP-ForCSI-Report": 2,
+              "maxNumberSemiPersistentCSI-PerBWP-ForCSI-Report": 0,
+              "maxNumberPeriodicCSI-PerBWP-ForBeamReport": 2,
+              "maxNumberAperiodicCSI-PerBWP-ForBeamReport": 2,
+              "maxNumberAperiodicCSI-triggeringStatePerCC": "n63",
+              "maxNumberSemiPersistentCSI-PerBWP-ForBeamReport": 0,
+              "simultaneousCSI-ReportsPerCC": 5
+            },
+            "csi-RS-ForTracking": {
+              "maxBurstLength": 2,
+              "maxSimultaneousResourceSetsPerCC": 4,
+              "maxConfiguredResourceSetsPerCC": 32,
+              "maxConfiguredResourceSetsAllCC": 64
+            },
+            "lowPAPR-DMRS-PDSCH-r16": "supported",
+            "lowPAPR-DMRS-PUSCHwithoutPrecoding-r16": "supported",
+            "lowPAPR-DMRS-PUCCH-r16": "supported",
+            "lowPAPR-DMRS-PUSCHwithPrecoding-r16": "supported"
+          },
+          "multipleTCI": "supported",
+          "bwp-SameNumerology": "upto4",
+          "pusch-256QAM": "supported",
+          "ue-PowerClass": "pc2",
+          "channelBWs-DL": {
+            "fr1": {
+              "scs-15kHz": "0111111100",
+              "scs-30kHz": "0111111111",
+              "scs-60kHz": "0000000000"
+            }
+          },
+          "channelBWs-UL": {
+            "fr1": {
+              "scs-15kHz": "0111111100",
+              "scs-30kHz": "0111111111",
+              "scs-60kHz": "0000000000"
+            }
+          },
+          "maxUplinkDutyCycle-PC2-FR1": "n100",
+          "channelBWs-DL-v1590": {
+            "fr1": {
+              "scs-30kHz": "1000000000000000"
+            }
+          },
+          "channelBWs-UL-v1590": {
+            "fr1": {
+              "scs-30kHz": "1000000000000000"
+            }
+          }
+        }
+      ],
+      "supportedBandCombinationList": [
+        {
+          "bandList": [
+            {
+              "nr": {
+                "bandNR": 28,
+                "ca-BandwidthClassDL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 41,
+                "ca-BandwidthClassDL-NR": "a",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            }
+          ],
+          "featureSetCombination": 0,
+          "ca-ParametersNR": {
+            "simultaneousRxTxInterBandCA": "supported",
+            "diffNumerologyWithinPUCCH-GroupSmallerSCS": "supported"
+          },
+          "supportedBandwidthCombinationSet": "11001",
+          "powerClass-v1530": "pc2"
+        },
+        {
+          "bandList": [
+            {
+              "nr": {
+                "bandNR": 28,
+                "ca-BandwidthClassDL-NR": "a",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 41,
+                "ca-BandwidthClassDL-NR": "a",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            }
+          ],
+          "featureSetCombination": 1,
+          "ca-ParametersNR": {
+            "simultaneousRxTxInterBandCA": "supported",
+            "diffNumerologyWithinPUCCH-GroupSmallerSCS": "supported",
+            "supportedNumberTAG": "n2"
+          },
+          "supportedBandwidthCombinationSet": "11001",
+          "powerClass-v1530": "pc2"
+        },
+        {
+          "bandList": [
+            {
+              "nr": {
+                "bandNR": 28,
+                "ca-BandwidthClassDL-NR": "a",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 41,
+                "ca-BandwidthClassDL-NR": "c"
+              }
+            }
+          ],
+          "featureSetCombination": 2,
+          "ca-ParametersNR": {
+            "simultaneousRxTxInterBandCA": "supported",
+            "diffNumerologyWithinPUCCH-GroupSmallerSCS": "supported"
+          },
+          "supportedBandwidthCombinationSet": "10001"
+        },
+        {
+          "bandList": [
+            {
+              "nr": {
+                "bandNR": 28,
+                "ca-BandwidthClassDL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 41,
+                "ca-BandwidthClassDL-NR": "c",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            }
+          ],
+          "featureSetCombination": 3,
+          "ca-ParametersNR": {
+            "simultaneousRxTxInterBandCA": "supported",
+            "diffNumerologyWithinPUCCH-GroupSmallerSCS": "supported"
+          },
+          "supportedBandwidthCombinationSet": "10001"
+        },
+        {
+          "bandList": [
+            {
+              "nr": {
+                "bandNR": 28,
+                "ca-BandwidthClassDL-NR": "a",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 41,
+                "ca-BandwidthClassDL-NR": "c",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            }
+          ],
+          "featureSetCombination": 6,
+          "ca-ParametersNR": {
+            "simultaneousRxTxInterBandCA": "supported",
+            "diffNumerologyWithinPUCCH-GroupSmallerSCS": "supported",
+            "supportedNumberTAG": "n2"
+          },
+          "supportedBandwidthCombinationSet": "10001"
+        },
+        {
+          "bandList": [
+            {
+              "nr": {
+                "bandNR": 28,
+                "ca-BandwidthClassDL-NR": "a",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 41,
+                "ca-BandwidthClassDL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 79,
+                "ca-BandwidthClassDL-NR": "a"
+              }
+            }
+          ],
+          "featureSetCombination": 7,
+          "ca-ParametersNR": {
+            "simultaneousRxTxInterBandCA": "supported",
+            "diffNumerologyWithinPUCCH-GroupSmallerSCS": "supported"
+          },
+          "supportedBandwidthCombinationSet": "1"
+        },
+        {
+          "bandList": [
+            {
+              "nr": {
+                "bandNR": 28,
+                "ca-BandwidthClassDL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 41,
+                "ca-BandwidthClassDL-NR": "a",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 79,
+                "ca-BandwidthClassDL-NR": "a"
+              }
+            }
+          ],
+          "featureSetCombination": 8,
+          "ca-ParametersNR": {
+            "simultaneousRxTxInterBandCA": "supported",
+            "diffNumerologyWithinPUCCH-GroupSmallerSCS": "supported"
+          },
+          "supportedBandwidthCombinationSet": "1",
+          "powerClass-v1530": "pc2"
+        },
+        {
+          "bandList": [
+            {
+              "nr": {
+                "bandNR": 28,
+                "ca-BandwidthClassDL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 41,
+                "ca-BandwidthClassDL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 79,
+                "ca-BandwidthClassDL-NR": "a",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            }
+          ],
+          "featureSetCombination": 9,
+          "ca-ParametersNR": {
+            "simultaneousRxTxInterBandCA": "supported",
+            "diffNumerologyWithinPUCCH-GroupSmallerSCS": "supported"
+          },
+          "supportedBandwidthCombinationSet": "1",
+          "powerClass-v1530": "pc2"
+        },
+        {
+          "bandList": [
+            {
+              "nr": {
+                "bandNR": 28,
+                "ca-BandwidthClassDL-NR": "a",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 41,
+                "ca-BandwidthClassDL-NR": "a",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 79,
+                "ca-BandwidthClassDL-NR": "a"
+              }
+            }
+          ],
+          "featureSetCombination": 10,
+          "ca-ParametersNR": {
+            "simultaneousRxTxInterBandCA": "supported",
+            "diffNumerologyWithinPUCCH-GroupSmallerSCS": "supported",
+            "supportedNumberTAG": "n2"
+          },
+          "supportedBandwidthCombinationSet": "1",
+          "powerClass-v1530": "pc2"
+        },
+        {
+          "bandList": [
+            {
+              "nr": {
+                "bandNR": 28,
+                "ca-BandwidthClassDL-NR": "a",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 41,
+                "ca-BandwidthClassDL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 79,
+                "ca-BandwidthClassDL-NR": "a",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            }
+          ],
+          "featureSetCombination": 11,
+          "ca-ParametersNR": {
+            "simultaneousRxTxInterBandCA": "supported",
+            "diffNumerologyWithinPUCCH-GroupSmallerSCS": "supported",
+            "supportedNumberTAG": "n2"
+          },
+          "supportedBandwidthCombinationSet": "1",
+          "powerClass-v1530": "pc2"
+        },
+        {
+          "bandList": [
+            {
+              "nr": {
+                "bandNR": 28,
+                "ca-BandwidthClassDL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 41,
+                "ca-BandwidthClassDL-NR": "a",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 79,
+                "ca-BandwidthClassDL-NR": "a",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            }
+          ],
+          "featureSetCombination": 12,
+          "ca-ParametersNR": {
+            "simultaneousRxTxInterBandCA": "supported",
+            "diffNumerologyWithinPUCCH-GroupSmallerSCS": "supported",
+            "supportedNumberTAG": "n2"
+          },
+          "supportedBandwidthCombinationSet": "1",
+          "powerClass-v1530": "pc2"
+        },
+        {
+          "bandList": [
+            {
+              "nr": {
+                "bandNR": 41,
+                "ca-BandwidthClassDL-NR": "a",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            }
+          ],
+          "featureSetCombination": 13,
+          "powerClass-v1530": "pc2"
+        },
+        {
+          "bandList": [
+            {
+              "nr": {
+                "bandNR": 41,
+                "ca-BandwidthClassDL-NR": "c",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            }
+          ],
+          "featureSetCombination": 14,
+          "supportedBandwidthCombinationSet": "11101",
+          "powerClass-v1530": "pc2"
+        },
+        {
+          "bandList": [
+            {
+              "nr": {
+                "bandNR": 41,
+                "ca-BandwidthClassDL-NR": "a",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 79,
+                "ca-BandwidthClassDL-NR": "c"
+              }
+            }
+          ],
+          "featureSetCombination": 15,
+          "ca-ParametersNR": {
+            "simultaneousRxTxInterBandCA": "supported"
+          },
+          "supportedBandwidthCombinationSet": "10001"
+        },
+        {
+          "bandList": [
+            {
+              "nr": {
+                "bandNR": 41,
+                "ca-BandwidthClassDL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 79,
+                "ca-BandwidthClassDL-NR": "c",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            }
+          ],
+          "featureSetCombination": 16,
+          "ca-ParametersNR": {
+            "simultaneousRxTxInterBandCA": "supported"
+          },
+          "supportedBandwidthCombinationSet": "10001"
+        },
+        {
+          "bandList": [
+            {
+              "nr": {
+                "bandNR": 41,
+                "ca-BandwidthClassDL-NR": "c",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 79,
+                "ca-BandwidthClassDL-NR": "a"
+              }
+            }
+          ],
+          "featureSetCombination": 17,
+          "ca-ParametersNR": {
+            "simultaneousRxTxInterBandCA": "supported"
+          },
+          "supportedBandwidthCombinationSet": "10001",
+          "powerClass-v1530": "pc2"
+        },
+        {
+          "bandList": [
+            {
+              "nr": {
+                "bandNR": 41,
+                "ca-BandwidthClassDL-NR": "c"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 79,
+                "ca-BandwidthClassDL-NR": "a",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            }
+          ],
+          "featureSetCombination": 18,
+          "ca-ParametersNR": {
+            "simultaneousRxTxInterBandCA": "supported"
+          },
+          "supportedBandwidthCombinationSet": "10001",
+          "powerClass-v1530": "pc2"
+        },
+        {
+          "bandList": [
+            {
+              "nr": {
+                "bandNR": 41,
+                "ca-BandwidthClassDL-NR": "a",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 79,
+                "ca-BandwidthClassDL-NR": "c",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            }
+          ],
+          "featureSetCombination": 21,
+          "ca-ParametersNR": {
+            "simultaneousRxTxInterBandCA": "supported",
+            "supportedNumberTAG": "n2"
+          },
+          "supportedBandwidthCombinationSet": "10001"
+        },
+        {
+          "bandList": [
+            {
+              "nr": {
+                "bandNR": 41,
+                "ca-BandwidthClassDL-NR": "c",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            },
+            {
+              "nr": {
+                "bandNR": 79,
+                "ca-BandwidthClassDL-NR": "a",
+                "ca-BandwidthClassUL-NR": "a"
+              }
+            }
+          ],
+          "featureSetCombination": 24,
+          "ca-ParametersNR": {
+            "simultaneousRxTxInterBandCA": "supported",
+            "supportedNumberTAG": "n2"
+          },
+          "supportedBandwidthCombinationSet": "10001",
+          "powerClass-v1530": "pc2"
+        }
+      ],
+      "appliedFreqBandListFilter": [
+        {
+          "bandInformationNR": {
+            "bandNR": 28
+          }
+        },
+        {
+          "bandInformationNR": {
+            "bandNR": 41
+          }
+        },
+        {
+          "bandInformationNR": {
+            "bandNR": 79
+          }
+        }
+      ],
+      "supportedBandCombinationList-v1540": [
+        {
+          "bandList-v1540": [
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "notSupported"
+              }
+            },
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+              }
+            }
+          ],
+          "ca-ParametersNR-v1540": {
+            "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+              "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+            },
+            "simultaneousCSI-ReportsAllCC": 9
+          }
+        },
+        {
+          "bandList-v1540": [
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "notSupported"
+              }
+            },
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4"
+              }
+            }
+          ],
+          "ca-ParametersNR-v1540": {
+            "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+              "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+            },
+            "simultaneousCSI-ReportsAllCC": 9
+          }
+        },
+        {
+          "bandList-v1540": [
+            {
+              "srs-CarrierSwitch": {
+                "nr": {
+                  "srs-SwitchingTimesListNR": [
+                    {},
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    }
+                  ]
+                }
+              },
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "notSupported"
+              }
+            },
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+              }
+            }
+          ],
+          "ca-ParametersNR-v1540": {
+            "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+              "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+            },
+            "simultaneousCSI-ReportsAllCC": 9
+          }
+        },
+        {
+          "bandList-v1540": [
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "notSupported"
+              }
+            },
+            {
+              "srs-CarrierSwitch": {
+                "nr": {
+                  "srs-SwitchingTimesListNR": [
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    }
+                  ]
+                }
+              },
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+              }
+            }
+          ],
+          "ca-ParametersNR-v1540": {
+            "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+              "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+            },
+            "simultaneousCSI-ReportsAllCC": 9
+          }
+        },
+        {
+          "bandList-v1540": [
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "notSupported"
+              }
+            },
+            {
+              "srs-CarrierSwitch": {
+                "nr": {
+                  "srs-SwitchingTimesListNR": [
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    }
+                  ]
+                }
+              },
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4"
+              }
+            }
+          ],
+          "ca-ParametersNR-v1540": {
+            "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+              "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+            },
+            "simultaneousCSI-ReportsAllCC": 9
+          }
+        },
+        {
+          "bandList-v1540": [
+            {
+              "srs-CarrierSwitch": {
+                "nr": {
+                  "srs-SwitchingTimesListNR": [
+                    {},
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    },
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    }
+                  ]
+                }
+              },
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "notSupported"
+              }
+            },
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+              }
+            },
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+              }
+            }
+          ],
+          "ca-ParametersNR-v1540": {
+            "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+              "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+            },
+            "simultaneousCSI-ReportsAllCC": 9
+          }
+        },
+        {
+          "bandList-v1540": [
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "notSupported"
+              }
+            },
+            {
+              "srs-CarrierSwitch": {
+                "nr": {
+                  "srs-SwitchingTimesListNR": [
+                    {},
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    }
+                  ]
+                }
+              },
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+              }
+            },
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+              }
+            }
+          ],
+          "ca-ParametersNR-v1540": {
+            "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+              "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+            },
+            "simultaneousCSI-ReportsAllCC": 9
+          }
+        },
+        {
+          "bandList-v1540": [
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "notSupported"
+              }
+            },
+            {
+              "srs-CarrierSwitch": {
+                "nr": {
+                  "srs-SwitchingTimesListNR": [
+                    {},
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    }
+                  ]
+                }
+              },
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+              }
+            },
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+              }
+            }
+          ],
+          "ca-ParametersNR-v1540": {
+            "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+              "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+            },
+            "simultaneousCSI-ReportsAllCC": 9
+          }
+        },
+        {
+          "bandList-v1540": [
+            {
+              "srs-CarrierSwitch": {
+                "nr": {
+                  "srs-SwitchingTimesListNR": [
+                    {},
+                    {},
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    }
+                  ]
+                }
+              },
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "notSupported"
+              }
+            },
+            {
+              "srs-CarrierSwitch": {
+                "nr": {
+                  "srs-SwitchingTimesListNR": [
+                    {},
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    }
+                  ]
+                }
+              },
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4"
+              }
+            },
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4"
+              }
+            }
+          ],
+          "ca-ParametersNR-v1540": {
+            "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+              "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+            },
+            "simultaneousCSI-ReportsAllCC": 9
+          }
+        },
+        {
+          "bandList-v1540": [
+            {
+              "srs-CarrierSwitch": {
+                "nr": {
+                  "srs-SwitchingTimesListNR": [
+                    {},
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    },
+                    {}
+                  ]
+                }
+              },
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "notSupported"
+              }
+            },
+            {
+              "srs-CarrierSwitch": {
+                "nr": {
+                  "srs-SwitchingTimesListNR": [
+                    {},
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    }
+                  ]
+                }
+              },
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4"
+              }
+            },
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4"
+              }
+            }
+          ],
+          "ca-ParametersNR-v1540": {
+            "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+              "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+            },
+            "simultaneousCSI-ReportsAllCC": 9
+          }
+        },
+        {
+          "bandList-v1540": [
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "notSupported"
+              }
+            },
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4"
+              }
+            },
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4"
+              }
+            }
+          ],
+          "ca-ParametersNR-v1540": {
+            "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+              "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+            },
+            "simultaneousCSI-ReportsAllCC": 9
+          }
+        },
+        {
+          "bandList-v1540": [
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t2r4"
+              }
+            }
+          ]
+        },
+        {
+          "bandList-v1540": [
+            {
+              "srs-CarrierSwitch": {
+                "nr": {
+                  "srs-SwitchingTimesListNR": [
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    }
+                  ]
+                }
+              },
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+              }
+            }
+          ],
+          "ca-ParametersNR-v1540": {
+            "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+              "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+            },
+            "simultaneousCSI-ReportsAllCC": 9
+          }
+        },
+        {
+          "bandList-v1540": [
+            {
+              "srs-CarrierSwitch": {
+                "nr": {
+                  "srs-SwitchingTimesListNR": [
+                    {},
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    }
+                  ]
+                }
+              },
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+              }
+            },
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+              }
+            }
+          ],
+          "ca-ParametersNR-v1540": {
+            "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+              "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+            },
+            "simultaneousCSI-ReportsAllCC": 9
+          }
+        },
+        {
+          "bandList-v1540": [
+            {
+              "srs-CarrierSwitch": {
+                "nr": {
+                  "srs-SwitchingTimesListNR": [
+                    {},
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    }
+                  ]
+                }
+              },
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+              }
+            },
+            {
+              "srs-CarrierSwitch": {
+                "nr": {
+                  "srs-SwitchingTimesListNR": [
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    }
+                  ]
+                }
+              },
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+              }
+            }
+          ],
+          "ca-ParametersNR-v1540": {
+            "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+              "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+            },
+            "simultaneousCSI-ReportsAllCC": 9
+          }
+        },
+        {
+          "bandList-v1540": [
+            {
+              "srs-CarrierSwitch": {
+                "nr": {
+                  "srs-SwitchingTimesListNR": [
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    },
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    }
+                  ]
+                }
+              },
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+              }
+            },
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+              }
+            }
+          ],
+          "ca-ParametersNR-v1540": {
+            "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+              "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+            },
+            "simultaneousCSI-ReportsAllCC": 9
+          }
+        },
+        {
+          "bandList-v1540": [
+            {
+              "srs-CarrierSwitch": {
+                "nr": {
+                  "srs-SwitchingTimesListNR": [
+                    {},
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    }
+                  ]
+                }
+              },
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+              }
+            },
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+              }
+            }
+          ],
+          "ca-ParametersNR-v1540": {
+            "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+              "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+            },
+            "simultaneousCSI-ReportsAllCC": 9
+          }
+        },
+        {
+          "bandList-v1540": [
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4"
+              }
+            },
+            {
+              "srs-CarrierSwitch": {
+                "nr": {
+                  "srs-SwitchingTimesListNR": [
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    }
+                  ]
+                }
+              },
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4"
+              }
+            }
+          ],
+          "ca-ParametersNR-v1540": {
+            "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+              "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+            },
+            "simultaneousCSI-ReportsAllCC": 9
+          }
+        },
+        {
+          "bandList-v1540": [
+            {
+              "srs-CarrierSwitch": {
+                "nr": {
+                  "srs-SwitchingTimesListNR": [
+                    {
+                      "switchingTimeDL": "n0us",
+                      "switchingTimeUL": "n140us"
+                    },
+                    {}
+                  ]
+                }
+              },
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4"
+              }
+            },
+            {
+              "srs-TxSwitch": {
+                "supportedSRS-TxPortSwitch": "t1r4"
+              }
+            }
+          ],
+          "ca-ParametersNR-v1540": {
+            "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+              "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+              "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+            },
+            "simultaneousCSI-ReportsAllCC": 9
+          }
+        }
+      ],
+      "srs-SwitchingTimeRequested": "true",
+      "supportedBandCombinationList-v1560": [
+        {
+          "ca-ParametersNR-v1560": {
+            "diffNumerologyWithinPUCCH-GroupLargerSCS": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1560": {
+            "diffNumerologyWithinPUCCH-GroupLargerSCS": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1560": {
+            "diffNumerologyWithinPUCCH-GroupLargerSCS": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1560": {
+            "diffNumerologyWithinPUCCH-GroupLargerSCS": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1560": {
+            "diffNumerologyWithinPUCCH-GroupLargerSCS": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1560": {
+            "diffNumerologyWithinPUCCH-GroupLargerSCS": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1560": {
+            "diffNumerologyWithinPUCCH-GroupLargerSCS": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1560": {
+            "diffNumerologyWithinPUCCH-GroupLargerSCS": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1560": {
+            "diffNumerologyWithinPUCCH-GroupLargerSCS": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1560": {
+            "diffNumerologyWithinPUCCH-GroupLargerSCS": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1560": {
+            "diffNumerologyWithinPUCCH-GroupLargerSCS": "supported"
+          }
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "supportedBandCombinationList-v1610": [
+        {
+          "bandList-v1610": [
+            {},
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+              }
+            }
+          ]
+        },
+        {
+          "bandList-v1610": [
+            {},
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t1r4"
+              }
+            }
+          ]
+        },
+        {
+          "bandList-v1610": [
+            {},
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+              }
+            }
+          ]
+        },
+        {
+          "bandList-v1610": [
+            {},
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+              }
+            }
+          ]
+        },
+        {
+          "bandList-v1610": [
+            {},
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t1r4"
+              }
+            }
+          ]
+        },
+        {
+          "bandList-v1610": [
+            {},
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+              }
+            },
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+              }
+            }
+          ]
+        },
+        {
+          "bandList-v1610": [
+            {},
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+              }
+            },
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+              }
+            }
+          ]
+        },
+        {
+          "bandList-v1610": [
+            {},
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+              }
+            },
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+              }
+            }
+          ]
+        },
+        {
+          "bandList-v1610": [
+            {},
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t1r4"
+              }
+            },
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t1r4"
+              }
+            }
+          ]
+        },
+        {
+          "bandList-v1610": [
+            {},
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t1r4"
+              }
+            },
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t1r4"
+              }
+            }
+          ]
+        },
+        {
+          "bandList-v1610": [
+            {},
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t1r4"
+              }
+            },
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t1r4"
+              }
+            }
+          ]
+        },
+        {
+          "bandList-v1610": [
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t2r4"
+              }
+            }
+          ]
+        },
+        {
+          "bandList-v1610": [
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+              }
+            }
+          ]
+        },
+        {
+          "bandList-v1610": [
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+              }
+            },
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+              }
+            }
+          ]
+        },
+        {
+          "bandList-v1610": [
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+              }
+            },
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+              }
+            }
+          ]
+        },
+        {
+          "bandList-v1610": [
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+              }
+            },
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+              }
+            }
+          ]
+        },
+        {
+          "bandList-v1610": [
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+              }
+            },
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+              }
+            }
+          ]
+        },
+        {
+          "bandList-v1610": [
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t1r4"
+              }
+            },
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t1r4"
+              }
+            }
+          ]
+        },
+        {
+          "bandList-v1610": [
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t1r4"
+              }
+            },
+            {
+              "srs-TxSwitch-v1610": {
+                "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t1r4"
+              }
+            }
+          ]
+        }
+      ],
+      "supportedBandCombinationList-UplinkTxSwitch-r16": [
+        {
+          "bandCombination-r16": {
+            "bandList": [
+              {
+                "nr": {
+                  "bandNR": 28,
+                  "ca-BandwidthClassDL-NR": "a",
+                  "ca-BandwidthClassUL-NR": "a"
+                }
+              },
+              {
+                "nr": {
+                  "bandNR": 41,
+                  "ca-BandwidthClassDL-NR": "c",
+                  "ca-BandwidthClassUL-NR": "a"
+                }
+              }
+            ],
+            "featureSetCombination": 4,
+            "ca-ParametersNR": {
+              "simultaneousRxTxInterBandCA": "supported",
+              "diffNumerologyWithinPUCCH-GroupSmallerSCS": "supported",
+              "supportedNumberTAG": "n2"
+            },
+            "supportedBandwidthCombinationSet": "10001"
+          },
+          "bandCombination-v1540": {
+            "bandList-v1540": [
+              {
+                "srs-TxSwitch": {
+                  "supportedSRS-TxPortSwitch": "notSupported"
+                }
+              },
+              {
+                "srs-TxSwitch": {
+                  "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+                }
+              }
+            ],
+            "ca-ParametersNR-v1540": {
+              "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+                "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+                "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+              },
+              "simultaneousCSI-ReportsAllCC": 9
+            }
+          },
+          "bandCombination-v1560": {
+            "ca-ParametersNR-v1560": {
+              "diffNumerologyWithinPUCCH-GroupLargerSCS": "supported"
+            }
+          },
+          "bandCombination-v1590": {
+            "supportedBandwidthCombinationSetIntraENDC": "11111111111111111111111111111111",
+            "mrdc-Parameters-v1590": {}
+          },
+          "bandCombination-v1610": {
+            "bandList-v1610": [
+              {},
+              {
+                "srs-TxSwitch-v1610": {
+                  "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+                }
+              }
+            ]
+          },
+          "supportedBandPairListNR-r16": [
+            {
+              "bandIndexUL1-r16": 1,
+              "bandIndexUL2-r16": 2,
+              "uplinkTxSwitchingPeriod-r16": "n140us"
+            }
+          ],
+          "uplinkTxSwitching-OptionSupport-r16": "switchedUL"
+        },
+        {
+          "bandCombination-r16": {
+            "bandList": [
+              {
+                "nr": {
+                  "bandNR": 28,
+                  "ca-BandwidthClassDL-NR": "a",
+                  "ca-BandwidthClassUL-NR": "a"
+                }
+              },
+              {
+                "nr": {
+                  "bandNR": 41,
+                  "ca-BandwidthClassDL-NR": "c",
+                  "ca-BandwidthClassUL-NR": "a"
+                }
+              }
+            ],
+            "featureSetCombination": 5,
+            "ca-ParametersNR": {
+              "simultaneousRxTxInterBandCA": "supported",
+              "diffNumerologyWithinPUCCH-GroupSmallerSCS": "supported",
+              "supportedNumberTAG": "n2"
+            },
+            "supportedBandwidthCombinationSet": "10001"
+          },
+          "bandCombination-v1540": {
+            "bandList-v1540": [
+              {
+                "srs-TxSwitch": {
+                  "supportedSRS-TxPortSwitch": "notSupported"
+                }
+              },
+              {
+                "srs-TxSwitch": {
+                  "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+                }
+              }
+            ],
+            "ca-ParametersNR-v1540": {
+              "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+                "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+                "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+              },
+              "simultaneousCSI-ReportsAllCC": 9
+            }
+          },
+          "bandCombination-v1560": {
+            "ca-ParametersNR-v1560": {
+              "diffNumerologyWithinPUCCH-GroupLargerSCS": "supported"
+            }
+          },
+          "bandCombination-v1590": {
+            "supportedBandwidthCombinationSetIntraENDC": "11111111111111111111111111111111",
+            "mrdc-Parameters-v1590": {}
+          },
+          "bandCombination-v1610": {
+            "bandList-v1610": [
+              {},
+              {
+                "srs-TxSwitch-v1610": {
+                  "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+                }
+              }
+            ]
+          },
+          "supportedBandPairListNR-r16": [
+            {
+              "bandIndexUL1-r16": 1,
+              "bandIndexUL2-r16": 2,
+              "uplinkTxSwitchingPeriod-r16": "n140us"
+            }
+          ],
+          "uplinkTxSwitching-OptionSupport-r16": "switchedUL"
+        },
+        {
+          "bandCombination-r16": {
+            "bandList": [
+              {
+                "nr": {
+                  "bandNR": 41,
+                  "ca-BandwidthClassDL-NR": "a",
+                  "ca-BandwidthClassUL-NR": "a"
+                }
+              },
+              {
+                "nr": {
+                  "bandNR": 79,
+                  "ca-BandwidthClassDL-NR": "c",
+                  "ca-BandwidthClassUL-NR": "a"
+                }
+              }
+            ],
+            "featureSetCombination": 19,
+            "ca-ParametersNR": {
+              "simultaneousRxTxInterBandCA": "supported",
+              "supportedNumberTAG": "n2"
+            },
+            "supportedBandwidthCombinationSet": "10001"
+          },
+          "bandCombination-v1540": {
+            "bandList-v1540": [
+              {
+                "srs-TxSwitch": {
+                  "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+                }
+              },
+              {
+                "srs-TxSwitch": {
+                  "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+                }
+              }
+            ],
+            "ca-ParametersNR-v1540": {
+              "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+                "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+                "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+              },
+              "simultaneousCSI-ReportsAllCC": 9
+            }
+          },
+          "bandCombination-v1590": {
+            "supportedBandwidthCombinationSetIntraENDC": "11111111111111111111111111111111",
+            "mrdc-Parameters-v1590": {}
+          },
+          "bandCombination-v1610": {
+            "bandList-v1610": [
+              {
+                "srs-TxSwitch-v1610": {
+                  "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+                }
+              },
+              {
+                "srs-TxSwitch-v1610": {
+                  "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+                }
+              }
+            ]
+          },
+          "supportedBandPairListNR-r16": [
+            {
+              "bandIndexUL1-r16": 1,
+              "bandIndexUL2-r16": 2,
+              "uplinkTxSwitchingPeriod-r16": "n140us"
+            }
+          ],
+          "uplinkTxSwitching-OptionSupport-r16": "switchedUL"
+        },
+        {
+          "bandCombination-r16": {
+            "bandList": [
+              {
+                "nr": {
+                  "bandNR": 41,
+                  "ca-BandwidthClassDL-NR": "a",
+                  "ca-BandwidthClassUL-NR": "a"
+                }
+              },
+              {
+                "nr": {
+                  "bandNR": 79,
+                  "ca-BandwidthClassDL-NR": "c",
+                  "ca-BandwidthClassUL-NR": "a"
+                }
+              }
+            ],
+            "featureSetCombination": 20,
+            "ca-ParametersNR": {
+              "simultaneousRxTxInterBandCA": "supported",
+              "supportedNumberTAG": "n2"
+            },
+            "supportedBandwidthCombinationSet": "10001"
+          },
+          "bandCombination-v1540": {
+            "bandList-v1540": [
+              {
+                "srs-TxSwitch": {
+                  "supportedSRS-TxPortSwitch": "t1r4"
+                }
+              },
+              {
+                "srs-TxSwitch": {
+                  "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+                }
+              }
+            ],
+            "ca-ParametersNR-v1540": {
+              "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+                "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+                "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+              },
+              "simultaneousCSI-ReportsAllCC": 9
+            }
+          },
+          "bandCombination-v1590": {
+            "supportedBandwidthCombinationSetIntraENDC": "11111111111111111111111111111111",
+            "mrdc-Parameters-v1590": {}
+          },
+          "bandCombination-v1610": {
+            "bandList-v1610": [
+              {
+                "srs-TxSwitch-v1610": {
+                  "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t1r4"
+                }
+              },
+              {
+                "srs-TxSwitch-v1610": {
+                  "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+                }
+              }
+            ]
+          },
+          "supportedBandPairListNR-r16": [
+            {
+              "bandIndexUL1-r16": 1,
+              "bandIndexUL2-r16": 2,
+              "uplinkTxSwitchingPeriod-r16": "n140us"
+            }
+          ],
+          "uplinkTxSwitching-OptionSupport-r16": "switchedUL"
+        },
+        {
+          "bandCombination-r16": {
+            "bandList": [
+              {
+                "nr": {
+                  "bandNR": 41,
+                  "ca-BandwidthClassDL-NR": "c",
+                  "ca-BandwidthClassUL-NR": "a"
+                }
+              },
+              {
+                "nr": {
+                  "bandNR": 79,
+                  "ca-BandwidthClassDL-NR": "a",
+                  "ca-BandwidthClassUL-NR": "a"
+                }
+              }
+            ],
+            "featureSetCombination": 22,
+            "ca-ParametersNR": {
+              "simultaneousRxTxInterBandCA": "supported",
+              "supportedNumberTAG": "n2"
+            },
+            "supportedBandwidthCombinationSet": "10001",
+            "powerClass-v1530": "pc2"
+          },
+          "bandCombination-v1540": {
+            "bandList-v1540": [
+              {
+                "srs-TxSwitch": {
+                  "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+                }
+              },
+              {
+                "srs-TxSwitch": {
+                  "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+                }
+              }
+            ],
+            "ca-ParametersNR-v1540": {
+              "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+                "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+                "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+              },
+              "simultaneousCSI-ReportsAllCC": 9
+            }
+          },
+          "bandCombination-v1590": {
+            "supportedBandwidthCombinationSetIntraENDC": "11111111111111111111111111111111",
+            "mrdc-Parameters-v1590": {}
+          },
+          "bandCombination-v1610": {
+            "bandList-v1610": [
+              {
+                "srs-TxSwitch-v1610": {
+                  "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+                }
+              },
+              {
+                "srs-TxSwitch-v1610": {
+                  "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+                }
+              }
+            ]
+          },
+          "supportedBandPairListNR-r16": [
+            {
+              "bandIndexUL1-r16": 1,
+              "bandIndexUL2-r16": 2,
+              "uplinkTxSwitchingPeriod-r16": "n140us"
+            }
+          ],
+          "uplinkTxSwitching-OptionSupport-r16": "switchedUL"
+        },
+        {
+          "bandCombination-r16": {
+            "bandList": [
+              {
+                "nr": {
+                  "bandNR": 41,
+                  "ca-BandwidthClassDL-NR": "c",
+                  "ca-BandwidthClassUL-NR": "a"
+                }
+              },
+              {
+                "nr": {
+                  "bandNR": 79,
+                  "ca-BandwidthClassDL-NR": "a",
+                  "ca-BandwidthClassUL-NR": "a"
+                }
+              }
+            ],
+            "featureSetCombination": 23,
+            "ca-ParametersNR": {
+              "simultaneousRxTxInterBandCA": "supported",
+              "supportedNumberTAG": "n2"
+            },
+            "supportedBandwidthCombinationSet": "10001",
+            "powerClass-v1530": "pc2"
+          },
+          "bandCombination-v1540": {
+            "bandList-v1540": [
+              {
+                "srs-TxSwitch": {
+                  "supportedSRS-TxPortSwitch": "t1r4"
+                }
+              },
+              {
+                "srs-TxSwitch": {
+                  "supportedSRS-TxPortSwitch": "t1r4-t2r4"
+                }
+              }
+            ],
+            "ca-ParametersNR-v1540": {
+              "csi-RS-IM-ReceptionForFeedbackPerBandComb": {
+                "maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC": 9,
+                "totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC": 80
+              },
+              "simultaneousCSI-ReportsAllCC": 9
+            }
+          },
+          "bandCombination-v1590": {
+            "supportedBandwidthCombinationSetIntraENDC": "11111111111111111111111111111111",
+            "mrdc-Parameters-v1590": {}
+          },
+          "bandCombination-v1610": {
+            "bandList-v1610": [
+              {
+                "srs-TxSwitch-v1610": {
+                  "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t1r4"
+                }
+              },
+              {
+                "srs-TxSwitch-v1610": {
+                  "supportedSRS-TxPortSwitch-v1610": "t1r1-t1r2-t2r2-t1r4-t2r4"
+                }
+              }
+            ]
+          },
+          "supportedBandPairListNR-r16": [
+            {
+              "bandIndexUL1-r16": 1,
+              "bandIndexUL2-r16": 2,
+              "uplinkTxSwitchingPeriod-r16": "n140us"
+            }
+          ],
+          "uplinkTxSwitching-OptionSupport-r16": "switchedUL"
+        }
+      ],
+      "supportedBandCombinationList-UplinkTxSwitch-v1630": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "supportedBandCombinationList-UplinkTxSwitch-v1640": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "supportedBandCombinationList-v1720": [
+        {},
+        {
+          "ca-ParametersNR-v1720": {
+            "higherPowerLimit-r17": "supported"
+          }
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "ca-ParametersNR-v1720": {
+            "higherPowerLimit-r17": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1720": {
+            "higherPowerLimit-r17": "supported"
+          }
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "supportedBandCombinationList-v1730": [
+        {},
+        {},
+        {
+          "ca-ParametersNR-v1730": {
+            "stayOnTargetCC-SRS-CarrierSwitch-r17": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1730": {
+            "stayOnTargetCC-SRS-CarrierSwitch-r17": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1730": {
+            "stayOnTargetCC-SRS-CarrierSwitch-r17": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1730": {
+            "stayOnTargetCC-SRS-CarrierSwitch-r17": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1730": {
+            "stayOnTargetCC-SRS-CarrierSwitch-r17": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1730": {
+            "stayOnTargetCC-SRS-CarrierSwitch-r17": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1730": {
+            "stayOnTargetCC-SRS-CarrierSwitch-r17": "supported"
+          },
+          "bandList-v1730": [
+            {
+              "srs-SwitchingAffectedBandsListNR-r17": [
+                "000",
+                "000",
+                "010"
+              ]
+            },
+            {
+              "srs-SwitchingAffectedBandsListNR-r17": [
+                "000",
+                "000"
+              ]
+            },
+            {
+              "srs-SwitchingAffectedBandsListNR-r17": [
+                "000"
+              ]
+            }
+          ]
+        },
+        {
+          "ca-ParametersNR-v1730": {
+            "stayOnTargetCC-SRS-CarrierSwitch-r17": "supported"
+          },
+          "bandList-v1730": [
+            {
+              "srs-SwitchingAffectedBandsListNR-r17": [
+                "000",
+                "001",
+                "010"
+              ]
+            },
+            {
+              "srs-SwitchingAffectedBandsListNR-r17": [
+                "000",
+                "000"
+              ]
+            },
+            {
+              "srs-SwitchingAffectedBandsListNR-r17": [
+                "000"
+              ]
+            }
+          ]
+        },
+        {},
+        {},
+        {
+          "ca-ParametersNR-v1730": {
+            "stayOnTargetCC-SRS-CarrierSwitch-r17": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1730": {
+            "stayOnTargetCC-SRS-CarrierSwitch-r17": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1730": {
+            "stayOnTargetCC-SRS-CarrierSwitch-r17": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1730": {
+            "stayOnTargetCC-SRS-CarrierSwitch-r17": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1730": {
+            "stayOnTargetCC-SRS-CarrierSwitch-r17": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1730": {
+            "stayOnTargetCC-SRS-CarrierSwitch-r17": "supported"
+          }
+        },
+        {
+          "ca-ParametersNR-v1730": {
+            "stayOnTargetCC-SRS-CarrierSwitch-r17": "supported"
+          }
+        }
+      ],
+      "supportedBandCombinationList-v1740": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    "measAndMobParameters": {
+      "measAndMobParametersCommon": {
+        "supportedGapPattern": "0001000000000000000000",
+        "ssb-RLM": "supported",
+        "ssb-AndCSI-RS-RLM": "supported",
+        "eventB-MeasAndReport": "supported",
+        "handoverFDD-TDD": "supported",
+        "eutra-CGI-Reporting": "supported",
+        "nr-CGI-Reporting": "supported",
+        "periodicEUTRA-MeasAndReport": "supported",
+        "nr-CGI-Reporting-ENDC": "supported"
+      },
+      "measAndMobParametersXDD-Diff": {
+        "intraAndInterF-MeasAndReport": "supported",
+        "eventA-MeasAndReport": "supported",
+        "handoverInterF": "supported",
+        "handoverLTE-EPC": "supported"
+      },
+      "measAndMobParametersFRX-Diff": {
+        "ss-SINR-Meas": "supported",
+        "csi-RS-RLM": "supported",
+        "handoverInterF": "supported",
+        "handoverLTE-EPC": "supported",
+        "maxNumberResource-CSI-RS-RLM": "n4"
+      }
+    },
+    "featureSets": {
+      "featureSetsDownlink": [
+        {
+          "featureSetListPerDownlinkCC": [
+            1
+          ]
+        },
+        {
+          "featureSetListPerDownlinkCC": [
+            2
+          ]
+        },
+        {
+          "featureSetListPerDownlinkCC": [
+            2,
+            2
+          ]
+        },
+        {
+          "featureSetListPerDownlinkCC": [
+            2,
+            2
+          ]
+        },
+        {
+          "featureSetListPerDownlinkCC": [
+            2,
+            2
+          ]
+        },
+        {
+          "featureSetListPerDownlinkCC": [
+            3
+          ]
+        },
+        {
+          "featureSetListPerDownlinkCC": [
+            2
+          ]
+        },
+        {
+          "featureSetListPerDownlinkCC": [
+            4
+          ]
+        },
+        {
+          "featureSetListPerDownlinkCC": [
+            4
+          ]
+        },
+        {
+          "featureSetListPerDownlinkCC": [
+            2,
+            2
+          ],
+          "ue-SpecificUL-DL-Assignment": "supported"
+        },
+        {
+          "featureSetListPerDownlinkCC": [
+            2
+          ],
+          "ue-SpecificUL-DL-Assignment": "supported"
+        },
+        {
+          "featureSetListPerDownlinkCC": [
+            4,
+            4
+          ],
+          "ue-SpecificUL-DL-Assignment": "supported"
+        },
+        {
+          "featureSetListPerDownlinkCC": [
+            2
+          ],
+          "ue-SpecificUL-DL-Assignment": "supported"
+        },
+        {
+          "featureSetListPerDownlinkCC": [
+            2,
+            2
+          ],
+          "ue-SpecificUL-DL-Assignment": "supported"
+        },
+        {
+          "featureSetListPerDownlinkCC": [
+            4
+          ],
+          "ue-SpecificUL-DL-Assignment": "supported"
+        },
+        {
+          "featureSetListPerDownlinkCC": [
+            4
+          ],
+          "ue-SpecificUL-DL-Assignment": "supported"
+        },
+        {
+          "featureSetListPerDownlinkCC": [
+            4,
+            4
+          ],
+          "ue-SpecificUL-DL-Assignment": "supported"
+        },
+        {
+          "featureSetListPerDownlinkCC": [
+            4,
+            4
+          ],
+          "ue-SpecificUL-DL-Assignment": "supported"
+        },
+        {
+          "featureSetListPerDownlinkCC": [
+            2,
+            2
+          ],
+          "ue-SpecificUL-DL-Assignment": "supported"
+        }
+      ],
+      "featureSetsDownlinkPerCC": [
+        {
+          "supportedSubcarrierSpacingDL": "kHz15",
+          "supportedBandwidthDL": {
+            "fr1": "mhz30"
+          },
+          "maxNumberMIMO-LayersPDSCH": "fourLayers",
+          "supportedModulationOrderDL": "qam256"
+        },
+        {
+          "supportedSubcarrierSpacingDL": "kHz30",
+          "supportedBandwidthDL": {
+            "fr1": "mhz100"
+          },
+          "channelBW-90mhz": "supported",
+          "maxNumberMIMO-LayersPDSCH": "fourLayers",
+          "supportedModulationOrderDL": "qam256"
+        },
+        {
+          "supportedSubcarrierSpacingDL": "kHz15",
+          "supportedBandwidthDL": {
+            "fr1": "mhz30"
+          },
+          "maxNumberMIMO-LayersPDSCH": "twoLayers",
+          "supportedModulationOrderDL": "qam256"
+        },
+        {
+          "supportedSubcarrierSpacingDL": "kHz30",
+          "supportedBandwidthDL": {
+            "fr1": "mhz100"
+          },
+          "maxNumberMIMO-LayersPDSCH": "fourLayers",
+          "supportedModulationOrderDL": "qam256"
+        }
+      ],
+      "featureSetsUplink": [
+        {
+          "featureSetListPerUplinkCC": [
+            1
+          ],
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n2"
+          }
+        },
+        {
+          "featureSetListPerUplinkCC": [
+            2
+          ],
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n1"
+          }
+        },
+        {
+          "featureSetListPerUplinkCC": [
+            3
+          ],
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n1"
+          }
+        },
+        {
+          "featureSetListPerUplinkCC": [
+            4
+          ],
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n2"
+          }
+        },
+        {
+          "featureSetListPerUplinkCC": [
+            1
+          ],
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n2"
+          }
+        },
+        {
+          "featureSetListPerUplinkCC": [
+            4
+          ],
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n2"
+          }
+        },
+        {
+          "featureSetListPerUplinkCC": [
+            1
+          ],
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n2"
+          }
+        },
+        {
+          "featureSetListPerUplinkCC": [
+            2
+          ],
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n1"
+          }
+        },
+        {
+          "featureSetListPerUplinkCC": [
+            3
+          ],
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n1"
+          }
+        },
+        {
+          "featureSetListPerUplinkCC": [
+            4
+          ],
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n2"
+          }
+        },
+        {
+          "featureSetListPerUplinkCC": [
+            5
+          ],
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n2"
+          }
+        },
+        {
+          "featureSetListPerUplinkCC": [
+            6
+          ],
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n1"
+          }
+        },
+        {
+          "featureSetListPerUplinkCC": [
+            5
+          ],
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n2"
+          }
+        },
+        {
+          "featureSetListPerUplinkCC": [
+            5
+          ],
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n2"
+          }
+        },
+        {
+          "featureSetListPerUplinkCC": [
+            6
+          ],
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n1"
+          }
+        },
+        {
+          "featureSetListPerUplinkCC": [
+            1
+          ],
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n2"
+          }
+        },
+        {
+          "featureSetListPerUplinkCC": [
+            5
+          ],
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n2"
+          }
+        },
+        {
+          "featureSetListPerUplinkCC": [
+            3
+          ],
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n1"
+          }
+        },
+        {
+          "featureSetListPerUplinkCC": [
+            6
+          ],
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n1"
+          }
+        }
+      ],
+      "featureSetsUplinkPerCC": [
+        {
+          "supportedSubcarrierSpacingUL": "kHz30",
+          "supportedBandwidthUL": {
+            "fr1": "mhz100"
+          },
+          "channelBW-90mhz": "supported",
+          "mimo-CB-PUSCH": {
+            "maxNumberMIMO-LayersCB-PUSCH": "twoLayers",
+            "maxNumberSRS-ResourcePerSet": 1
+          },
+          "supportedModulationOrderUL": "qam256"
+        },
+        {
+          "supportedSubcarrierSpacingUL": "kHz15",
+          "supportedBandwidthUL": {
+            "fr1": "mhz30"
+          },
+          "mimo-CB-PUSCH": {
+            "maxNumberMIMO-LayersCB-PUSCH": "oneLayer",
+            "maxNumberSRS-ResourcePerSet": 1
+          },
+          "supportedModulationOrderUL": "qam256"
+        },
+        {
+          "supportedSubcarrierSpacingUL": "kHz30",
+          "supportedBandwidthUL": {
+            "fr1": "mhz100"
+          },
+          "channelBW-90mhz": "supported",
+          "mimo-CB-PUSCH": {
+            "maxNumberMIMO-LayersCB-PUSCH": "oneLayer",
+            "maxNumberSRS-ResourcePerSet": 1
+          },
+          "supportedModulationOrderUL": "qam256"
+        },
+        {
+          "supportedSubcarrierSpacingUL": "kHz15",
+          "supportedBandwidthUL": {
+            "fr1": "mhz30"
+          },
+          "mimo-CB-PUSCH": {
+            "maxNumberMIMO-LayersCB-PUSCH": "twoLayers",
+            "maxNumberSRS-ResourcePerSet": 1
+          },
+          "supportedModulationOrderUL": "qam256"
+        },
+        {
+          "supportedSubcarrierSpacingUL": "kHz30",
+          "supportedBandwidthUL": {
+            "fr1": "mhz100"
+          },
+          "mimo-CB-PUSCH": {
+            "maxNumberMIMO-LayersCB-PUSCH": "twoLayers",
+            "maxNumberSRS-ResourcePerSet": 1
+          },
+          "supportedModulationOrderUL": "qam256"
+        },
+        {
+          "supportedSubcarrierSpacingUL": "kHz30",
+          "supportedBandwidthUL": {
+            "fr1": "mhz100"
+          },
+          "mimo-CB-PUSCH": {
+            "maxNumberMIMO-LayersCB-PUSCH": "oneLayer",
+            "maxNumberSRS-ResourcePerSet": 1
+          },
+          "supportedModulationOrderUL": "qam256"
+        }
+      ],
+      "featureSetsDownlink-v1540": [
+        {
+          "oneFL-DMRS-TwoAdditionalDMRS-DL": "supported",
+          "additionalDMRS-DL-Alt": "supported",
+          "twoFL-DMRS-TwoAdditionalDMRS-DL": "supported"
+        },
+        {
+          "oneFL-DMRS-TwoAdditionalDMRS-DL": "supported",
+          "twoFL-DMRS-TwoAdditionalDMRS-DL": "supported"
+        },
+        {
+          "oneFL-DMRS-TwoAdditionalDMRS-DL": "supported",
+          "twoFL-DMRS-TwoAdditionalDMRS-DL": "supported"
+        },
+        {
+          "oneFL-DMRS-TwoAdditionalDMRS-DL": "supported",
+          "twoFL-DMRS-TwoAdditionalDMRS-DL": "supported"
+        },
+        {
+          "oneFL-DMRS-TwoAdditionalDMRS-DL": "supported",
+          "twoFL-DMRS-TwoAdditionalDMRS-DL": "supported"
+        },
+        {
+          "oneFL-DMRS-TwoAdditionalDMRS-DL": "supported",
+          "additionalDMRS-DL-Alt": "supported",
+          "twoFL-DMRS-TwoAdditionalDMRS-DL": "supported"
+        },
+        {
+          "oneFL-DMRS-TwoAdditionalDMRS-DL": "supported",
+          "twoFL-DMRS-TwoAdditionalDMRS-DL": "supported"
+        },
+        {
+          "oneFL-DMRS-TwoAdditionalDMRS-DL": "supported",
+          "twoFL-DMRS-TwoAdditionalDMRS-DL": "supported"
+        },
+        {
+          "oneFL-DMRS-TwoAdditionalDMRS-DL": "supported",
+          "twoFL-DMRS-TwoAdditionalDMRS-DL": "supported"
+        },
+        {
+          "oneFL-DMRS-TwoAdditionalDMRS-DL": "supported",
+          "twoFL-DMRS-TwoAdditionalDMRS-DL": "supported"
+        },
+        {
+          "oneFL-DMRS-TwoAdditionalDMRS-DL": "supported",
+          "twoFL-DMRS-TwoAdditionalDMRS-DL": "supported"
+        },
+        {
+          "oneFL-DMRS-TwoAdditionalDMRS-DL": "supported",
+          "twoFL-DMRS-TwoAdditionalDMRS-DL": "supported"
+        },
+        {
+          "oneFL-DMRS-TwoAdditionalDMRS-DL": "supported",
+          "twoFL-DMRS-TwoAdditionalDMRS-DL": "supported"
+        },
+        {
+          "oneFL-DMRS-TwoAdditionalDMRS-DL": "supported",
+          "twoFL-DMRS-TwoAdditionalDMRS-DL": "supported"
+        },
+        {
+          "oneFL-DMRS-TwoAdditionalDMRS-DL": "supported",
+          "twoFL-DMRS-TwoAdditionalDMRS-DL": "supported"
+        },
+        {
+          "oneFL-DMRS-TwoAdditionalDMRS-DL": "supported",
+          "twoFL-DMRS-TwoAdditionalDMRS-DL": "supported"
+        },
+        {
+          "oneFL-DMRS-TwoAdditionalDMRS-DL": "supported",
+          "twoFL-DMRS-TwoAdditionalDMRS-DL": "supported"
+        },
+        {
+          "oneFL-DMRS-TwoAdditionalDMRS-DL": "supported",
+          "twoFL-DMRS-TwoAdditionalDMRS-DL": "supported"
+        },
+        {
+          "oneFL-DMRS-TwoAdditionalDMRS-DL": "supported",
+          "twoFL-DMRS-TwoAdditionalDMRS-DL": "supported"
+        }
+      ],
+      "featureSetsUplink-v1540": [
+        {},
+        {},
+        {},
+        {
+          "pa-PhaseDiscontinuityImpacts": "supported"
+        },
+        {
+          "pa-PhaseDiscontinuityImpacts": "supported"
+        },
+        {
+          "pa-PhaseDiscontinuityImpacts": "supported"
+        },
+        {
+          "pa-PhaseDiscontinuityImpacts": "supported"
+        },
+        {
+          "pa-PhaseDiscontinuityImpacts": "supported"
+        },
+        {
+          "pa-PhaseDiscontinuityImpacts": "supported"
+        },
+        {},
+        {},
+        {},
+        {
+          "pa-PhaseDiscontinuityImpacts": "supported"
+        },
+        {
+          "pa-PhaseDiscontinuityImpacts": "supported"
+        },
+        {
+          "pa-PhaseDiscontinuityImpacts": "supported"
+        },
+        {
+          "pa-PhaseDiscontinuityImpacts": "supported"
+        },
+        {
+          "pa-PhaseDiscontinuityImpacts": "supported"
+        },
+        {
+          "pa-PhaseDiscontinuityImpacts": "supported"
+        },
+        {
+          "pa-PhaseDiscontinuityImpacts": "supported"
+        }
+      ],
+      "featureSetsDownlink-v15a0": [
+        {},
+        {},
+        {
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n2"
+          }
+        },
+        {},
+        {
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n1"
+          }
+        },
+        {},
+        {
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n2"
+          }
+        },
+        {
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n2"
+          }
+        },
+        {},
+        {},
+        {},
+        {
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n2"
+          }
+        },
+        {
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n2"
+          }
+        },
+        {
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n2"
+          }
+        },
+        {
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n2"
+          }
+        },
+        {},
+        {},
+        {
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n1"
+          }
+        },
+        {
+          "supportedSRS-Resources": {
+            "maxNumberAperiodicSRS-PerBWP": "n16",
+            "maxNumberAperiodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberPeriodicSRS-PerBWP": "n16",
+            "maxNumberPeriodicSRS-PerBWP-PerSlot": 6,
+            "maxNumberSemiPersistentSRS-PerBWP": "n1",
+            "maxNumberSemiPersistentSRS-PerBWP-PerSlot": 1,
+            "maxNumberSRS-Ports-PerResource": "n1"
+          }
+        }
+      ],
+      "featureSetsUplink-v1610": [
+        {
+          "ul-FullPwrMode-r16": "supported"
+        },
+        {},
+        {},
+        {
+          "ul-FullPwrMode-r16": "supported"
+        },
+        {
+          "ul-FullPwrMode-r16": "supported"
+        },
+        {
+          "ul-FullPwrMode-r16": "supported"
+        },
+        {
+          "ul-FullPwrMode-r16": "supported"
+        },
+        {},
+        {},
+        {
+          "ul-FullPwrMode-r16": "supported"
+        },
+        {
+          "ul-FullPwrMode-r16": "supported"
+        },
+        {},
+        {
+          "ul-FullPwrMode-r16": "supported"
+        },
+        {
+          "ul-FullPwrMode-r16": "supported"
+        },
+        {},
+        {
+          "ul-FullPwrMode-r16": "supported"
+        },
+        {
+          "ul-FullPwrMode-r16": "supported"
+        },
+        {},
+        {}
+      ],
+      "featureSetsDownlinkPerCC-v1700": [
+        {
+          "supportedCRS-InterfMitigation-r17": {
+            "crs-IM-DSS-15kHzSCS-r17": "supported"
+          }
+        },
+        {
+          "supportedCRS-InterfMitigation-r17": {
+            "crs-IM-DSS-15kHzSCS-r17": "supported"
+          }
+        },
+        {
+          "supportedCRS-InterfMitigation-r17": {
+            "crs-IM-DSS-15kHzSCS-r17": "supported"
+          }
+        },
+        {
+          "supportedCRS-InterfMitigation-r17": {
+            "crs-IM-DSS-15kHzSCS-r17": "supported"
+          }
+        }
+      ],
+      "featureSetsUplink-v1710": [
+        {},
+        {
+          "ue-PowerClassPerBandPerBC-r17": "pc3"
+        },
+        {
+          "ue-PowerClassPerBandPerBC-r17": "pc2"
+        },
+        {},
+        {},
+        {
+          "ue-PowerClassPerBandPerBC-r17": "pc3"
+        },
+        {
+          "ue-PowerClassPerBandPerBC-r17": "pc3"
+        },
+        {
+          "ue-PowerClassPerBandPerBC-r17": "pc3"
+        },
+        {
+          "ue-PowerClassPerBandPerBC-r17": "pc3"
+        },
+        {},
+        {},
+        {
+          "ue-PowerClassPerBandPerBC-r17": "pc2"
+        },
+        {},
+        {
+          "ue-PowerClassPerBandPerBC-r17": "pc3"
+        },
+        {
+          "ue-PowerClassPerBandPerBC-r17": "pc3"
+        },
+        {
+          "ue-PowerClassPerBandPerBC-r17": "pc2"
+        },
+        {
+          "ue-PowerClassPerBandPerBC-r17": "pc2"
+        },
+        {
+          "ue-PowerClassPerBandPerBC-r17": "pc2"
+        },
+        {
+          "ue-PowerClassPerBandPerBC-r17": "pc2"
+        }
+      ]
+    },
+    "featureSetCombinations": [
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 1,
+              "uplinkSetNR": 0
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 2,
+              "uplinkSetNR": 1
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 1,
+              "uplinkSetNR": 2
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 2,
+              "uplinkSetNR": 3
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 1,
+              "uplinkSetNR": 4
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 3,
+              "uplinkSetNR": 0
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 1,
+              "uplinkSetNR": 0
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 3,
+              "uplinkSetNR": 5
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 1,
+              "uplinkSetNR": 6
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 4,
+              "uplinkSetNR": 7
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 1,
+              "uplinkSetNR": 8
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 4,
+              "uplinkSetNR": 7
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 1,
+              "uplinkSetNR": 8
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 5,
+              "uplinkSetNR": 9
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 6,
+              "uplinkSetNR": 10
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 7,
+              "uplinkSetNR": 0
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 8,
+              "uplinkSetNR": 0
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 6,
+              "uplinkSetNR": 0
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 2,
+              "uplinkSetNR": 1
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 8,
+              "uplinkSetNR": 0
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 6,
+              "uplinkSetNR": 0
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 7,
+              "uplinkSetNR": 0
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 9,
+              "uplinkSetNR": 11
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 6,
+              "uplinkSetNR": 2
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 2,
+              "uplinkSetNR": 3
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 8,
+              "uplinkSetNR": 0
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 6,
+              "uplinkSetNR": 2
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 7,
+              "uplinkSetNR": 0
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 9,
+              "uplinkSetNR": 12
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 6,
+              "uplinkSetNR": 0
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 2,
+              "uplinkSetNR": 3
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 9,
+              "uplinkSetNR": 12
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 2,
+              "uplinkSetNR": 1
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 10,
+              "uplinkSetNR": 5
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 11,
+              "uplinkSetNR": 5
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 12,
+              "uplinkSetNR": 0
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 13,
+              "uplinkSetNR": 0
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 12,
+              "uplinkSetNR": 13
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 14,
+              "uplinkSetNR": 5
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 15,
+              "uplinkSetNR": 0
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 14,
+              "uplinkSetNR": 0
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 16,
+              "uplinkSetNR": 13
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 11,
+              "uplinkSetNR": 7
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 17,
+              "uplinkSetNR": 14
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 11,
+              "uplinkSetNR": 9
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 17,
+              "uplinkSetNR": 14
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 11,
+              "uplinkSetNR": 9
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 18,
+              "uplinkSetNR": 15
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 10,
+              "uplinkSetNR": 16
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 16,
+              "uplinkSetNR": 17
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 10,
+              "uplinkSetNR": 18
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 16,
+              "uplinkSetNR": 17
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 19,
+              "uplinkSetNR": 18
+            }
+          }
+        ],
+        [
+          {
+            "nr": {
+              "downlinkSetNR": 16,
+              "uplinkSetNR": 19
+            }
+          }
+        ]
+      ]
+    ],
+    "nonCriticalExtension": {
+      "interRAT-Parameters": {
+        "eutra": {
+          "supportedBandListEUTRA": [
+            3,
+            8,
+            34,
+            38,
+            39,
+            40,
+            41
+          ],
+          "eutra-ParametersCommon": {
+            "mfbi-EUTRA": "supported",
+            "modifiedMPR-BehaviorEUTRA": "11100000000000000000000000000000",
+            "multiNS-Pmax-EUTRA": "supported",
+            "rs-SINR-MeasEUTRA": "supported",
+            "nr-HO-ToEN-DC-r16": "supported"
+          },
+          "eutra-ParametersXDD-Diff": {
+            "rsrqMeasWidebandEUTRA": "supported"
+          }
+        }
+      },
+      "inactiveState": "supported",
+      "nonCriticalExtension": {
+        "overheatingInd": "supported",
+        "ims-Parameters": {
+          "ims-ParametersCommon": {
+            "voiceFallbackIndicationEPS-r16": "supported"
+          },
+          "ims-ParametersFRX-Diff": {
+            "voiceOverNR": "supported"
+          }
+        },
+        "nonCriticalExtension": {
+          "nonCriticalExtension": {
+            "receivedFilters": {
+              "capabilityRequestFilterCommon": {
+                "uplinkTxSwitchRequest-r16": "true"
+              }
+            },
+            "nonCriticalExtension": {
+              "nonCriticalExtension": {
+                "dl-DedicatedMessageSegmentation-r16": "supported",
+                "powSav-Parameters-r16": {
+                  "powSav-ParametersCommon-r16": {
+                    "drx-Preference-r16": "supported",
+                    "maxCC-Preference-r16": "supported",
+                    "releasePreference-r16": "supported"
+                  }
+                },
+                "fr1-Add-UE-NR-Capabilities-v1610": {
+                  "powSav-ParametersFRX-Diff-r16": {
+                    "maxBW-Preference-r16": "supported",
+                    "maxMIMO-LayerPreference-r16": "supported"
+                  }
+                },
+                "highSpeedParameters-r16": {
+                  "demodulationEnhancement-r16": "supported"
+                },
+                "mac-Parameters-v1610": {
+                  "mac-ParametersFRX-Diff-r16": {
+                    "drx-Adaptation-r16": {
+                      "non-SharedSpectrumChAccess-r16": {
+                        "scs-15kHz-r16": "sl3",
+                        "scs-30kHz-r16": "sl6"
+                      }
+                    }
+                  }
+                },
+                "ue-BasedPerfMeas-Parameters-r16": {
+                  "loggedMeasurements-r16": "supported",
+                  "gnss-Location-r16": "supported",
+                  "ulPDCP-Delay-r16": "supported"
+                },
+                "son-Parameters-r16": {
+                  "rach-Report-r16": "supported"
+                },
+                "nonCriticalExtension": {
+                  "nonCriticalExtension": {
+                    "nonCriticalExtension": {
+                      "ul-RRC-Segmentation-r16": "supported"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
