@@ -208,6 +208,26 @@ internal class ImportCapabilityInformationTest :
         parse("ueCapNrUlTxSwitchR17_3.json", "ueCapNrUlTxSwitchR17_3.json")
     }
 
+    // Source:
+    // https://uecapability.smartphonecombo.it/store/getInput?id=a2806a78-db95-41c5-bed5-dc5b7cb285e8-0
+    @Test
+    fun ueCapNrUlTxSwitchR18() {
+        parse("ueCapNrUlTxSwitchR18.json", "ueCapNrUlTxSwitchR18.json")
+    }
+
+    // Source: https://uecaps.hennes.xyz/store/getInput?id=27e455e2-35cc-41df-9518-4d7483fbef8c-0
+    @Test
+    fun ueCapNrUlTxSwitchR18_2() {
+        parse("ueCapNrUlTxSwitchR18_2.json", "ueCapNrUlTxSwitchR18_2.json")
+    }
+
+    // Source:
+    // https://uecapability.smartphonecombo.it/store/getInput?id=cc504e70-4c31-4962-9ab8-d1b15ae195ba-0
+    @Test
+    fun ueCapNrUlTxSwitchR18_3() {
+        parse("ueCapNrUlTxSwitchR18_3.json", "ueCapNrUlTxSwitchR18_3.json")
+    }
+
     @Test
     fun ueCapNrWithEutraAndMrdc() {
         parse("ueCapNrWithEutraAndMrdc.json", "ueCapNrWithEutraAndMrdc.json")
