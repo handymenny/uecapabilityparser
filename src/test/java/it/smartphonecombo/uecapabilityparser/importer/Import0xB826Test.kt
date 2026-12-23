@@ -227,6 +227,12 @@ internal class Import0xB826Test :
         parse("0xB826-v14-SA-ulTxSwitch.bin", "0xB826-v14-SA-ulTxSwitch.json")
     }
 
+    // Source: https://uecaps.hennes.xyz/store/getInput?id=27bbbf60-8131-482a-9e7d-72b6db3fbe55-0
+    @Test
+    fun parseV14SAmixedBw() {
+        parse("0xB826-v14-SA-mixedBw.bin", "0xB826-v14-SA-mixedBw.json")
+    }
+
     @Test
     fun parseV17NSA() {
         parse("0xB826-v17-NSA.bin", "0xB826-v17-NSA.json")
@@ -299,6 +305,13 @@ internal class Import0xB826Test :
     @Test
     fun parseV23SA8rxContiguous() {
         parse("0xB826-v23-SA-8rxContiguous.bin", "0xB826-v23-SA-8rxContiguous.json")
+    }
+
+    // Source:
+    // https://uecapability.smartphonecombo.it/store/getInput?id=5794ced2-545a-4b54-8ec7-02e27de6c13a-0
+    @Test
+    fun parseV23SAmixedBw() {
+        parse("0xB826-v23-SA-mixedBw.bin", "0xB826-v23-SA-mixedBw.json")
     }
 
     // Source: https://uecaps.hennes.xyz/store/getInput?id=6f22125a-faef-480b-ac4c-76916a0b387e-0
