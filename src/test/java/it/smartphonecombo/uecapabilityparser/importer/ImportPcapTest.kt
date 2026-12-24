@@ -69,6 +69,31 @@ internal class ImportPcapTest :
         parse("gsmTapComplex.pcap", "gsmTapComplex-capabilities.json")
     }
 
+    // Synthetic capture with one RF and one PM packet, both copied from 0xB826MultiV14.txt
+    @Test
+    fun testGsmTap0xB826MixedRfPm() {
+        parse("0xB826MixedRfPm.pcap", "0xB826MixedRfPm-capabilities.json")
+    }
+
+    @Test
+    fun repeated0xB826PacketsDontChangeResult() {
+        val bytes = File("src/test/resources/pcap/input/0xB826MixedRfPm.pcap").readBytes()
+        // The global header of a PCAP is 24 bytes long
+        val repeated = bytes + bytes.drop(24)
+        val expected = ImportPcap.parse(bytes.toInputSource()).parsingList
+        val actual = ImportPcap.parse(repeated.toInputSource()).parsingList
+
+        Assertions.assertEquals(2, actual.size)
+        for ((expectedList, actualList) in expected.zip(actual)) {
+            val expectedCap = expectedList.capabilities
+            val actualCap = actualList.capabilities
+            Assertions.assertEquals(expectedCap.enDcCombos, actualCap.enDcCombos)
+            Assertions.assertEquals(expectedCap.nrCombos, actualCap.nrCombos)
+            Assertions.assertEquals(expectedCap.nrDcCombos, actualCap.nrDcCombos)
+            Assertions.assertEquals(expectedList.ueLog, actualList.ueLog)
+        }
+    }
+
     // eutra + nr/eutra-nr, no 0xB826
     @Test
     fun testGsmTapMrdcSemiSplit() {

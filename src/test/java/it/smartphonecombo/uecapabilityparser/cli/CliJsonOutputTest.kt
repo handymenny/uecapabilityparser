@@ -118,21 +118,6 @@ internal class CliJsonOutputTest {
     }
 
     @Test
-    fun test0xB826MultiV14() {
-        test(
-            "-i",
-            "$path/input/0xB826MultiV14.txt",
-            "-t",
-            "QNR",
-            "-j",
-            "-",
-            "--json-pretty-print",
-            "--suppress-annoying-messages",
-            oracleFilename = "0xB826MultiV14.json",
-        )
-    }
-
-    @Test
     fun test0xB826MultiScat() {
         test(
             "-i",
