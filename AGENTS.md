@@ -35,7 +35,7 @@ This Kotlin/JVM application provides CLI and HTTP interfaces over shared parsing
 - Some first-party dependencies (`uecapabilityparser-asn1`, `uecapabilityparser-pcap`) are served from `jitpack.io`; the environment must allow access to it.
 - Artifacts from JitPack are verified against `gradle/verification-metadata.xml`. After changing the version of `uecapabilityparser-asn1` or `uecapabilityparser-pcap`, run `./gradlew --write-verification-metadata sha256 build -x test`, then remove the entries of the old version. Never regenerate a checksum just to fix a mismatch: find out why the artifact changed first.
 - If Maven Central fails (for example HTTP 429), propose a temporary mirror, configured outside the repository; do not change the build's repository configuration.
-- Tests use JUnit Platform and produce a Kover XML report at `build/reports/kover/report.xml`. Some tests need external tools. CI installs `tshark` and `scat`; dependent tests skip when the required tool is unavailable.
+- Tests use JUnit Platform and produce a Kover XML report at `build/reports/kover/report.xml`. Some tests need external tools. CI installs `scat`; dependent tests skip when it is unavailable.
 
 ## Repository conventions
 
@@ -45,7 +45,7 @@ This Kotlin/JVM application provides CLI and HTTP interfaces over shared parsing
 - Use `InputSource` rather than assuming input is a `File` or `String`. Callers are responsible for closing streams returned by `inputStream()`.
 - Models use Kotlin serialization. Preserve serialized names and compatibility when changing model fields; JSON configuration is shared through `io/Custom.kt` and `server/CustomJsonMapper.kt`.
 - Parsing tests compare results against JSON or directory oracles in `src/test/resources/**/oracle/`. Oracle-recreation helpers exist, but `RECREATE_ORACLES` in `UtilityForTests.kt` is false for normal test runs.
-- External-tool-dependent tests use JUnit assumptions so they remain skippable when `tshark` or `scat` is unavailable.
+- External-tool-dependent tests use JUnit assumptions so they remain skippable when `scat` is unavailable.
 - Spotless enforces ktfmt's Kotlin language style and UNIX line endings.
 - `src/main/resources/application.properties` sets `project.version` to `staging` for local builds; the Docker build and CI replace it with the appropriate value.
 
