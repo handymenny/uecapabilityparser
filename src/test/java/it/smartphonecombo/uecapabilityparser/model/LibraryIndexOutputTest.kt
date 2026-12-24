@@ -1,4 +1,4 @@
-package it.smartphonecombo.uecapabilityparser.model.index
+package it.smartphonecombo.uecapabilityparser.model
 
 import io.mockk.every
 import io.mockk.mockkObject
@@ -6,7 +6,8 @@ import io.mockk.unmockkObject
 import it.smartphonecombo.uecapabilityparser.extension.custom
 import it.smartphonecombo.uecapabilityparser.extension.toInputSource
 import it.smartphonecombo.uecapabilityparser.io.IOUtils
-import it.smartphonecombo.uecapabilityparser.model.Capabilities
+import it.smartphonecombo.uecapabilityparser.model.index.IndexLine
+import it.smartphonecombo.uecapabilityparser.model.index.LibraryIndex
 import java.io.File
 import java.nio.file.Path
 import kotlinx.serialization.json.Json
@@ -26,23 +27,27 @@ internal class LibraryIndexOutputTest {
 
     @Test
     fun outputReplacedWhileReadingIsNotCached() {
+        test(oldTimestamp = 1, newTimestamp = 2)
+    }
+
+    private fun test(oldTimestamp: Long, newTimestamp: Long) {
         File("$tmpDir/output").mkdirs()
-        replaceOutput(1)
+        replaceOutput(oldTimestamp)
 
         // the item is replaced after the old file has been read, but before it's cached
         mockkObject(IOUtils)
         every { IOUtils.getInputSource(any(), any()) } answers
             {
                 val old = File("$tmpDir/output/id.json").readBytes().toInputSource()
-                replaceOutput(2)
+                replaceOutput(newTimestamp)
                 old
             } andThenAnswer
             {
                 callOriginal()
             }
 
-        assertEquals(1, index.getOutput("id", "$tmpDir")?.timestamp)
-        assertEquals(2, index.getOutput("id", "$tmpDir")?.timestamp)
+        assertEquals(oldTimestamp, index.getOutput("id", "$tmpDir")?.timestamp)
+        assertEquals(newTimestamp, index.getOutput("id", "$tmpDir")?.timestamp)
     }
 
     private fun replaceOutput(timestamp: Long) {
