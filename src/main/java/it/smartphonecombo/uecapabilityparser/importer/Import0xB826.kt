@@ -1,5 +1,6 @@
 package it.smartphonecombo.uecapabilityparser.importer
 
+import it.smartphonecombo.uecapabilityparser.extension.decodeHex
 import it.smartphonecombo.uecapabilityparser.extension.insert
 import it.smartphonecombo.uecapabilityparser.extension.isOdd
 import it.smartphonecombo.uecapabilityparser.extension.mutableListWithCapacity
@@ -38,6 +39,11 @@ import java.io.InputStream
  * Some BW, mimo and modulation values are guessed, so they can be wrong or incomplete.
  */
 object Import0xB826 : ImportCapabilities {
+    /**
+     * Max size of what comes before the combos: additional 0x9801 header (12 bytes), standard
+     * Qualcomm diag header (12 bytes) and the 0xB826 fields up to the source (11 bytes).
+     */
+    const val MAX_HEADER_SIZE = 35
 
     /**
      * This parser take as [input] a [InputSource] of a 0xB826 (binary)
@@ -181,6 +187,26 @@ object Import0xB826 : ImportCapabilities {
      */
     private fun requireValidHeader(valid: Boolean) =
         require(valid) { "the log may be invalid or encrypted" }
+
+    /**
+     * Return true if [hexdump] has PM (carrier policy) combos, false if it has the RF ones, if it's
+     * empty, if its source is unknown or if its header isn't valid.
+     *
+     * Only the header is decoded, the rest of [hexdump] is checked when it's parsed.
+     */
+    fun isCarrierPolicy(hexdump: String): Boolean =
+        try {
+            val stream = hexdump.take(MAX_HEADER_SIZE * 2).decodeHex().inputStream()
+            val capabilities = Capabilities()
+            val logSize = ImportQcHelpers.getQcDiagLogSize(stream, hexdump.length / 2, capabilities)
+            val header = readHeader(stream, logSize, capabilities)
+            header.source == "PM" && header.numCombos > 0
+        } catch (_: IOException) {
+            false
+        } catch (_: IllegalArgumentException) {
+            // not a hexdump or invalid header
+            false
+        }
 
     /** Parses a combo */
     private fun parseCombo(stream: InputStream, version: Int, source: String?): ICombo {
