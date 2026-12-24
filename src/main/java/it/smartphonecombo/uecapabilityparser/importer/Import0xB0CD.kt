@@ -1,5 +1,6 @@
 package it.smartphonecombo.uecapabilityparser.importer
 
+import it.smartphonecombo.uecapabilityparser.extension.distinctAndSorted
 import it.smartphonecombo.uecapabilityparser.extension.mutableListWithCapacity
 import it.smartphonecombo.uecapabilityparser.extension.sortComponentsDescending
 import it.smartphonecombo.uecapabilityparser.io.InputSource
@@ -24,7 +25,7 @@ object Import0xB0CD : ImportCapabilities {
      * The output is a [Capabilities] with the list of parsed LTE combos stored in
      * [lteCombos][Capabilities.lteCombos].
      *
-     * It can parse multiple 0xB0CD in the same input.
+     * It can parse multiple 0xB0CD in the same input. The combos are sorted, without duplicates.
      *
      * It supports 0xB0CD version 32, 40 and 41.
      */
@@ -48,7 +49,7 @@ object Import0xB0CD : ImportCapabilities {
             }
         }
 
-        return Capabilities(listCombo)
+        return Capabilities(listCombo.distinctAndSorted())
     }
 
     /**

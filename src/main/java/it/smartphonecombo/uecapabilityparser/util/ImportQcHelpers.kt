@@ -110,13 +110,12 @@ object ImportQcHelpers {
             throw IllegalArgumentException("Invalid hexdump: ${error.message}", error)
         }
 
-        val lteCombos = if (lte) list.flatMap(Capabilities::lteCombos) else emptyList()
-        val enDcCombos =
-            if (!lte) list.flatMap(Capabilities::enDcCombos).distinctAndSorted() else emptyList()
-        val nrCombos =
-            if (!lte) list.flatMap(Capabilities::nrCombos).distinctAndSorted() else emptyList()
-        val nrDcCombos =
-            if (!lte) list.flatMap(Capabilities::nrDcCombos).distinctAndSorted() else emptyList()
+        // The importers only fill the combos of their log item, so the other lists are empty.
+        // Packets can be repeated or out of order, don't make the result depend on that.
+        val lteCombos = list.flatMap(Capabilities::lteCombos).distinctAndSorted()
+        val enDcCombos = list.flatMap(Capabilities::enDcCombos).distinctAndSorted()
+        val nrCombos = list.flatMap(Capabilities::nrCombos).distinctAndSorted()
+        val nrDcCombos = list.flatMap(Capabilities::nrDcCombos).distinctAndSorted()
 
         val metadataList = list.map(Capabilities::metadata)
 
