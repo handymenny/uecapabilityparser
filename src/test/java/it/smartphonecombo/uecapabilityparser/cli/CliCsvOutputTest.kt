@@ -179,6 +179,20 @@ internal class CliCsvOutputTest {
     }
 
     @Test
+    fun testShannonLteUeCap() {
+        test(
+            "-i",
+            "$path/input/shannonLteUeCap.binarypb",
+            "-t",
+            "SHLTE",
+            "-c",
+            "-",
+            "--suppress-annoying-messages",
+            oracleFilename = "shannonLteUeCap.csv",
+        )
+    }
+
+    @Test
     fun testShannonNrUeCap() {
         test(
             "-i",
@@ -574,7 +588,7 @@ internal class CliCsvOutputTest {
     private fun test(vararg args: String, oracleFilename: String) {
         val oraclePath = "$path/oracleCsv/$oracleFilename"
 
-        val result = Cli.test(*args)
+        val result = Cli.test(*args, "--new-csv-format", "true")
         val stdoutLines = result.stdout.lines().dropLastWhile(String::isBlank)
         val oracleLines = File(oraclePath).readLines().dropLastWhile(String::isBlank)
 
