@@ -20,7 +20,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 RUN groupadd -r -g 2000 java && useradd -m -d /home/java/ -s /bin/bash -u 2000 -r -g java java \
     && apt-get update \
     && apt-get upgrade -y \
-    && apt-get install -y tshark python3 python3-venv --no-install-recommends \
+    && apt-get install -y python3 python3-venv --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Install scat
