@@ -1,14 +1,15 @@
 package it.smartphonecombo.uecapabilityparser.util
 
 import it.smartphonecombo.uecapabilityparser.extension.decodeHex
-import it.smartphonecombo.uecapabilityparser.extension.mutableListWithCapacity
 import it.smartphonecombo.uecapabilityparser.extension.preformatHex
 import it.smartphonecombo.uecapabilityparser.extension.readUShortLE
 import it.smartphonecombo.uecapabilityparser.extension.skipBytes
 import it.smartphonecombo.uecapabilityparser.extension.toInputSource
 import it.smartphonecombo.uecapabilityparser.importer.Import0xB0CDBin
 import it.smartphonecombo.uecapabilityparser.importer.Import0xB826
+import it.smartphonecombo.uecapabilityparser.importer.ImportCapabilities
 import it.smartphonecombo.uecapabilityparser.io.IOUtils.echoSafe
+import it.smartphonecombo.uecapabilityparser.io.InputSource
 import it.smartphonecombo.uecapabilityparser.model.Capabilities
 import java.io.InputStream
 import java.nio.ByteBuffer
@@ -66,40 +67,79 @@ object ImportQcHelpers {
         }
     }
 
+    /**
+     * Parse the 0xB826 hexdumps in [input] and merge them in one capability for each list of
+     * combos, the first one is from RF and the second one is from PM.
+     *
+     * There is a single capability, with the original input, unless both lists have combos. The
+     * hexdumps that are unreadable or without a known source are kept with RF.
+     */
+    fun parse0xB826Lists(input: InputSource): List<Pair<InputSource, Capabilities>> {
+        val hexdumps = parseHexdumps(input.readText(), Import0xB826)
+        val (pm, rf) = hexdumps.partition { it.capabilities?.getStringMetadata("source") == "PM" }
+        val lists = listOf(rf, pm)
+
+        if (lists.any { list -> list.none { it.capabilities?.hasNrCombos() == true } }) {
+            return listOf(input to mergeCapabilities(hexdumps))
+        }
+
+        return lists.map { list ->
+            list.joinToString("\n\n", transform = Hexdump::text).toInputSource() to
+                mergeCapabilities(list)
+        }
+    }
+
+    private fun Capabilities.hasNrCombos() =
+        enDcCombos.isNotEmpty() || nrCombos.isNotEmpty() || nrDcCombos.isNotEmpty()
+
     fun parseMultiple0xB826(input: String): Capabilities {
-        return parseMultipleQcDiag(input, false)
+        return mergeCapabilities(parseHexdumps(input, Import0xB826))
     }
 
     fun parseMultiple0xBOCD(input: String): Capabilities {
-        return parseMultipleQcDiag(input, true)
+        return mergeCapabilities(parseHexdumps(input, Import0xB0CDBin))
     }
 
-    private fun parseMultipleQcDiag(input: String, lte: Boolean): Capabilities {
-        val inputArray = splitHex(input)
-        val list = mutableListWithCapacity<Capabilities>(inputArray.size)
-        val importer = if (lte) Import0xB0CDBin else Import0xB826
+    /** [capabilities] is null if the hexdump is unreadable */
+    private class Hexdump(val text: String, val capabilities: Capabilities?)
+
+    /**
+     * Parse each one of the hexdumps in [input], the repeated ones are parsed only once.
+     *
+     * It throws an exception if there are only unreadable hexdumps.
+     */
+    private fun parseHexdumps(input: String, importer: ImportCapabilities): List<Hexdump> {
         val packets = hashSetOf<ByteBuffer>()
+        val hexdumps = mutableListOf<Hexdump>()
         var error: Exception? = null
-        for (it in inputArray) {
-            if (it.isBlank()) continue
+        for (hexdump in splitHex(input)) {
+            if (hexdump.isBlank()) continue
+            val text = hexdump.preformatHex()
             try {
-                val bytes = it.preformatHex().decodeHex()
+                val bytes = text.decodeHex()
                 // The same packet can be logged more than once
                 if (!packets.add(getQcDiagContent(bytes))) continue
-                list.add(importer.parse(bytes.toInputSource()))
+                hexdumps.add(Hexdump(text, importer.parse(bytes.toInputSource())))
             } catch (err: Exception) {
                 System.err.println("Warning: skipped invalid hexdump: $err")
                 error = err
+                hexdumps.add(Hexdump(text, null))
             }
         }
-        if (list.isEmpty() && error != null) {
+        if (error != null && hexdumps.all { it.capabilities == null }) {
             throw IllegalArgumentException("Invalid hexdump: ${error.message}", error)
         }
+        return hexdumps
+    }
 
-        val lteCombos = if (lte) list.flatMap(Capabilities::lteCombos) else emptyList()
-        val enDcCombos = if (!lte) list.flatMap(Capabilities::enDcCombos) else emptyList()
-        val nrCombos = if (!lte) list.flatMap(Capabilities::nrCombos) else emptyList()
-        val nrDcCombos = if (!lte) list.flatMap(Capabilities::nrDcCombos) else emptyList()
+    private fun mergeCapabilities(hexdumps: List<Hexdump>): Capabilities {
+        val list = hexdumps.mapNotNull(Hexdump::capabilities)
+
+        // The importers only fill the combos of their log item, so the other lists are empty.
+        val lteCombos = list.flatMap(Capabilities::lteCombos)
+        val enDcCombos = list.flatMap(Capabilities::enDcCombos)
+        val nrCombos = list.flatMap(Capabilities::nrCombos)
+        val nrDcCombos = list.flatMap(Capabilities::nrDcCombos)
 
         val metadataList = list.map(Capabilities::metadata)
 

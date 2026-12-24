@@ -27,19 +27,25 @@ class Parsing(
     private val type: LogType,
     private val description: String = "",
     private val jsonFormat: Json = Json,
+    /** Already parsed capabilities of [input], with their processingTime */
+    parsedCapabilities: Capabilities? = null,
 ) {
     private var jsonUeCap: JsonObject? = null
-    val capabilities = parseCapabilitiesAndSetMetadata()
+    val capabilities = setMetadata(parsedCapabilities ?: parseCapabilitiesWithTime())
 
     val ueLog: String
         get() = jsonUeCap?.let { jsonFormat.encodeToString(jsonUeCap) } ?: input.readText()
 
-    private fun parseCapabilitiesAndSetMetadata(): Capabilities {
+    private fun parseCapabilitiesWithTime(): Capabilities {
         val capabilities: Capabilities
         val processTime = measureTimeMillis { capabilities = parseCapabilities() }
+        capabilities.setMetadata("processingTime", "${processTime}ms")
+        return capabilities
+    }
+
+    private fun setMetadata(capabilities: Capabilities): Capabilities {
         capabilities.logType = type
         capabilities.timestamp = Instant.now().toEpochMilli()
-        capabilities.setMetadata("processingTime", "${processTime}ms")
 
         // Set description
         if (description.isNotEmpty()) {
