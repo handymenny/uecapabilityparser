@@ -2,7 +2,7 @@ name: pre-release
 on:
   workflow_dispatch:
   schedule:
-    - cron: '00 20 * * *' # runs daily at 20:00 UTC
+    - cron: '00 00 * * *' # runs daily at 00:00 UTC, so delayed runs keep the same date
 jobs:
   build:
     name: Build
