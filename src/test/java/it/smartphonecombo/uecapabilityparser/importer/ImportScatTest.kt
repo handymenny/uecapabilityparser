@@ -19,6 +19,13 @@ internal class ImportScatTest :
         parse("uecap.dlf", "uecap.dlf.json", LogType.DLF)
     }
 
+    // Synthetic log with one RF and one PM packet, both copied from 0xB826MultiV14.txt.
+    // The PM packet is repeated on purpose.
+    @Test
+    fun testDLF0xB826MixedRfPm() {
+        parse("0xB826MixedRfPm.dlf", "0xB826MixedRfPm.dlf.json", LogType.DLF)
+    }
+
     @Test
     fun testQMDL() {
         parse("hwcombos.qmdl", "hwcombos.qmdl.json", LogType.QMDL)
