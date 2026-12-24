@@ -6,6 +6,30 @@ import org.junit.jupiter.api.Test
 internal class StringTest {
 
     @Test
+    fun textAfterEachKeepsRegexOrder() {
+        val actual = "header B: two A: one".textAfterEach("A:".toRegex(), "B:".toRegex())
+        Assertions.assertEquals(listOf(" one", " two "), actual)
+    }
+
+    @Test
+    fun textAfterEachMissingRegex() {
+        val actual = "A: one".textAfterEach("A:".toRegex(), "B:".toRegex())
+        Assertions.assertEquals(listOf(" one", ""), actual)
+    }
+
+    @Test
+    fun textAfterEachUsesMatchLength() {
+        val actual = "A   : one B: two".textAfterEach("A\\s*:".toRegex(), "B:".toRegex())
+        Assertions.assertEquals(listOf(" one ", " two"), actual)
+    }
+
+    @Test
+    fun textAfterEachUsesFirstMatch() {
+        val actual = "A: one A: again".textAfterEach("A:".toRegex())
+        Assertions.assertEquals(listOf(" one A: again"), actual)
+    }
+
+    @Test
     fun commonPrefixEmptyList() {
         val input = listOf<String>()
         val oracle = ""

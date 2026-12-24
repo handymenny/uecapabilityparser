@@ -1,7 +1,5 @@
 package it.smartphonecombo.uecapabilityparser.extension
 
-internal fun String.indexOf(regex: Regex): Int = regex.find(this)?.range?.first ?: -1
-
 internal fun String.repeat(n: Int, separator: String) =
     plus(separator).repeat(n).dropLast(separator.length)
 
@@ -60,3 +58,20 @@ private fun List<String>.indexOfDiff(ignoreCase: Boolean): Int {
 }
 
 internal fun String.capitalize() = replaceFirstChar { it.uppercaseChar() }
+
+/**
+ * For each regex, returns the text from the end of its first match to the next match of another
+ * regex, or to the end of the string. If a regex doesn't match, its text is empty.
+ */
+internal fun String.textAfterEach(vararg regexes: Regex): List<String> {
+    val matches = regexes.map { it.find(this)?.range }
+    val matchStarts = matches.mapNotNull { it?.first }
+
+    return matches.map { match ->
+        if (match == null) return@map ""
+
+        val start = match.last + 1
+        val end = matchStarts.filter { it >= start }.minOrNull() ?: length
+        substring(start, end)
+    }
+}
