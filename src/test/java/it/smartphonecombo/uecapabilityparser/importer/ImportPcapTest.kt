@@ -130,6 +130,12 @@ internal class ImportPcapTest :
         parse("gsmTapV3NrRrcSegmented.pcap", "gsmTapV3NrRrcSegmented.json")
     }
 
+    // GSMTAPv3 final format, capabilities from two cells (EARFCN 1650 and 1651) overlapping in time
+    @Test
+    fun testGsmTapV3FinalDifferentArfcn() {
+        parse("gsmTapV3FinalDifferentArfcn.pcap", "gsmTapV3FinalDifferentArfcn.json")
+    }
+
     // GSMTAPv2 MRDC ue capability segmented
     @Test
     fun testGsmTapMrdcSegmented() {
