@@ -62,6 +62,22 @@ internal class CliMultiJsonOutputTest {
         )
     }
 
+    // RF and PM lists in the same input
+    @Test
+    fun test0xB826MultiV14() {
+        test(
+            "-i",
+            "$path/input/0xB826MultiV14.txt",
+            "-t",
+            "QNR",
+            "-j",
+            "-",
+            "--json-pretty-print",
+            "--suppress-annoying-messages",
+            oracleFilename = "0xB826MultiV14.json",
+        )
+    }
+
     @Test
     fun testMultiScat() {
         Assumptions.assumeTrue(scatAvailable)

@@ -8,10 +8,15 @@ import it.smartphonecombo.uecapabilityparser.UtilityForTests.deleteDirectory
 import it.smartphonecombo.uecapabilityparser.UtilityForTests.dirsSimilar
 import it.smartphonecombo.uecapabilityparser.UtilityForTests.recreateDirOracles
 import it.smartphonecombo.uecapabilityparser.cli.Main
+import it.smartphonecombo.uecapabilityparser.extension.custom
 import it.smartphonecombo.uecapabilityparser.extension.toInputSource
 import it.smartphonecombo.uecapabilityparser.io.Custom
 import it.smartphonecombo.uecapabilityparser.io.IOUtils
+import it.smartphonecombo.uecapabilityparser.model.Capabilities
+import it.smartphonecombo.uecapabilityparser.model.LogType
+import it.smartphonecombo.uecapabilityparser.model.index.LibraryIndex
 import it.smartphonecombo.uecapabilityparser.util.Config
+import it.smartphonecombo.uecapabilityparser.util.MultiParsing
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.Paths
@@ -20,8 +25,10 @@ import kotlin.io.path.extension
 import kotlin.io.path.name
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.serialization.json.Json
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertArrayEquals
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.BeforeEach
@@ -142,6 +149,60 @@ internal class ServerModeReparseTest {
             "$tmpStorePath/withIndex",
         )
     }
+
+    // Upload stored before the RF and PM lists were split, its id is used by the existing links
+    @Test
+    fun reparseKeepsMerged0xB826() {
+        val store = "$tmpStorePath/mixed0xB826"
+        val expected = readCapabilities(store).single()
+        assertEquals(50, expected.enDcCombos.size)
+        assertEquals(4, expected.nrDcCombos.size)
+
+        assertReparseKeepsCapabilities(store)
+    }
+
+    @Test
+    fun reparseKeepsSplit0xB826() {
+        assertSplit0xB826IsKept("cli/input/0xB826MultiV14.txt", LogType.QNR)
+    }
+
+    @Test
+    fun reparseKeepsSplit0xB826FromPcap() {
+        assertSplit0xB826IsKept("pcap/input/0xB826MixedRfPm.pcap", LogType.P)
+    }
+
+    /** Store a log with both the RF and PM lists, then check that a reparse doesn't change them */
+    private fun assertSplit0xB826IsKept(inputPath: String, type: LogType) {
+        val store = "$tmpStorePath/split"
+        listOf("input", "output", "multi").forEach { IOUtils.createDirectories("$store/$it") }
+        val input = File("src/test/resources/$inputPath").toInputSource()
+        MultiParsing(listOf(listOf(input)), listOf(type), emptyList())
+            .store(LibraryIndex(0), store, false)
+        assertEquals(2, readCapabilities(store).size)
+
+        assertReparseKeepsCapabilities(store)
+    }
+
+    private fun assertReparseKeepsCapabilities(store: String) {
+        val expected = readCapabilities(store)
+
+        Main.main(arrayOf("server", "-p", "0", "--store", store, "--reparse", "force"))
+        dispatcher.scheduler.advanceUntilIdle()
+
+        // the backup proves that the store was reparsed
+        assertEquals(expected.size, File("$store/backup/output").listFiles()?.size)
+        val actual = readCapabilities(store)
+        assertEquals(expected.map(Capabilities::id), actual.map(Capabilities::id))
+        assertEquals(expected, actual)
+    }
+
+    /** Capabilities in [store] sorted by id, without the processing time because it can change */
+    private fun readCapabilities(store: String): List<Capabilities> =
+        File("$store/output")
+            .listFiles()!!
+            .map { Json.custom().decodeFromString<Capabilities>(it.readText()) }
+            .onEach { it.metadata.remove("processingTime") }
+            .sortedBy(Capabilities::id)
 
     @Test
     fun reparseKeepsFilesIfTempWriteFails() {
