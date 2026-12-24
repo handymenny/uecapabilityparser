@@ -17,6 +17,5 @@ private val comboComparator =
         // The components order ignores some fields, make the result independent of the input order
         .thenByDescending { it.toString() }
 
-/** Remove the identical combos and sort the others in descending order, like their components */
-internal fun <T : ICombo> List<T>.distinctAndSorted(): List<T> =
-    distinct().sortedWith(comboComparator)
+/** Sort the combos in descending order, like their components */
+internal fun <T : ICombo> List<T>.sortedCombosDescending(): List<T> = sortedWith(comboComparator)

@@ -71794,6 +71794,63 @@
                             }
                         },
                         {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
                             "band": 3,
                             "bwClassDl": "C",
                             "mimoDl": {
@@ -71930,6 +71987,185 @@
                                 "type": "single",
                                 "value": 4
                             }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
                         }
                     ],
                     "componentsNr": [
@@ -73484,6 +73720,63 @@
                         {
                             "band": 7,
                             "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
                             "mimoDl": {
                                 "type": "single",
                                 "value": 4
@@ -74035,6 +74328,185 @@
                         },
                         {
                             "band": 3,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 1,
                             "bwClassDl": "A",
                             "bwClassUl": "A",
                             "mimoDl": {
@@ -74231,6 +74703,71 @@
                         },
                         {
                             "band": 3,
+                            "bwClassDl": "C",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 20,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        },
+                        {
+                            "band": 3,
                             "bwClassDl": "A",
                             "mimoDl": {
                                 "type": "single",
@@ -74239,6 +74776,136 @@
                         },
                         {
                             "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 20,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 20,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 7,
                             "bwClassDl": "A",
                             "mimoDl": {
                                 "type": "single",
@@ -74493,6 +75160,146 @@
                         },
                         {
                             "band": 3,
+                            "bwClassDl": "C",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 20,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 20,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 3,
                             "bwClassDl": "A",
                             "mimoDl": {
                                 "type": "single",
@@ -74595,6 +75402,76 @@
                             "maxBwUl": {
                                 "type": "single",
                                 "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 20,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
                             }
                         }
                     ]
@@ -74812,6 +75689,71 @@
                         },
                         {
                             "band": 3,
+                            "bwClassDl": "C",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 20,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 3,
                             "bwClassDl": "A",
                             "mimoDl": {
                                 "type": "single",
@@ -74824,6 +75766,136 @@
                             "mimoDl": {
                                 "type": "single",
                                 "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 20,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 20,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
                             }
                         }
                     ],
@@ -75068,6 +76140,71 @@
                         },
                         {
                             "band": 3,
+                            "bwClassDl": "C",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 20,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        },
+                        {
+                            "band": 3,
                             "bwClassDl": "A",
                             "bwClassUl": "A",
                             "mimoDl": {
@@ -75089,6 +76226,152 @@
                             "mimoDl": {
                                 "type": "single",
                                 "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 20,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 20,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
                             }
                         }
                     ],
@@ -75276,6 +76559,146 @@
                         },
                         {
                             "band": 3,
+                            "bwClassDl": "C",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 20,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 20,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 3,
                             "bwClassDl": "A",
                             "bwClassUl": "A",
                             "mimoDl": {
@@ -75457,6 +76880,141 @@
                             "maxBwUl": {
                                 "type": "single",
                                 "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 20,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 19,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 100
                             }
                         }
                     ]
@@ -76912,6 +78470,138 @@
                             "bwClassUl": "A",
                             "mimoDl": {
                                 "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "C",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "C",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "C",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
                                 "value": 2
                             },
                             "mimoUl": {
@@ -77068,6 +78758,154 @@
                             "bwClassDl": "A",
                             "mimoDl": {
                                 "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "C",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "C",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
                                 "value": 2
                             }
                         },
@@ -77274,6 +79112,146 @@
                         },
                         {
                             "band": 3,
+                            "bwClassDl": "C",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "C",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "C",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 3,
                             "bwClassDl": "A",
                             "bwClassUl": "A",
                             "mimoDl": {
@@ -77423,6 +79401,162 @@
                         {
                             "band": 3,
                             "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "C",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "C",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
                             "mimoDl": {
                                 "type": "single",
                                 "value": 2
@@ -77649,10 +79783,228 @@
                         },
                         {
                             "band": 3,
+                            "bwClassDl": "C",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
                             "bwClassDl": "A",
                             "mimoDl": {
                                 "type": "single",
                                 "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
                             }
                         }
                     ],
@@ -77801,6 +80153,154 @@
                             "mimoDl": {
                                 "type": "single",
                                 "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "C",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
                             }
                         }
                     ],
@@ -78026,6 +80526,84 @@
                             "bwClassDl": "A",
                             "mimoDl": {
                                 "type": "single",
+                                "value": 4
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
                                 "value": 2
                             }
                         },
@@ -78035,6 +80613,154 @@
                             "mimoDl": {
                                 "type": "single",
                                 "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "C",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
                             }
                         }
                     ],
@@ -78236,6 +80962,154 @@
                             "bwClassUl": "A",
                             "mimoDl": {
                                 "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
                                 "value": 2
                             },
                             "mimoUl": {
@@ -78323,6 +81197,154 @@
                             "mimoDl": {
                                 "type": "single",
                                 "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
                             },
                             "mimoUl": {
                                 "type": "single",
@@ -78537,6 +81559,162 @@
                         {
                             "band": 3,
                             "bwClassDl": "C",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "C",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "C",
                             "mimoDl": {
                                 "type": "single",
                                 "value": 2
@@ -78696,6 +81874,162 @@
                             "bwClassUl": "A",
                             "mimoDl": {
                                 "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
                                 "value": 2
                             },
                             "mimoUl": {
@@ -78783,6 +82117,162 @@
                             "mimoDl": {
                                 "type": "single",
                                 "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 7,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
                             },
                             "mimoUl": {
                                 "type": "single",
@@ -78984,6 +82474,68 @@
                             "bwClassUl": "A",
                             "mimoDl": {
                                 "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 3,
+                            "bwClassDl": "C",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
                                 "value": 2
                             },
                             "mimoUl": {
@@ -79001,6 +82553,146 @@
                             "mimoDl": {
                                 "type": "single",
                                 "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 3,
+                            "bwClassDl": "C",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 3,
+                            "bwClassDl": "C",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
                             }
                         }
                     ],
@@ -79182,6 +82874,76 @@
                             "maxBwDl": {
                                 "type": "single",
                                 "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
                             }
                         }
                     ]
@@ -79323,6 +83085,68 @@
                         {
                             "band": 3,
                             "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 20,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 20
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 20
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
                             "mimoDl": {
                                 "type": "single",
                                 "value": 4
@@ -79384,6 +83208,76 @@
                             "maxBwDl": {
                                 "type": "single",
                                 "value": 100
+                            }
+                        }
+                    ]
+                },
+                {
+                    "componentsLte": [
+                        {
+                            "band": 3,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            }
+                        }
+                    ],
+                    "componentsNr": [
+                        {
+                            "band": 78,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
                             }
                         }
                     ]
@@ -81051,6 +84945,36 @@
                             "maxBwDl": {
                                 "type": "single",
                                 "value": 20
+                            }
+                        }
+                    ]
+                },
+                {
+                    "components": [
+                        {
+                            "band": 66,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 40
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 40
                             }
                         }
                     ]
@@ -82834,6 +86758,49 @@
                             }
                         },
                         {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "components": [
+                        {
+                            "band": 41,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 100
+                            }
+                        },
+                        {
                             "band": 25,
                             "bwClassDl": "A",
                             "bwClassUl": "A",
@@ -83025,6 +86992,36 @@
                         {
                             "band": 40,
                             "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 80
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 80
+                            }
+                        }
+                    ]
+                },
+                {
+                    "components": [
+                        {
+                            "band": 40,
+                            "bwClassDl": "A",
                             "mimoDl": {
                                 "type": "single",
                                 "value": 4
@@ -83138,6 +87135,36 @@
                                 "value": "qam256"
                             },
                             "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 40
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 40
+                            }
+                        }
+                    ]
+                },
+                {
+                    "components": [
+                        {
+                            "band": 38,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 30,
                             "maxBwDl": {
                                 "type": "single",
                                 "value": 40
@@ -84478,6 +88505,36 @@
                             "maxScs": 15,
                             "maxBwDl": {
                                 "type": "single",
+                                "value": 30
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "components": [
+                        {
+                            "band": 28,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
                                 "value": 20
                             },
                             "maxBwUl": {
@@ -85565,6 +89622,36 @@
                 {
                     "components": [
                         {
+                            "band": 20,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 20
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 20
+                            }
+                        }
+                    ]
+                },
+                {
+                    "components": [
+                        {
                             "band": 18,
                             "bwClassDl": "A",
                             "bwClassUl": "A",
@@ -85717,6 +89804,36 @@
                             "maxBwDl": {
                                 "type": "single",
                                 "value": 20
+                            }
+                        }
+                    ]
+                },
+                {
+                    "components": [
+                        {
+                            "band": 12,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 15
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 15
                             }
                         }
                     ]
@@ -86006,6 +90123,79 @@
                                 "type": "single",
                                 "value": 20
                             }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 40
+                            }
+                        }
+                    ]
+                },
+                {
+                    "components": [
+                        {
+                            "band": 8,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 20
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 20
+                            }
+                        }
+                    ]
+                },
+                {
+                    "components": [
+                        {
+                            "band": 8,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 20
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 20
+                            }
                         }
                     ]
                 },
@@ -86091,6 +90281,49 @@
                             "maxBwUl": {
                                 "type": "single",
                                 "value": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "components": [
+                        {
+                            "band": 8,
+                            "bwClassDl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 2
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 20
+                            }
+                        },
+                        {
+                            "band": 1,
+                            "bwClassDl": "A",
+                            "bwClassUl": "A",
+                            "mimoDl": {
+                                "type": "single",
+                                "value": 4
+                            },
+                            "mimoUl": {
+                                "type": "single",
+                                "value": 1
+                            },
+                            "modulationUl": {
+                                "type": "single",
+                                "value": "qam256"
+                            },
+                            "maxScs": 15,
+                            "maxBwDl": {
+                                "type": "single",
+                                "value": 40
+                            },
+                            "maxBwUl": {
+                                "type": "single",
+                                "value": 40
                             }
                         }
                     ]

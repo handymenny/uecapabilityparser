@@ -77,4 +77,25 @@ internal class ImportMulti0xB826Test {
         assertEquals("PM", actual.getStringMetadata("source"))
         assertEquals(parse(pm).single().enDcCombos, actual.enDcCombos)
     }
+
+    // The header has the length, the log item and the timestamp
+    @Test
+    fun parseRepeatedHexdumpsWithHeaderOnce() {
+        val length =
+            (pm.trim().split(" ").size + 12).let { "%02x%02x".format(it and 0xff, it shr 8) }
+        val actual =
+            parse("$length 26b8 0000000000000001 $pm", "$length 26b8 0000000000000002 $pm").single()
+
+        assertEquals("PM", actual.getStringMetadata("source"))
+        assertEquals(parse(pm).single().enDcCombos, actual.enDcCombos)
+    }
+
+    // There are 50 combos: 3 look like another one, but only 2 of them also have the same bytes
+    @Test
+    fun removeOnlyCombosWithSameBytes() {
+        val actual = parse(pm).single().enDcCombos
+
+        assertEquals(48, actual.size)
+        assertEquals(47, actual.distinct().size)
+    }
 }

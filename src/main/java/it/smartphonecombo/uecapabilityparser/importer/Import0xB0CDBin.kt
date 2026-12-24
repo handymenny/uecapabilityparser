@@ -17,7 +17,6 @@ import it.smartphonecombo.uecapabilityparser.model.component.ComponentLte
 import it.smartphonecombo.uecapabilityparser.model.modulation.Modulation
 import it.smartphonecombo.uecapabilityparser.model.modulation.ModulationOrder
 import it.smartphonecombo.uecapabilityparser.util.ImportQcHelpers
-import java.io.BufferedInputStream
 import java.io.IOException
 import java.io.InputStream
 
@@ -56,11 +55,11 @@ object Import0xB0CDBin : ImportCapabilities {
     fun parse(input: InputSource, overrideVersion: Int?): Capabilities {
         val capabilities = Capabilities()
         var listCombo = emptyList<ComboLte>()
-        val stream = BufferedInputStream(input.inputStream())
+        val bytes = input.readBytes()
+        val stream = bytes.inputStream()
 
         try {
-            val logSize =
-                ImportQcHelpers.getQcDiagLogSize(stream, input.size().toInt(), capabilities)
+            val logSize = ImportQcHelpers.getQcDiagLogSize(stream, bytes.size, capabilities)
             capabilities.setMetadata("logSize", logSize)
             if (debug) {
                 echoSafe("Log file size: $logSize bytes")
@@ -92,9 +91,8 @@ object Import0xB0CDBin : ImportCapabilities {
 
             listCombo = mutableListWithCapacity(numCombos)
 
-            repeat(numCombos) {
-                val combo = parseCombo(stream, version)
-                listCombo.add(combo)
+            ImportQcHelpers.readDistinctCombos(stream, bytes, numCombos, listCombo) {
+                parseCombo(stream, version)
             }
         } catch (_: IOException) {
             // Do nothing
