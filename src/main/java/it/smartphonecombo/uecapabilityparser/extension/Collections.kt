@@ -70,7 +70,7 @@ internal suspend fun <T, R> List<T>.mapAsync(transform: suspend (T) -> R): List<
         map { async { transform(it) } }.awaitAll()
     }
 
-internal suspend fun <T, R> List<T>.forAsync(transform: suspend (T) -> R): List<Job> =
+internal suspend fun <T> List<T>.forAsync(transform: suspend (T) -> Unit): List<Job> =
     coroutineScope {
         map { launch { transform(it) } }
     }
