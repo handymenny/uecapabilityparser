@@ -44,9 +44,15 @@ object ImportCapabilitiesHelpers {
 
         when (type) {
             LogType.W -> {
-                eutraIdentifier = "${Rat.EUTRA.ratCapabilityIdentifier}\\s".toRegex()
-                nrIdentifier = "${Rat.NR.ratCapabilityIdentifier}\\s".toRegex()
-                mrdcIdentifier = "${Rat.EUTRA_NR.ratCapabilityIdentifier}\\s".toRegex()
+                // The decoded tree starts after a line that ends with the type name. Headers like
+                // "NR_UE-NR-Capability IE" have more text after it, so they must not match.
+                // With MULTILINE, $ is the end of any line instead of the end of the input
+                eutraIdentifier =
+                    "${Rat.EUTRA.ratCapabilityIdentifier}\\s*$".toRegex(RegexOption.MULTILINE)
+                nrIdentifier =
+                    "${Rat.NR.ratCapabilityIdentifier}\\s*$".toRegex(RegexOption.MULTILINE)
+                mrdcIdentifier =
+                    "${Rat.EUTRA_NR.ratCapabilityIdentifier}\\s*$".toRegex(RegexOption.MULTILINE)
                 converter = ConverterWireshark()
             }
             LogType.N -> {

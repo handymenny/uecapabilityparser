@@ -283,6 +283,21 @@ internal class CliJsonOutputTest {
     }
 
     @Test
+    fun testWiresharkNrMrdcIe() {
+        test(
+            "-i",
+            "$path/input/wiresharkNrMrdcIe.txt",
+            "-t",
+            "W",
+            "-j",
+            "-",
+            "--json-pretty-print",
+            "--suppress-annoying-messages",
+            oracleFilename = "wiresharkNrMrdcIe.json",
+        )
+    }
+
+    @Test
     fun testWiresharkMrdc() {
         test(
             "-i",
