@@ -9,10 +9,20 @@ import it.smartphonecombo.uecapabilityparser.extension.toInputSource
 import it.smartphonecombo.uecapabilityparser.importer.Import0xB0CDBin
 import it.smartphonecombo.uecapabilityparser.importer.Import0xB826
 import it.smartphonecombo.uecapabilityparser.io.IOUtils.echoSafe
+import it.smartphonecombo.uecapabilityparser.model.ByteArrayDeepEquals
 import it.smartphonecombo.uecapabilityparser.model.Capabilities
 import java.io.InputStream
 
 object ImportQcHelpers {
+    /** Standard header: packet length (2 bytes), log item (2 bytes), timestamp (8 bytes). */
+    private const val HEADER_SIZE = 12
+
+    /**
+     * Additional header that some tools leave before the standard one. It starts with 0x9801 and
+     * ends with the packet length (2 bytes).
+     */
+    private const val ADDITIONAL_HEADER_SIZE = 12
+
     private val debug
         get() = Config.getOrDefault("debug", "false").toBoolean()
 
@@ -74,12 +84,15 @@ object ImportQcHelpers {
         val inputArray = splitHex(input)
         val list = mutableListWithCapacity<Capabilities>(inputArray.size)
         val importer = if (lte) Import0xB0CDBin else Import0xB826
+        val packets = hashSetOf<ByteArrayDeepEquals>()
         var error: Exception? = null
         for (it in inputArray) {
             if (it.isBlank()) continue
             try {
-                val inputStream = it.preformatHex().decodeHex().toInputSource()
-                list.add(importer.parse(inputStream))
+                val bytes = it.preformatHex().decodeHex()
+                // The same packet can be logged more than once
+                if (!packets.add(ByteArrayDeepEquals(getQcDiagContent(bytes)))) continue
+                list.add(importer.parse(bytes.toInputSource()))
             } catch (err: Exception) {
                 System.err.println("Warning: skipped invalid hexdump: $err")
                 error = err
@@ -121,6 +134,30 @@ object ImportQcHelpers {
     }
 
     /**
+     * Return the content of a Qualcomm diag packet, without the optional header because its
+     * timestamp changes when the same packet is logged again.
+     */
+    private fun getQcDiagContent(bytes: ByteArray): ByteArray {
+        val firstShort = if (bytes.size < 2) -1 else bytes.inputStream().readUShortLE()
+        val start = minOf(getQcDiagHeaderSize(firstShort, bytes.size), bytes.size)
+        return if (start == 0) bytes else bytes.copyOfRange(start, bytes.size)
+    }
+
+    /**
+     * Return the header size of a Qualcomm diag packet, 0 if the header is missing.
+     *
+     * [firstShort] is the first short of the packet and [packetSize] is the size of the packet.
+     */
+    private fun getQcDiagHeaderSize(firstShort: Int, packetSize: Int): Int =
+        when (firstShort) {
+            // standard header, it starts with the packet size
+            packetSize -> HEADER_SIZE
+            // additional header (0x9801 + 10 bytes) before the standard one
+            0x0198 -> ADDITIONAL_HEADER_SIZE + HEADER_SIZE
+            else -> 0
+        }
+
+    /**
      * Return the content size of a Qualcomm diag packet. Also set logItem in [capabilities] if
      * available.
      *
@@ -134,18 +171,18 @@ object ImportQcHelpers {
 
         // Try to read fileSize from the header
         var fileSize = stream.readUShortLE()
+        val headerSize = getQcDiagHeaderSize(fileSize, streamLength)
 
-        // if fileSize = stream length 0xB826/0xB0CD has a standard header
-        if (fileSize != streamLength) {
-            // check if there's an additional header (0x9801 + 8 bytes + file length + header)
-            if (fileSize == 0x0198) {
-                stream.skipBytes(10)
-                fileSize = stream.readUShortLE()
-            } else {
-                // header missing, logSize is stream length
-                stream.reset()
-                return streamLength
-            }
+        if (headerSize == 0) {
+            // header missing, logSize is stream length
+            stream.reset()
+            return streamLength
+        }
+
+        if (headerSize > HEADER_SIZE) {
+            // skip the rest of the additional header
+            stream.skipBytes(ADDITIONAL_HEADER_SIZE - 2L)
+            fileSize = stream.readUShortLE()
         }
 
         val logItem = stream.readUShortLE().toString(16).uppercase()
