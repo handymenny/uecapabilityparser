@@ -43,6 +43,8 @@ jobs:
             type=semver,pattern=v{{major}}.{{minor}}
             type=schedule
             type=schedule,pattern={{date 'YYYY-MM-DD'}}
+            type=raw,value=nightly,priority=1000,enable=${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' }}
+            type=raw,value={{date 'YYYY-MM-DD'}},priority=1000,enable=${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' }}
             type=ref,event=branch
       - name: Log into registry ${{ env.REGISTRY }}
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
