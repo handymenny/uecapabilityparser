@@ -69,6 +69,22 @@ internal class ImportPcapTest :
         parse("gsmTapComplex.pcap", "gsmTapComplex-capabilities.json")
     }
 
+    // 0xB826 packets with both RF and PM combos
+    @Test
+    fun testGsmTap0xB826MixedRfPm() {
+        val input = File("src/test/resources/pcap/input/0xB826MixedRfPm.pcap").toInputSource()
+        val actual = ImportPcap.parse(input).parsingList.map { it.capabilities }
+
+        Assertions.assertEquals(
+            listOf("0xB826 packets from PCAP - RF", "0xB826 packets from PCAP - PM"),
+            actual.map { it.getStringMetadata("description") },
+        )
+        Assertions.assertEquals(
+            listOf("RF_ENDC", "PM"),
+            actual.map { it.getStringMetadata("source") },
+        )
+    }
+
     // eutra + nr/eutra-nr, no 0xB826
     @Test
     fun testGsmTapMrdcSemiSplit() {

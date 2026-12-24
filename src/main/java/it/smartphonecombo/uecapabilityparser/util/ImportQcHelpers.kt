@@ -66,21 +66,27 @@ object ImportQcHelpers {
     /**
      * Split the 0xB826 hexdumps in [input] between the ones from RF and the ones from PM.
      *
-     * Return null if there is nothing to split. The hexdumps without a source are kept with RF.
+     * Return null if there is nothing to split, that is unless both lists have at least one
+     * readable hexdump with combos. The hexdumps that are empty, unreadable or without a source are
+     * kept with RF.
      */
     fun splitPmFrom0xB826(input: String): Pair<String, String>? {
         val hexdumps = splitHex(input).filter(String::isNotBlank).map(String::preformatHex)
-        val (pm, rf) =
-            hexdumps.partition {
-                try {
-                    Import0xB826.isFromPm(it.decodeHex().toInputSource())
-                } catch (_: IllegalArgumentException) {
-                    false
-                }
+        val lists = hexdumps.map {
+            try {
+                Import0xB826.isPmList(it.decodeHex().toInputSource())
+            } catch (_: IllegalArgumentException) {
+                null
             }
-        if (pm.isEmpty() || rf.isEmpty()) return null
+        }
+        if (true !in lists || false !in lists) return null
 
-        return Pair(rf.joinToString("\n\n"), pm.joinToString("\n\n"))
+        val (pm, rf) = hexdumps.indices.partition { lists[it] == true }
+
+        return Pair(
+            rf.joinToString("\n\n") { hexdumps[it] },
+            pm.joinToString("\n\n") { hexdumps[it] },
+        )
     }
 
     fun parseMultiple0xB826(input: String): Capabilities {

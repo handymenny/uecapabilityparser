@@ -118,11 +118,12 @@ object Import0xB826 : ImportCapabilities {
     }
 
     /**
-     * Returns true if the combos in [input] come from the PM list, it only reads the header.
+     * Returns true if the combos in [input] come from the PM list and false if they don't, it only
+     * reads the header.
      *
-     * Logs that are empty, without a source or that can't be read are not considered PM.
+     * Returns null for logs that are empty or that can't be read.
      */
-    fun isFromPm(input: InputSource): Boolean =
+    fun isPmList(input: InputSource): Boolean? =
         try {
             BufferedInputStream(input.inputStream()).use { stream ->
                 val capabilities = Capabilities()
@@ -135,10 +136,10 @@ object Import0xB826 : ImportCapabilities {
                 val version = stream.readUShortLE()
                 stream.skipBytes(2)
                 val numCombos = getNumCombos(stream, version, capabilities, verbose = false)
-                getSource(version, stream) == "PM" && numCombos > 0
+                if (numCombos > 0) getSource(version, stream) == "PM" else null
             }
         } catch (_: Exception) {
-            false
+            null
         }
 
     /**
