@@ -588,7 +588,7 @@ internal class CliCsvOutputTest {
     private fun test(vararg args: String, oracleFilename: String) {
         val oraclePath = "$path/oracleCsv/$oracleFilename"
 
-        val result = Cli.test(*args, "--new-csv-format", "true")
+        val result = Cli.test(*args)
         val stdoutLines = result.stdout.lines().dropLastWhile(String::isBlank)
         val oracleLines = File(oraclePath).readLines().dropLastWhile(String::isBlank)
 
