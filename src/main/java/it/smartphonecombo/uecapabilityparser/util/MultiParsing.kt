@@ -6,6 +6,7 @@ import it.smartphonecombo.uecapabilityparser.extension.custom
 import it.smartphonecombo.uecapabilityparser.extension.isEmpty
 import it.smartphonecombo.uecapabilityparser.extension.mutableListWithCapacity
 import it.smartphonecombo.uecapabilityparser.extension.toInputSource
+import it.smartphonecombo.uecapabilityparser.importer.multi.ImportMulti0xB826
 import it.smartphonecombo.uecapabilityparser.importer.multi.ImportNsgJson
 import it.smartphonecombo.uecapabilityparser.importer.multi.ImportPcap
 import it.smartphonecombo.uecapabilityparser.importer.multi.ImportScat
@@ -96,6 +97,12 @@ class MultiParsing(
             }
 
             try {
+                if (type == LogType.QNR) {
+                    parsedCapabilities +=
+                        ImportMulti0xB826.parseLists(inputSource, description, jsonFormat)
+                    continue
+                }
+
                 parsedCapabilities.add(
                     Parsing(
                         inputSource,

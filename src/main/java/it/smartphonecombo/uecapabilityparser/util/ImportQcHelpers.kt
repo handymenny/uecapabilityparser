@@ -62,6 +62,10 @@ object ImportQcHelpers {
         }
     }
 
+    /** Return the hexdumps in [input] without whitespaces and separators, they can be invalid */
+    fun splitHexdumps(input: String): List<String> =
+        splitHex(input).filterNot(String::isBlank).map { it.preformatHex() }
+
     fun parseMultiple0xB826(input: String): Capabilities {
         return parseMultipleQcDiag(input, false)
     }
