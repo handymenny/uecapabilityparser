@@ -8,7 +8,7 @@ RUN git config --global --add safe.directory "*" \
     && sed -i "s/\(project.version=\)staging$/\1commit@$rev/g" src/main/resources/application.properties \
     || echo "WARNING: could not set project.version from git, keeping the current value" >&2
 # Build jar
-RUN gradle build --no-daemon -x check
+RUN gradle shadowJar --no-daemon
 
 
 FROM eclipse-temurin:21.0.13.1_2-jre-noble AS deploy
