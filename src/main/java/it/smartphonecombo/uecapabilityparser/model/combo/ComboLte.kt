@@ -84,62 +84,6 @@ data class ComboLte(
         return "$compact$lteDl$lteUl$lteModDl$lteMimoDl$lteMimoUl$bcs;"
     }
 
-    fun toCsvOld(separator: String, lteDlCC: Int): String {
-        val compact = this.toCompactStr() + separator
-        val strBcs = bcs.toString()
-
-        val strBand = StringBuilder()
-        val strBw = StringBuilder()
-        val strMimo = StringBuilder()
-        val strUl = StringBuilder()
-        val strULmimo = StringBuilder()
-        val strDLmod = StringBuilder()
-        val strULmod = StringBuilder()
-
-        for (component in masterComponents) {
-            strBand.append(component.band)
-            strBw.append(component.classDL)
-            strDLmod.append(component.modDL)
-
-            val mimo = component.mimoDL
-            if (mimo != EmptyMimo) strMimo.append(mimo)
-
-            val ulClass = component.classUL
-            if (ulClass != BwClass.NONE) {
-                strUl.append(ulClass)
-                strULmod.append(component.modUL)
-                val ulMimo = component.mimoUL
-                if (ulMimo != EmptyMimo) strULmimo.append(ulMimo)
-            }
-
-            IOUtils.appendSeparator(
-                separator,
-                strBand,
-                strBw,
-                strMimo,
-                strUl,
-                strULmimo,
-                strDLmod,
-                strULmod,
-            )
-        }
-
-        repeat(lteDlCC - masterComponents.size) {
-            IOUtils.appendSeparator(
-                separator,
-                strBand,
-                strBw,
-                strMimo,
-                strUl,
-                strULmimo,
-                strDLmod,
-                strULmod,
-            )
-        }
-
-        return "$compact$strBand$strBw$strMimo$strUl$strULmimo$strDLmod$strULmod$strBcs"
-    }
-
     companion object {
         /** Merge DL Components and UL Components */
         private fun mergeAndSort(

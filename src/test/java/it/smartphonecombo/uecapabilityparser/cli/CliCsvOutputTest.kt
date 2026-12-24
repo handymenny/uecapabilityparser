@@ -179,6 +179,20 @@ internal class CliCsvOutputTest {
     }
 
     @Test
+    fun testShannonLteUeCap() {
+        test(
+            "-i",
+            "$path/input/shannonLteUeCap.binarypb",
+            "-t",
+            "SHLTE",
+            "-c",
+            "-",
+            "--suppress-annoying-messages",
+            oracleFilename = "shannonLteUeCap.csv",
+        )
+    }
+
+    @Test
     fun testShannonNrUeCap() {
         test(
             "-i",

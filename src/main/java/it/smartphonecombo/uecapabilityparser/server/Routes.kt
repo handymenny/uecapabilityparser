@@ -51,9 +51,8 @@ object Routes {
         val comboList = request.input
         val type = request.type
         val date = dataFormatter.format(ZonedDateTime.now(ZoneOffset.UTC))
-        val newFmt = (request as? RequestCsv.LteCa)?.newCsvFormat ?: false
         ctx.attachFile(
-            IOUtils.toCsv(comboList, newFmt).toInputSource(),
+            IOUtils.toCsv(comboList).toInputSource(),
             "${type}-${date}.csv",
             ContentType.TEXT_CSV,
         )

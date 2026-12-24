@@ -5,11 +5,9 @@ import it.smartphonecombo.uecapabilityparser.extension.copyTo
 import it.smartphonecombo.uecapabilityparser.extension.gzipCompress
 import it.smartphonecombo.uecapabilityparser.extension.moveTo
 import it.smartphonecombo.uecapabilityparser.extension.toInputSource
-import it.smartphonecombo.uecapabilityparser.extension.typedList
 import it.smartphonecombo.uecapabilityparser.extension.writeAtomically
 import it.smartphonecombo.uecapabilityparser.model.BwClass
 import it.smartphonecombo.uecapabilityparser.model.combo.ComboEnDc
-import it.smartphonecombo.uecapabilityparser.model.combo.ComboLte
 import it.smartphonecombo.uecapabilityparser.model.combo.ComboNr
 import it.smartphonecombo.uecapabilityparser.model.combo.ComboNrDc
 import it.smartphonecombo.uecapabilityparser.model.combo.ICombo
@@ -78,7 +76,7 @@ object IOUtils {
         }
     }
 
-    fun toCsv(lists: List<ICombo>, newLteCaFormat: Boolean = false): String {
+    fun toCsv(lists: List<ICombo>): String {
         if (lists.isEmpty()) return ""
         val standalone = lists.any { it is ComboNr }
         val nrDc = lists.any { it is ComboNrDc }
@@ -109,24 +107,13 @@ object IOUtils {
             nrUlCC = maxUlCC(lists, true)
         }
 
-        val contentFile: StringBuilder =
-            if (isNr || newLteCaFormat) {
-                StringBuilder(getCsvHeader(lteDlCC, lteUlCC, nrDlCC, nrUlCC, nrDcDlCC, nrDcUlCC))
-            } else {
-                StringBuilder(getOldLteCsvHeader(lteDlCC))
-            }
+        val contentFile =
+            StringBuilder(getCsvHeader(lteDlCC, lteUlCC, nrDlCC, nrUlCC, nrDcDlCC, nrDcUlCC))
 
-        if (isNr || newLteCaFormat) {
-            for (x in lists) {
-                contentFile
-                    .append(x.toCsv(";", lteDlCC, lteUlCC, nrDlCC, nrUlCC, nrDcDlCC, nrDcUlCC))
-                    .append("\n")
-            }
-        } else {
-            val lteCaList = lists.typedList<ComboLte>()
-            for (x in lteCaList) {
-                contentFile.append(x.toCsvOld(";", lteDlCC)).append("\n")
-            }
+        for (x in lists) {
+            contentFile
+                .append(x.toCsv(";", lteDlCC, lteUlCC, nrDlCC, nrUlCC, nrDcDlCC, nrDcUlCC))
+                .append("\n")
         }
         return contentFile.toString()
     }
@@ -247,19 +234,6 @@ object IOUtils {
         } else {
             header.toString()
         }
-    }
-
-    private fun getOldLteCsvHeader(lteDlCC: Int): String {
-        val separator = ";"
-        val header = StringBuilder("combo;")
-        val columns = arrayOf("band", "class", "mimo", "ul", "ULmimo", "DLmod", "ULmod")
-        for (column in columns) {
-            for (i in 1..lteDlCC) {
-                header.append(column).append(i).append(separator)
-            }
-        }
-        header.append("bcs\n")
-        return header.toString()
     }
 
     private fun maxDlCC(list: List<ICombo>, secondary: Boolean = false): Int {

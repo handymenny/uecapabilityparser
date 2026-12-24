@@ -16,7 +16,6 @@ import com.github.ajalt.clikt.parameters.options.required
 import com.github.ajalt.clikt.parameters.options.split
 import com.github.ajalt.clikt.parameters.options.validate
 import com.github.ajalt.clikt.parameters.options.versionOption
-import com.github.ajalt.clikt.parameters.types.boolean
 import com.github.ajalt.clikt.parameters.types.choice
 import com.github.ajalt.clikt.parameters.types.file
 import com.github.ajalt.clikt.parameters.types.int
@@ -103,9 +102,6 @@ object Cli : CliktCommand(name = "cli") {
 
     private val csv by option("-c", "--csv", help = HelpMessage.CSV, metavar = "FILE")
 
-    private val newCsvFormat by
-        option("--new-csv-format", help = HelpMessage.NEW_CSV_FORMAT).boolean().default(false)
-
     private val json by option("-j", "--json", help = HelpMessage.JSON, metavar = "FILE")
 
     private val jsonPrettyPrint by
@@ -162,7 +158,6 @@ object Cli : CliktCommand(name = "cli") {
                     parsing.capabilities,
                     csvOutput,
                     parsing.capabilities.logType,
-                    newCsvFormat,
                 )
             }
         }
@@ -207,15 +202,15 @@ object Cli : CliktCommand(name = "cli") {
         }
     }
 
-    private fun csvOutput(cap: Capabilities, csvPath: String?, type: LogType, newFmt: Boolean) {
+    private fun csvOutput(cap: Capabilities, csvPath: String?, type: LogType) {
         if (type in LogType.lteOnlyTypes) {
-            return writeCliOutput(IOUtils.toCsv(cap.lteCombos, newFmt), csvPath)
+            return writeCliOutput(IOUtils.toCsv(cap.lteCombos), csvPath)
         }
 
         val lteCombos = cap.lteCombos
         if (lteCombos.isNotEmpty()) {
             writeCliOutput(
-                IOUtils.toCsv(lteCombos, newFmt),
+                IOUtils.toCsv(lteCombos),
                 csvPath?.appendBeforeExtension("-LTECA"),
             )
         }

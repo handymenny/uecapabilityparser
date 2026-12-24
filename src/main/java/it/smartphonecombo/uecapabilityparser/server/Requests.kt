@@ -19,8 +19,7 @@ sealed interface RequestCsv {
 
     @Serializable
     @SerialName("lteca")
-    data class LteCa(override val input: List<ComboLte>, val newCsvFormat: Boolean = false) :
-        RequestCsv
+    data class LteCa(override val input: List<ComboLte>) : RequestCsv
 
     @Serializable
     @SerialName("nrca")

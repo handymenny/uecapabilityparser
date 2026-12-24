@@ -1,33 +1,33 @@
-combo;band1;band2;class1;class2;mimo1;mimo2;ul1;ul2;ULmimo1;ULmimo2;DLmod1;DLmod2;ULmod1;ULmod2;bcs
-7A4A-0;7;;A;;4;;A;;1;;256qam;;64qam;;0
-2A4A-0;2;;A;;4;;A;;1;;256qam;;64qam;;0
-71A2A-0;71;;A;;2;;A;;1;;256qam;;64qam;;0
-25A4A-0;25;;A;;4;;A;;1;;256qam;;64qam;;0
-12A2A-0;12;;A;;2;;A;;1;;256qam;;64qam;;0
-5A2A-0;5;;A;;2;;A;;1;;256qam;;64qam;;0
-4A4A-0;4;;A;;4;;A;;1;;256qam;;64qam;;0
-17A2A-0;17;;A;;2;;A;;1;;256qam;;64qam;;0
-18A2A-0;18;;A;;2;;A;;1;;256qam;;64qam;;0
-26A2A-0;26;;A;;2;;A;;1;;256qam;;64qam;;0
-66A4A-0;66;;A;;4;;A;;1;;256qam;;64qam;;0
-13A2A-0;13;;A;;2;;A;;1;;256qam;;64qam;;0
-40A2A-0;40;;A;;2;;A;;1;;256qam;;64qam;;0
-1A4A-0;1;;A;;4;;A;;1;;256qam;;64qam;;0
-3A2A-0;3;;A;;2;;A;;1;;256qam;;64qam;;0
-8A2A-0;8;;A;;2;;A;;1;;256qam;;64qam;;0
-19A2A-0;19;;A;;2;;A;;1;;256qam;;64qam;;0
-20A2A-0;20;;A;;2;;A;;1;;256qam;;64qam;;0
-28A2A-0;28;;A;;2;;A;;1;;256qam;;64qam;;0
-30A2A-0;30;;A;;2;;A;;1;;256qam;;64qam;;0
-32A2-0;32;;A;;2;;;;;;256qam;;;;0
-38A4A-0;38;;A;;4;;A;;1;;256qam;;64qam;;0
-39A2A-0;39;;A;;2;;A;;1;;256qam;;64qam;;0
-41A4A-0;41;;A;;4;;A;;1;;256qam;;64qam;;0
-46A2-0;46;;A;;2;;;;;;256qam;;;;0
-48A4A-0;48;;A;;4;;A;;1;;256qam;;64qam;;0
-7C4A-m7;7;;C;;4;;A;;1;;256qam;;64qam;;0, 1, 2
-7A4A-7A2-mF;7;7;A;A;4;2;A;;1;;256qam;256qam;64qam;;0, 1, 2, 3
-7A2A-7A4-mF;7;7;A;A;2;4;A;;1;;256qam;256qam;64qam;;0, 1, 2, 3
+combo;DL1;DL2;UL1;MOD UL1;MOD DL1;MOD DL2;mimo DL1;mimo DL2;mimo UL1;BCS
+7A4A-0;7A;;7A;64qam;256qam;;4;;1;0;
+2A4A-0;2A;;2A;64qam;256qam;;4;;1;0;
+71A2A-0;71A;;71A;64qam;256qam;;2;;1;0;
+25A4A-0;25A;;25A;64qam;256qam;;4;;1;0;
+12A2A-0;12A;;12A;64qam;256qam;;2;;1;0;
+5A2A-0;5A;;5A;64qam;256qam;;2;;1;0;
+4A4A-0;4A;;4A;64qam;256qam;;4;;1;0;
+17A2A-0;17A;;17A;64qam;256qam;;2;;1;0;
+18A2A-0;18A;;18A;64qam;256qam;;2;;1;0;
+26A2A-0;26A;;26A;64qam;256qam;;2;;1;0;
+66A4A-0;66A;;66A;64qam;256qam;;4;;1;0;
+13A2A-0;13A;;13A;64qam;256qam;;2;;1;0;
+40A2A-0;40A;;40A;64qam;256qam;;2;;1;0;
+1A4A-0;1A;;1A;64qam;256qam;;4;;1;0;
+3A2A-0;3A;;3A;64qam;256qam;;2;;1;0;
+8A2A-0;8A;;8A;64qam;256qam;;2;;1;0;
+19A2A-0;19A;;19A;64qam;256qam;;2;;1;0;
+20A2A-0;20A;;20A;64qam;256qam;;2;;1;0;
+28A2A-0;28A;;28A;64qam;256qam;;2;;1;0;
+30A2A-0;30A;;30A;64qam;256qam;;2;;1;0;
+32A2-0;32A;;;;256qam;;2;;;0;
+38A4A-0;38A;;38A;64qam;256qam;;4;;1;0;
+39A2A-0;39A;;39A;64qam;256qam;;2;;1;0;
+41A4A-0;41A;;41A;64qam;256qam;;4;;1;0;
+46A2-0;46A;;;;256qam;;2;;;0;
+48A4A-0;48A;;48A;64qam;256qam;;4;;1;0;
+7C4A-m7;7C;;7A;64qam;256qam;;4;;1;0, 1, 2;
+7A4A-7A2-mF;7A;7A;7A;64qam;256qam;256qam;4;2;1;0, 1, 2, 3;
+7A2A-7A4-mF;7A;7A;7A;64qam;256qam;256qam;2;4;1;0, 1, 2, 3;
 
 combo;DL1;DL2;DL3;UL1;MOD UL1;NR DL1;NR BW1;NR SCS1;NR UL1;NR UL BW1;NR UL SCS1;NR UL MOD1;mimo DL1;mimo DL2;mimo DL3;mimo NR DL1;mimo LTE UL1;mimo NR UL1;BCS NR;BCS LTE;BCS intraENDC
 71A2-66C4-2A4A_n71A2A-[0,0,0];71A;66C;2A;2A;64qam;71A;20;15;71A;20;15;256qam;2;4;4;2;1;1;0;0;0
