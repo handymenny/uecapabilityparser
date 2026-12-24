@@ -118,31 +118,6 @@ object Import0xB826 : ImportCapabilities {
     }
 
     /**
-     * Returns true if the combos in [input] come from the PM list and false if they don't, it only
-     * reads the header.
-     *
-     * Returns null for logs that are empty or that can't be read.
-     */
-    fun isPmList(input: InputSource): Boolean? =
-        try {
-            BufferedInputStream(input.inputStream()).use { stream ->
-                val capabilities = Capabilities()
-                ImportQcHelpers.getQcDiagLogSize(
-                    stream,
-                    input.size().toInt(),
-                    capabilities,
-                    verbose = false,
-                )
-                val version = stream.readUShortLE()
-                stream.skipBytes(2)
-                val numCombos = getNumCombos(stream, version, capabilities, verbose = false)
-                if (numCombos > 0) getSource(version, stream) == "PM" else null
-            }
-        } catch (_: Exception) {
-            null
-        }
-
-    /**
      * Returns the source of the combos list.
      *
      * It can be "RF", "PM", "RF_ENDC", "RF_NRCA" or "RF_NRDC".
@@ -165,12 +140,7 @@ object Import0xB826 : ImportCapabilities {
      * Return the num of combos in this log. Also set index and totalCombos in [capabilities] if
      * available.
      */
-    private fun getNumCombos(
-        stream: InputStream,
-        version: Int,
-        capabilities: Capabilities,
-        verbose: Boolean = debug,
-    ): Int {
+    private fun getNumCombos(stream: InputStream, version: Int, capabilities: Capabilities): Int {
         // Version < 3 only has the num of combos of this log
         // version > 3 also have the total combos of the series and the index of this specific log
         if (version <= 3) {
@@ -181,7 +151,7 @@ object Import0xB826 : ImportCapabilities {
         capabilities.setMetadata("totalCombos", totalCombos)
         val index = stream.readUShortLE()
         capabilities.setMetadata("index", index)
-        if (verbose) {
+        if (debug) {
             echoSafe("Total Numb Combos $totalCombos\n")
             echoSafe("Index $index\n")
         }

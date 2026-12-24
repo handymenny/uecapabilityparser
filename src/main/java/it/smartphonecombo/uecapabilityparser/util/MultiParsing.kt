@@ -96,17 +96,12 @@ class MultiParsing(
                 inputSource = SequenceInputSource(inputs)
             }
 
-            if (type == LogType.QNR) {
-                // Null if there is a single list, then it's parsed like the other types
-                val subMultiParsing =
-                    ImportMulti0xB826.parseIfMixed(inputSource, description, skipUnreadable)
-                if (subMultiParsing != null) {
-                    subMultiParsingList.add(subMultiParsing)
+            try {
+                if (type == LogType.QNR) {
+                    parsedCapabilities += ImportMulti0xB826.parseLists(inputSource, description)
                     continue
                 }
-            }
 
-            try {
                 parsedCapabilities.add(
                     Parsing(
                         inputSource,

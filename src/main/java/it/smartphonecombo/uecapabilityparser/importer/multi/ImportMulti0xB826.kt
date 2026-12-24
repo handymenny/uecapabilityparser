@@ -1,43 +1,36 @@
 package it.smartphonecombo.uecapabilityparser.importer.multi
 
-import it.smartphonecombo.uecapabilityparser.extension.toInputSource
 import it.smartphonecombo.uecapabilityparser.io.InputSource
 import it.smartphonecombo.uecapabilityparser.model.LogType
 import it.smartphonecombo.uecapabilityparser.util.ImportQcHelpers
 import it.smartphonecombo.uecapabilityparser.util.MultiParsing
+import it.smartphonecombo.uecapabilityparser.util.Parsing
+import kotlin.time.measureTimedValue
 
 /** Import 0xB826 hexdumps, the RF and PM lists of combos are returned as separate capabilities */
 object ImportMulti0xB826 : ImportMultiCapabilities {
 
     override fun parse(input: InputSource): MultiParsing =
-        parseIfMixed(input) ?: toMultiParsing(listOf(input), listOf(""), false)
+        MultiParsing(listOf(listOf(input)), listOf(LogType.QNR), emptyList())
 
-    /** Like [parse], but return null if [input] doesn't contain both lists */
-    fun parseIfMixed(
-        input: InputSource,
-        description: String = "",
-        skipUnreadable: Boolean = false,
-    ): MultiParsing? {
-        val (rf, pm) = ImportQcHelpers.splitPmFrom0xB826(input.readText()) ?: return null
+    /** Return one [Parsing] for each list of combos in [input], each hexdump is parsed only once */
+    fun parseLists(input: InputSource, description: String): List<Parsing> {
+        val (lists, time) = measureTimedValue { ImportQcHelpers.parse0xB826Lists(input) }
         val prefix = if (description.isEmpty()) "" else "$description - "
+        val descriptions =
+            if (lists.size > 1) listOf("${prefix}RF", "${prefix}PM") else listOf(description)
 
-        return toMultiParsing(
-            listOf(rf.toInputSource(), pm.toInputSource()),
-            listOf("${prefix}RF", "${prefix}PM"),
-            skipUnreadable,
-        )
+        return lists.zip(descriptions) { (listInput, capabilities), listDescription ->
+            // The lists are parsed together, so they have the same processing time
+            capabilities.setMetadata("processingTime", "${time.inWholeMilliseconds}ms")
+            Parsing(
+                listInput,
+                null,
+                null,
+                type = LogType.QNR,
+                description = listDescription,
+                parsedCapabilities = capabilities,
+            )
+        }
     }
-
-    private fun toMultiParsing(
-        inputs: List<InputSource>,
-        descriptions: List<String>,
-        skipUnreadable: Boolean,
-    ) =
-        MultiParsing(
-            inputs.map(::listOf),
-            inputs.map { LogType.QNR },
-            emptyList(),
-            descriptions,
-            skipUnreadable = skipUnreadable,
-        )
 }

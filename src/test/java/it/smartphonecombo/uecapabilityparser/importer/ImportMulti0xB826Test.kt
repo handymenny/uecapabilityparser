@@ -46,4 +46,35 @@ internal class ImportMulti0xB826Test {
 
         assertEquals(parse(pm).single().enDcCombos, actual.enDcCombos)
     }
+
+    // Valid header, but the hexdump is too short for its combos
+    @Test
+    fun dontSplitTruncatedRf() {
+        val truncatedRf = rf.split(" ").take(20).joinToString(" ")
+        val actual = parse(truncatedRf, pm).single()
+
+        assertEquals(parse(pm).single().enDcCombos, actual.enDcCombos)
+    }
+
+    // The input of each list is stored, so it must give the same combos when it's parsed alone
+    @Test
+    fun reparseSplitInputs() {
+        val input = listOf("Log captured today", pm, rf).joinToString("\n\n").toInputSource()
+        val lists = ImportMulti0xB826.parse(input).parsingList
+
+        assertEquals(2, lists.size)
+        for (list in lists) {
+            assertEquals(list.capabilities.enDcCombos, parse(list.ueLog).single().enDcCombos)
+            assertEquals(list.capabilities.nrDcCombos, parse(list.ueLog).single().nrDcCombos)
+        }
+    }
+
+    // Same bytes with a different format, a parsed packet always adds its source to the metadata
+    @Test
+    fun parseRepeatedHexdumpsOnce() {
+        val actual = parse(pm, pm.uppercase(), pm.replace(" ", "")).single()
+
+        assertEquals("PM", actual.getStringMetadata("source"))
+        assertEquals(parse(pm).single().enDcCombos, actual.enDcCombos)
+    }
 }
