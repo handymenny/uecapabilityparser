@@ -23,12 +23,14 @@ RUN groupadd -r -g 2000 java && useradd -m -d /home/java/ -s /bin/bash -u 2000 -
     && apt-get install -y tshark python3 python3-venv --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=build /home/gradle/build/libs/*-all.jar /app/uecapabilityparser.jar
-
 # Install scat
 COPY requirements-scat.txt /tmp/
 RUN python3 -m venv /scat \
     && /scat/bin/python -m pip install --no-cache-dir -r /tmp/requirements-scat.txt
+
+# Last, so that a new jar doesn't invalidate the layers above.
+# CI replaces the build stage with a prebuilt jar, keep this path in sync with docker.yaml
+COPY --from=build /home/gradle/build/libs/*-all.jar /app/uecapabilityparser.jar
 
 USER java
 WORKDIR /home/java

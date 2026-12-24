@@ -2,6 +2,11 @@ name: Build Docker
 on:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      jar-artifact:
+        description: Artifact with the jar to package, if empty the jar is built by the Dockerfile
+        type: string
+        default: ''
 
 env:
   REGISTRY: ghcr.io
@@ -21,6 +26,12 @@ jobs:
       - name: Get current date
         id: date
         run: echo "date=$(date +'%Y-%m-%d')" >> "$GITHUB_ENV"
+      - name: Download jar
+        if: inputs.jar-artifact != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ inputs.jar-artifact }}
+          path: jar/home/gradle/build/libs # Same path as in the build stage of the Dockerfile
       - name: Set version Relese
         if: github.event_name == 'push'
         run: |
@@ -60,3 +71,5 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           platforms: linux/amd64,linux/arm64/v8
+          # Replace the build stage with the downloaded jar
+          build-contexts: ${{ inputs.jar-artifact != '' && 'build=./jar' || '' }}

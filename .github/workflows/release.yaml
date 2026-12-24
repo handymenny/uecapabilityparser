@@ -41,6 +41,12 @@ jobs:
           name: dist
           path: build/distributions/*.zip
           if-no-files-found: error
+      - name: Upload jar for Docker
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docker-jar
+          path: build/libs/*-all.jar
+          if-no-files-found: error
 
   release:
     name: Release
@@ -75,3 +81,5 @@ jobs:
       contents: read
       packages: write
     uses: ./.github/workflows/docker.yaml
+    with:
+      jar-artifact: docker-jar
