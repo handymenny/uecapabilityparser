@@ -8,7 +8,7 @@ import it.smartphonecombo.uecapabilityparser.asn1.converter.ConverterOsix
 import it.smartphonecombo.uecapabilityparser.asn1.converter.ConverterQcat
 import it.smartphonecombo.uecapabilityparser.asn1.converter.ConverterTems
 import it.smartphonecombo.uecapabilityparser.asn1.converter.ConverterWireshark
-import it.smartphonecombo.uecapabilityparser.extension.indexOf
+import it.smartphonecombo.uecapabilityparser.extension.textAfterEach
 import it.smartphonecombo.uecapabilityparser.io.InputSource
 import it.smartphonecombo.uecapabilityparser.io.SequenceInputSource
 import it.smartphonecombo.uecapabilityparser.model.LogType
@@ -44,9 +44,15 @@ object ImportCapabilitiesHelpers {
 
         when (type) {
             LogType.W -> {
-                eutraIdentifier = "${Rat.EUTRA.ratCapabilityIdentifier}\\s".toRegex()
-                nrIdentifier = "${Rat.NR.ratCapabilityIdentifier}\\s".toRegex()
-                mrdcIdentifier = "${Rat.EUTRA_NR.ratCapabilityIdentifier}\\s".toRegex()
+                // The decoded tree starts after a line that ends with the type name. Headers like
+                // "NR_UE-NR-Capability IE" have more text after it, so they must not match.
+                // With MULTILINE, $ is the end of any line instead of the end of the input
+                eutraIdentifier =
+                    "${Rat.EUTRA.ratCapabilityIdentifier}\\s*$".toRegex(RegexOption.MULTILINE)
+                nrIdentifier =
+                    "${Rat.NR.ratCapabilityIdentifier}\\s*$".toRegex(RegexOption.MULTILINE)
+                mrdcIdentifier =
+                    "${Rat.EUTRA_NR.ratCapabilityIdentifier}\\s*$".toRegex(RegexOption.MULTILINE)
                 converter = ConverterWireshark()
             }
             LogType.N -> {
@@ -92,32 +98,8 @@ object ImportCapabilitiesHelpers {
         val formatWriter = KotlinJsonFormatWriter()
         val ratContainerMap = mutableMapOf<String, JsonElement>()
 
-        val input = textSource.readText()
-        val list =
-            listOf(
-                    Rat.EUTRA to input.indexOf(eutraIdentifier),
-                    Rat.EUTRA_NR to input.indexOf(mrdcIdentifier),
-                    Rat.NR to input.indexOf(nrIdentifier),
-                )
-                .filter { it.second != -1 }
-                .sortedBy { it.second }
-        var eutra = ""
-        var eutraNr = ""
-        var nr = ""
-        for (i in list.indices) {
-            val (rat, start) = list[i]
-            val end = list.getOrNull(i + 1)?.second ?: input.length
-            when (rat) {
-                Rat.EUTRA ->
-                    eutra = input.substring(start + eutraIdentifier.toString().length - 1, end)
-                Rat.EUTRA_NR ->
-                    eutraNr = input.substring(start + mrdcIdentifier.toString().length - 1, end)
-                Rat.NR -> nr = input.substring(start + nrIdentifier.toString().length - 1, end)
-                else -> {
-                    // Do nothing
-                }
-            }
-        }
+        val (eutra, eutraNr, nr) =
+            textSource.readText().textAfterEach(eutraIdentifier, mrdcIdentifier, nrIdentifier)
         if (eutra.isNotBlank()) {
             MtsAsn1Helpers.getAsn1Converter(Rat.EUTRA, converter)
                 .convert(Rat.EUTRA.ratCapabilityIdentifier, eutra.byteInputStream(), formatWriter)

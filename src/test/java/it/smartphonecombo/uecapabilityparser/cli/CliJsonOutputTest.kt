@@ -283,6 +283,53 @@ internal class CliJsonOutputTest {
     }
 
     @Test
+    fun testWiresharkNrMrdcIe() {
+        test(
+            "-i",
+            "$path/input/wiresharkNrMrdcIe.txt",
+            "-t",
+            "W",
+            "-j",
+            "-",
+            "--json-pretty-print",
+            "--suppress-annoying-messages",
+            oracleFilename = "wiresharkNrMrdcIe.json",
+        )
+    }
+
+    // Lines end with a lone CR
+    @Test
+    fun testWiresharkNrMrdcCr() {
+        test(
+            "-i",
+            "$path/input/wiresharkNrMrdcCr.txt",
+            "-t",
+            "W",
+            "-j",
+            "-",
+            "--json-pretty-print",
+            "--suppress-annoying-messages",
+            oracleFilename = "wiresharkNrMrdcCr.json",
+        )
+    }
+
+    // The type name follows "ue-CapabilityRAT-Container: "
+    @Test
+    fun testWiresharkNrContainer() {
+        test(
+            "-i",
+            "$path/input/wiresharkNrContainer.txt",
+            "-t",
+            "W",
+            "-j",
+            "-",
+            "--json-pretty-print",
+            "--suppress-annoying-messages",
+            oracleFilename = "wiresharkNrContainer.json",
+        )
+    }
+
+    @Test
     fun testWiresharkMrdc() {
         test(
             "-i",

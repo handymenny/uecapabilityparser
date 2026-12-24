@@ -1,0 +1,2599 @@
+[MS->NW] NR_UE-NR-Capability IE
+	raw data	Buffer
+		0000 - 000f	e1 20 50 00 57 4f 7a 03   56 00 03 06 50 02 c0 0a	225 032 080 000 087 079 122 003 086 000 003 006 080 002 192 010
+		0010 - 001f	00 00 40 00 01 00 10 18   09 31 70 01 9c 3d 09 00	000 000 064 000 001 000 016 024 009 049 112 001 156 061 009 000
+		0020 - 002f	31 20 d0 09 80 40 62 00   1a 50 6c 25 d6 08 c2 1a	049 032 208 009 128 064 098 000 026 080 108 037 214 008 194 026
+		0030 - 003f	08 10 74 82 40 51 6c aa   2a 12 1c fa 06 7d 81 3e	008 016 116 130 064 081 108 170 042 018 028 250 006 125 129 062
+		0040 - 004f	31 cf 98 63 ca 16 07 03   87 82 70 00 58 00 1c 00	049 207 152 099 202 022 007 003 135 130 112 000 088 000 028 000
+		0050 - 005f	16 00 02 83 e0 de b0 46   10 d0 40 83 c4 12 02 4b	022 000 002 131 224 222 176 070 016 208 064 131 196 018 002 075
+		0060 - 006f	65 51 50 50 e7 d0 33 e3   1c f9 86 3c a1 60 70 38	101 081 080 080 231 208 051 227 028 249 134 060 161 096 112 056
+		0070 - 007f	78 13 fa 00 00 00 fe 80   00 00 54 1b 13 75 82 30	120 019 250 000 000 000 254 128 000 000 084 027 019 117 130 048
+		0080 - 008f	86 82 04 1d 20 90 14 5b   2a 8a 84 87 3e 81 9f 60	134 130 004 029 032 144 020 091 042 138 132 135 062 129 159 096
+		0090 - 009f	4f 8c 73 e6 18 f2 85 81   c0 e1 e0 5c 00 17 c0 07	079 140 115 230 024 242 133 129 192 225 224 092 000 023 192 007
+		00a0 - 00af	00 05 f0 00 48 80 0d 94   00 01 40 00 00 50 7c 00	000 005 240 000 072 128 013 148 000 001 064 000 000 080 124 000
+		00b0 - 00bf	d6 08 c2 1a 08 10 78 82   40 49 6c aa 2a 0a 1c fa	214 008 194 026 008 016 120 130 064 073 108 170 042 010 028 250
+		00c0 - 00cf	06 7c 63 9f 30 c7 94 2c   0e 07 0f 02 7f e0 00 00	006 124 099 159 048 199 148 044 014 007 015 002 127 224 000 000
+		00d0 - 00df	1f f8 00 00 02 83 e0 36   b0 46 10 d0 40 83 c4 12	031 248 000 000 002 131 224 054 176 070 016 208 064 131 196 018
+		00e0 - 00ef	02 4b 65 51 50 50 e7 d0   33 e3 1c f9 86 3c a1 60	002 075 101 081 080 080 231 208 051 227 028 249 134 060 161 096
+		00f0 - 00ff	70 38 78 13 f8 00 00 00   fe 00 00 00 14 1f 00 b5	112 056 120 019 248 000 000 000 254 000 000 000 020 031 000 181
+		0100 - 010f	82 30 86 82 04 1e 20 90   12 5b 2a 8a 82 87 3e 81	130 048 134 130 004 030 032 144 018 091 042 138 130 135 062 129
+		0110 - 011f	9f 18 e7 cc 31 e5 0b 03   81 c3 c0 9f c0 00 00 07	159 024 231 204 049 229 011 003 129 195 192 159 192 000 000 007
+		0120 - 012f	f0 00 00 00 a0 f8 8d ac   11 84 34 10 20 f1 04 80	240 000 000 000 160 248 141 172 017 132 052 016 032 241 004 128
+		0130 - 013f	92 d9 54 54 14 39 f4 0c   f8 c7 3e 61 8f 28 58 1c	146 217 084 084 020 057 244 012 248 199 062 097 143 040 088 028
+		0140 - 014f	0e 1e 04 fe 00 00 00 3f   80 00 00 1d 06 c2 8c 0d	014 030 004 254 000 000 000 063 128 000 000 029 006 194 140 013
+		0150 - 015f	60 8c 21 a0 81 07 48 24   05 16 ca a2 a1 21 cf a0	096 140 033 160 129 007 072 036 005 022 202 162 161 033 207 160
+		0160 - 016f	67 d8 13 e3 1c f9 86 3c   a1 60 70 38 78 27 00 05	103 216 019 227 028 249 134 060 161 096 112 056 120 039 000 005
+		0170 - 017f	f0 01 c0 01 7c 00 12 20   03 65 00 00 50 00 00 14	240 001 192 001 124 000 018 032 003 101 000 000 080 000 000 020
+		0180 - 018f	1b 09 f5 82 30 86 82 04   1d 20 90 14 5b 2a 8a 84	027 009 245 130 048 134 130 004 029 032 144 020 091 042 138 132
+		0190 - 019f	87 3e 81 9f 60 4f 8c 73   e6 18 f2 85 81 c0 e1 e0	135 062 129 159 096 079 140 115 230 024 242 133 129 192 225 224
+		01a0 - 01af	9c 00 17 c0 07 00 05 f0   00 a0 f8 27 ac 11 84 34	156 000 023 192 007 000 005 240 000 160 248 039 172 017 132 052
+		01b0 - 01bf	10 20 f1 04 80 92 d9 54   54 14 39 f4 0c f8 c7 3e	016 032 241 004 128 146 217 084 084 020 057 244 012 248 199 062
+		01c0 - 01cf	61 8f 28 58 1c 0e 1e 04   fe 00 00 00 3f 80 00 00	097 143 040 088 028 014 030 004 254 000 000 000 063 128 000 000
+		01d0 - 01df	05 07 c0 7d 60 8c 21 a0   81 07 88 24 04 96 ca a2	005 007 192 125 096 140 033 160 129 007 136 036 004 150 202 162
+		01e0 - 01ef	a0 a1 cf a0 67 c6 39 f3   0c 79 42 c0 e0 70 f0 27	160 161 207 160 103 198 057 243 012 121 066 192 224 112 240 039
+		01f0 - 01ff	f0 00 00 01 fc 00 00 00   28 36 26 6b 04 61 0d 04	240 000 000 001 252 000 000 000 040 054 038 107 004 097 013 004
+		0200 - 020f	08 3a 41 20 28 b6 55 15   09 0e 7d 03 3e c0 9f 18	008 058 065 032 040 182 085 021 009 014 125 003 062 192 159 024
+		0210 - 021f	e7 cc 31 e5 0b 03 81 c3   c0 b8 00 2d 80 0e 00 0b	231 204 049 229 011 003 129 195 192 184 000 045 128 014 000 011
+		0220 - 022f	60 05 41 f1 07 58 23 08   68 20 41 e2 09 01 25 b2	096 005 065 241 007 088 035 008 104 032 065 226 009 001 037 178
+		0230 - 023f	a8 a8 28 73 e8 19 f1 8e   7c c3 1e 50 b0 38 1c 3c	168 168 040 115 232 025 241 142 124 195 030 080 176 056 028 060
+		0240 - 024f	09 fd 00 00 00 7f 40 00   00 04 84 00 30 45 07 c0	009 253 000 000 000 127 064 000 000 004 132 000 048 069 007 192
+		0250 - 025f	4d 60 8c 21 a0 81 07 88   24 04 96 ca a2 a0 a1 cf	077 096 140 033 160 129 007 136 036 004 150 202 162 160 161 207
+		0260 - 026f	a0 67 c6 39 f3 0c 79 42   c0 e0 70 f0 27 f0 00 00	160 103 198 057 243 012 121 066 192 224 112 240 039 240 000 000
+		0270 - 027f	01 fc 00 00 00 f4 12 80   26 00 30 0f 00 84 01 80	001 252 000 000 000 244 018 128 038 000 048 015 000 132 001 128
+		0280 - 028f	f8 08 00 80 00 00 00 40   00 00 80 20 01 00 00 00	248 008 000 128 000 000 000 064 000 000 128 032 001 000 000 000
+		0290 - 029f	04 00 00 10 02 00 00 0c   03 e5 4d 60 a5 64 ed 64	004 000 000 016 002 000 000 012 003 229 077 096 165 100 237 100
+		02a0 - 02af	cd 00 c1 00 00 00 1b 00   04 00 00 40 00 00 10 00	205 000 193 000 000 000 027 000 004 000 000 064 000 000 016 000
+		02b0 - 02bf	02 01 b0 00 40 00 0c 06   c0 00 3d 2a 8a a0 b1 54	002 001 176 000 064 000 012 006 192 000 061 042 138 160 177 084
+		02c0 - 02cf	9e 2a 93 45 09 00 bc 02   50 38 14 0a 05 00 03 42	158 042 147 069 009 000 188 002 080 056 020 010 005 000 003 066
+		02d0 - 02df	10 81 2a 17 00 01 02 03   04 06 07 0b 0c 10 11 12	016 129 042 023 000 001 002 003 004 006 007 011 012 016 017 018
+		02e0 - 02ed	13 18 19 1b 1f 25 26 27   28 29 2f 41 42 00	019 024 025 027 031 037 038 039 040 041 047 065 066 000
+	Message Content
+		UE-NR-Capability
+			accessStratumRelease: rel15 (0)
+			pdcp-Parameters
+				supportedROHC-Profiles
+					.... ..0. profile0x0000: False
+					.... ...0 profile0x0001: False
+					0... .... profile0x0002: False
+					.0.. .... profile0x0003: False
+					..0. .... profile0x0004: False
+					...0 .... profile0x0006: False
+					.... 0... profile0x0101: False
+					.... .0.. profile0x0102: False
+					.... ..0. profile0x0103: False
+					.... ...0 profile0x0104: False
+				maxNumberROHC-ContextSessions: cs16 (4)
+				continueROHC-Context: supported (0)
+				outOfOrderDelivery: supported (0)
+				shortSN: supported (0)
+			rlc-Parameters
+				am-WithShortSN: supported (0)
+				um-WithShortSN: supported (0)
+				um-WithLongSN: supported (0)
+			mac-Parameters
+				mac-ParametersCommon
+					lcp-Restriction: supported (0)
+				mac-ParametersXDD-Diff
+					logicalChannelSR-DelayTimer: supported (0)
+					longDRX-Cycle: supported (0)
+					shortDRX-Cycle: supported (0)
+					multipleSR-Configurations: supported (0)
+					multipleConfiguredGrants: supported (0)
+			phy-Parameters
+				phy-ParametersCommon
+					csi-RS-CFRA-ForHO: supported (0)
+					nzp-CSI-RS-IntefMgmt: supported (0)
+					precoderGranularityCORESET: supported (0)
+					dynamicHARQ-ACK-Codebook: supported (0)
+					semiStaticHARQ-ACK-Codebook: supported (0)
+					spatialBundlingHARQ-ACK: supported (0)
+					dynamicBetaOffsetInd-HARQ-ACK-CSI: supported (0)
+					ra-Type0-PUSCH: supported (0)
+					dynamicSwitchRA-Type0-1-PDSCH: supported (0)
+					dynamicSwitchRA-Type0-1-PUSCH: supported (0)
+					pdsch-MappingTypeA: supported (0)
+					pdsch-MappingTypeB: supported (0)
+					interleavingVRB-ToPRB-PDSCH: supported (0)
+					pusch-RepetitionMultiSlots: supported (0)
+					pdsch-RepetitionMultiSlots: supported (0)
+					downlinkSPS: supported (0)
+					pre-EmptIndication-DL: supported (0)
+					cbg-TransIndication-DL: supported (0)
+					cbg-FlushIndication-DL: supported (0)
+					rateMatchingResrcSetSemi-Static: supported (0)
+					rateMatchingResrcSetDynamic: supported (0)
+					bwp-SwitchingDelay: type2 (1)
+					maxNumberSearchSpaces: n10 (0)
+					rateMatchingCtrlResrcSetDynamic: supported (0)
+					maxLayersMIMO-Indication: supported (0)
+				phy-ParametersXDD-Diff
+					twoPUCCH-F0-2-ConsecSymbols: supported (0)
+					twoDifferentTPC-Loop-PUSCH: supported (0)
+				phy-ParametersFRX-Diff
+					twoFL-DMRS: c0 [bit length 2, 6 LSB pad bits, 11.. .... decimal value 3]
+					supportedDMRS-TypeDL: type1 (0)
+					supportedDMRS-TypeUL: type1And2 (1)
+					semiOpenLoopCSI: supported (0)
+					twoPUCCH-F0-2-ConsecSymbols: supported (0)
+					pucch-F2-WithFH: supported (0)
+					pucch-F3-WithFH: supported (0)
+					pucch-F4-WithFH: supported (0)
+					mux-SR-HARQ-ACK-CSI-PUCCH-MultiPerSlot: supported (0)
+					uci-CodeBlockSegmentation: supported (0)
+					twoPUCCH-AnyOthersInSlot: supported (0)
+					pdcch-BlindDetectionCA: 8
+					absoluteTPC-Command: supported (0)
+					pusch-HalfPi-BPSK: supported (0)
+					pucch-F3-4-HalfPi-BPSK: supported (0)
+					almostContiguousCP-OFDM-UL: supported (0)
+					sp-CSI-RS: supported (0)
+					multipleCORESET: supported (0)
+					mux-SR-HARQ-ACK-CSI-PUCCH-OncePerSlot
+						sameSymbol: supported (0)
+						diffSymbol: supported (0)
+					mux-SR-HARQ-ACK-PUCCH: supported (0)
+					oneFL-DMRS-TwoAdditionalDMRS-UL: supported (0)
+					twoFL-DMRS-TwoAdditionalDMRS-UL: supported (0)
+					oneFL-DMRS-ThreeAdditionalDMRS-UL: supported (0)
+				phy-ParametersFR1
+					pdcch-MonitoringSingleOccasion: supported (0)
+					scs-60kHz: supported (0)
+					pdsch-256QAM-FR1: supported (0)
+					pdsch-RE-MappingFR1-PerSymbol: n20 (1)
+					pdsch-RE-MappingFR1-PerSlot: n112 (6)
+			rf-Parameters
+				supportedBandListNR: 4 items
+					Item 0
+						BandNR
+							bandNR: 3
+							mimo-ParametersPerBand
+								tci-StatePDSCH
+									maxNumberConfiguredTCIstatesPerCC: n16 (2)
+									maxNumberActiveTCI-PerBWP: n1 (0)
+								additionalActiveTCI-StatePDCCH: supported (0)
+								pusch-TransCoherence: nonCoherent (0)
+								periodicBeamReport: supported (0)
+								aperiodicBeamReport: supported (0)
+								sp-BeamReportPUCCH: supported (0)
+								sp-BeamReportPUSCH: supported (0)
+								maxNumberRxBeam: 8
+								maxNumberNonGroupBeamReporting: n4 (2)
+								groupBeamReporting: supported (0)
+								maxNumberCSI-RS-BFD: 2
+								maxNumberCSI-RS-SSB-CBD: 8
+								dummy2: supported (0)
+								dummy3: 1
+								beamReportTiming
+									scs-15kHz: sym8 (2)
+									scs-30kHz: sym28 (3)
+									scs-60kHz: sym28 (2)
+								beamManagementSSB-CSI-RS
+									maxNumberSSB-CSI-RS-ResourceOneTx: n8 (1)
+									maxNumberCSI-RS-Resource: n16 (3)
+									maxNumberCSI-RS-ResourceTwoTx: n8 (2)
+									supportedCSI-RS-Density: oneAndThree (2)
+									maxNumberAperiodicCSI-RS-Resource: n16 (4)
+								codebookParameters
+									type1
+										singlePanel
+											supportedCSI-RS-ResourceList: 3 items
+												Item 0
+													SupportedCSI-RS-Resource
+														maxNumberTxPortsPerResource: p32 (6)
+														maxNumberResourcesPerBand: 2
+														totalNumberTxPortsPerBand: 64
+												Item 1
+													SupportedCSI-RS-Resource
+														maxNumberTxPortsPerResource: p8 (2)
+														maxNumberResourcesPerBand: 8
+														totalNumberTxPortsPerBand: 64
+												Item 2
+													SupportedCSI-RS-Resource
+														maxNumberTxPortsPerResource: p16 (4)
+														maxNumberResourcesPerBand: 2
+														totalNumberTxPortsPerBand: 32
+											modes: mode1 (0)
+											maxNumberCSI-RS-PerResourceSet: 4
+								csi-RS-IM-ReceptionForFeedback
+									maxConfigNumberNZP-CSI-RS-PerCC: 8
+									maxConfigNumberPortsAcrossNZP-CSI-RS-PerCC: 64
+									maxConfigNumberCSI-IM-PerCC: n8 (3)
+									maxNumberSimultaneousNZP-CSI-RS-PerCC: 4
+									totalNumberPortsSimultaneousNZP-CSI-RS-PerCC: 32
+								csi-ReportFramework
+									maxNumberPeriodicCSI-PerBWP-ForCSI-Report: 2
+									maxNumberAperiodicCSI-PerBWP-ForCSI-Report: 2
+									maxNumberSemiPersistentCSI-PerBWP-ForCSI-Report: 0
+									maxNumberPeriodicCSI-PerBWP-ForBeamReport: 2
+									maxNumberAperiodicCSI-PerBWP-ForBeamReport: 2
+									maxNumberAperiodicCSI-triggeringStatePerCC: n63 (4)
+									maxNumberSemiPersistentCSI-PerBWP-ForBeamReport: 0
+									simultaneousCSI-ReportsPerCC: 4
+								csi-RS-ForTracking
+									maxBurstLength: 2
+									maxSimultaneousResourceSetsPerCC: 1
+									maxConfiguredResourceSetsPerCC: 8
+									maxConfiguredResourceSetsAllCC: 16
+							multipleTCI: supported (0)
+							pusch-256QAM: supported (0)
+							ue-PowerClass: pc3 (2)
+							rateMatchingLTE-CRS: supported (0)
+							channelBWs-DL: fr1 (0)
+								fr1
+									scs-15kHz: fe00 [bit length 10, 6 LSB pad bits, 1111 1110  00.. .... decimal value 1016]
+									scs-30kHz: 0000 [bit length 10, 6 LSB pad bits, 0000 0000  00.. .... decimal value 0]
+									scs-60kHz: 0000 [bit length 10, 6 LSB pad bits, 0000 0000  00.. .... decimal value 0]
+							channelBWs-UL: fr1 (0)
+								fr1
+									scs-15kHz: fe00 [bit length 10, 6 LSB pad bits, 1111 1110  00.. .... decimal value 1016]
+									scs-30kHz: 0000 [bit length 10, 6 LSB pad bits, 0000 0000  00.. .... decimal value 0]
+									scs-60kHz: 0000 [bit length 10, 6 LSB pad bits, 0000 0000  00.. .... decimal value 0]
+							pucch-SpatialRelInfoMAC-CE: supported (0)
+					Item 1
+						BandNR
+							bandNR: 78
+							mimo-ParametersPerBand
+								tci-StatePDSCH
+									maxNumberConfiguredTCIstatesPerCC: n16 (2)
+									maxNumberActiveTCI-PerBWP: n1 (0)
+								additionalActiveTCI-StatePDCCH: supported (0)
+								pusch-TransCoherence: nonCoherent (0)
+								periodicBeamReport: supported (0)
+								aperiodicBeamReport: supported (0)
+								sp-BeamReportPUCCH: supported (0)
+								sp-BeamReportPUSCH: supported (0)
+								maxNumberRxBeam: 8
+								maxNumberNonGroupBeamReporting: n4 (2)
+								groupBeamReporting: supported (0)
+								maxNumberCSI-RS-BFD: 2
+								maxNumberCSI-RS-SSB-CBD: 8
+								dummy2: supported (0)
+								dummy3: 1
+								beamReportTiming
+									scs-15kHz: sym8 (2)
+									scs-30kHz: sym28 (3)
+									scs-60kHz: sym28 (2)
+								beamManagementSSB-CSI-RS
+									maxNumberSSB-CSI-RS-ResourceOneTx: n8 (1)
+									maxNumberCSI-RS-Resource: n16 (3)
+									maxNumberCSI-RS-ResourceTwoTx: n8 (2)
+									supportedCSI-RS-Density: oneAndThree (2)
+									maxNumberAperiodicCSI-RS-Resource: n16 (4)
+								codebookParameters
+									type1
+										singlePanel
+											supportedCSI-RS-ResourceList: 3 items
+												Item 0
+													SupportedCSI-RS-Resource
+														maxNumberTxPortsPerResource: p32 (6)
+														maxNumberResourcesPerBand: 2
+														totalNumberTxPortsPerBand: 64
+												Item 1
+													SupportedCSI-RS-Resource
+														maxNumberTxPortsPerResource: p8 (2)
+														maxNumberResourcesPerBand: 8
+														totalNumberTxPortsPerBand: 64
+												Item 2
+													SupportedCSI-RS-Resource
+														maxNumberTxPortsPerResource: p16 (4)
+														maxNumberResourcesPerBand: 2
+														totalNumberTxPortsPerBand: 32
+											modes: mode1 (0)
+											maxNumberCSI-RS-PerResourceSet: 4
+								csi-RS-IM-ReceptionForFeedback
+									maxConfigNumberNZP-CSI-RS-PerCC: 8
+									maxConfigNumberPortsAcrossNZP-CSI-RS-PerCC: 64
+									maxConfigNumberCSI-IM-PerCC: n8 (3)
+									maxNumberSimultaneousNZP-CSI-RS-PerCC: 4
+									totalNumberPortsSimultaneousNZP-CSI-RS-PerCC: 32
+								csi-ReportFramework
+									maxNumberPeriodicCSI-PerBWP-ForCSI-Report: 2
+									maxNumberAperiodicCSI-PerBWP-ForCSI-Report: 2
+									maxNumberSemiPersistentCSI-PerBWP-ForCSI-Report: 0
+									maxNumberPeriodicCSI-PerBWP-ForBeamReport: 2
+									maxNumberAperiodicCSI-PerBWP-ForBeamReport: 2
+									maxNumberAperiodicCSI-triggeringStatePerCC: n63 (4)
+									maxNumberSemiPersistentCSI-PerBWP-ForBeamReport: 0
+									simultaneousCSI-ReportsPerCC: 4
+								csi-RS-ForTracking
+									maxBurstLength: 2
+									maxSimultaneousResourceSetsPerCC: 1
+									maxConfiguredResourceSetsPerCC: 8
+									maxConfiguredResourceSetsAllCC: 16
+							multipleTCI: supported (0)
+							pusch-256QAM: supported (0)
+							ue-PowerClass: pc3 (2)
+							rateMatchingLTE-CRS: supported (0)
+							channelBWs-DL: fr1 (0)
+								fr1
+									scs-15kHz: 0000 [bit length 10, 6 LSB pad bits, 0000 0000  00.. .... decimal value 0]
+									scs-30kHz: 7fc0 [bit length 10, 6 LSB pad bits, 0111 1111  11.. .... decimal value 511]
+									scs-60kHz: 0000 [bit length 10, 6 LSB pad bits, 0000 0000  00.. .... decimal value 0]
+							channelBWs-UL: fr1 (0)
+								fr1
+									scs-15kHz: 0000 [bit length 10, 6 LSB pad bits, 0000 0000  00.. .... decimal value 0]
+									scs-30kHz: 7fc0 [bit length 10, 6 LSB pad bits, 0111 1111  11.. .... decimal value 511]
+									scs-60kHz: 0000 [bit length 10, 6 LSB pad bits, 0000 0000  00.. .... decimal value 0]
+							pucch-SpatialRelInfoMAC-CE: supported (0)
+							channelBWs-DL-v1590: fr1 (0)
+								fr1
+							channelBWs-UL-v1590: fr1 (0)
+								fr1
+					Item 2
+						BandNR
+							bandNR: 1
+							mimo-ParametersPerBand
+								tci-StatePDSCH
+									maxNumberConfiguredTCIstatesPerCC: n16 (2)
+									maxNumberActiveTCI-PerBWP: n1 (0)
+								additionalActiveTCI-StatePDCCH: supported (0)
+								pusch-TransCoherence: nonCoherent (0)
+								periodicBeamReport: supported (0)
+								aperiodicBeamReport: supported (0)
+								sp-BeamReportPUCCH: supported (0)
+								sp-BeamReportPUSCH: supported (0)
+								maxNumberRxBeam: 8
+								maxNumberNonGroupBeamReporting: n4 (2)
+								groupBeamReporting: supported (0)
+								maxNumberCSI-RS-BFD: 2
+								maxNumberCSI-RS-SSB-CBD: 8
+								dummy2: supported (0)
+								dummy3: 1
+								beamReportTiming
+									scs-15kHz: sym8 (2)
+									scs-30kHz: sym28 (3)
+									scs-60kHz: sym28 (2)
+								beamManagementSSB-CSI-RS
+									maxNumberSSB-CSI-RS-ResourceOneTx: n8 (1)
+									maxNumberCSI-RS-Resource: n16 (3)
+									maxNumberCSI-RS-ResourceTwoTx: n8 (2)
+									supportedCSI-RS-Density: oneAndThree (2)
+									maxNumberAperiodicCSI-RS-Resource: n16 (4)
+								codebookParameters
+									type1
+										singlePanel
+											supportedCSI-RS-ResourceList: 3 items
+												Item 0
+													SupportedCSI-RS-Resource
+														maxNumberTxPortsPerResource: p32 (6)
+														maxNumberResourcesPerBand: 2
+														totalNumberTxPortsPerBand: 64
+												Item 1
+													SupportedCSI-RS-Resource
+														maxNumberTxPortsPerResource: p8 (2)
+														maxNumberResourcesPerBand: 8
+														totalNumberTxPortsPerBand: 64
+												Item 2
+													SupportedCSI-RS-Resource
+														maxNumberTxPortsPerResource: p16 (4)
+														maxNumberResourcesPerBand: 2
+														totalNumberTxPortsPerBand: 32
+											modes: mode1 (0)
+											maxNumberCSI-RS-PerResourceSet: 4
+								csi-RS-IM-ReceptionForFeedback
+									maxConfigNumberNZP-CSI-RS-PerCC: 8
+									maxConfigNumberPortsAcrossNZP-CSI-RS-PerCC: 64
+									maxConfigNumberCSI-IM-PerCC: n8 (3)
+									maxNumberSimultaneousNZP-CSI-RS-PerCC: 4
+									totalNumberPortsSimultaneousNZP-CSI-RS-PerCC: 32
+								csi-ReportFramework
+									maxNumberPeriodicCSI-PerBWP-ForCSI-Report: 2
+									maxNumberAperiodicCSI-PerBWP-ForCSI-Report: 2
+									maxNumberSemiPersistentCSI-PerBWP-ForCSI-Report: 0
+									maxNumberPeriodicCSI-PerBWP-ForBeamReport: 2
+									maxNumberAperiodicCSI-PerBWP-ForBeamReport: 2
+									maxNumberAperiodicCSI-triggeringStatePerCC: n63 (4)
+									maxNumberSemiPersistentCSI-PerBWP-ForBeamReport: 0
+									simultaneousCSI-ReportsPerCC: 4
+								csi-RS-ForTracking
+									maxBurstLength: 2
+									maxSimultaneousResourceSetsPerCC: 1
+									maxConfiguredResourceSetsPerCC: 8
+									maxConfiguredResourceSetsAllCC: 16
+							multipleTCI: supported (0)
+							pusch-256QAM: supported (0)
+							ue-PowerClass: pc3 (2)
+							rateMatchingLTE-CRS: supported (0)
+							channelBWs-DL: fr1 (0)
+								fr1
+									scs-15kHz: ff00 [bit length 10, 6 LSB pad bits, 1111 1111  00.. .... decimal value 1020]
+									scs-30kHz: 0000 [bit length 10, 6 LSB pad bits, 0000 0000  00.. .... decimal value 0]
+									scs-60kHz: 0000 [bit length 10, 6 LSB pad bits, 0000 0000  00.. .... decimal value 0]
+							channelBWs-UL: fr1 (0)
+								fr1
+									scs-15kHz: ff00 [bit length 10, 6 LSB pad bits, 1111 1111  00.. .... decimal value 1020]
+									scs-30kHz: 0000 [bit length 10, 6 LSB pad bits, 0000 0000  00.. .... decimal value 0]
+									scs-60kHz: 0000 [bit length 10, 6 LSB pad bits, 0000 0000  00.. .... decimal value 0]
+							pucch-SpatialRelInfoMAC-CE: supported (0)
+					Item 3
+						BandNR
+							bandNR: 7
+							mimo-ParametersPerBand
+								tci-StatePDSCH
+									maxNumberConfiguredTCIstatesPerCC: n16 (2)
+									maxNumberActiveTCI-PerBWP: n1 (0)
+								additionalActiveTCI-StatePDCCH: supported (0)
+								pusch-TransCoherence: nonCoherent (0)
+								periodicBeamReport: supported (0)
+								aperiodicBeamReport: supported (0)
+								sp-BeamReportPUCCH: supported (0)
+								sp-BeamReportPUSCH: supported (0)
+								maxNumberRxBeam: 8
+								maxNumberNonGroupBeamReporting: n4 (2)
+								groupBeamReporting: supported (0)
+								maxNumberCSI-RS-BFD: 2
+								maxNumberCSI-RS-SSB-CBD: 8
+								dummy2: supported (0)
+								dummy3: 1
+								beamReportTiming
+									scs-15kHz: sym8 (2)
+									scs-30kHz: sym28 (3)
+									scs-60kHz: sym28 (2)
+								beamManagementSSB-CSI-RS
+									maxNumberSSB-CSI-RS-ResourceOneTx: n8 (1)
+									maxNumberCSI-RS-Resource: n16 (3)
+									maxNumberCSI-RS-ResourceTwoTx: n8 (2)
+									supportedCSI-RS-Density: oneAndThree (2)
+									maxNumberAperiodicCSI-RS-Resource: n16 (4)
+								codebookParameters
+									type1
+										singlePanel
+											supportedCSI-RS-ResourceList: 3 items
+												Item 0
+													SupportedCSI-RS-Resource
+														maxNumberTxPortsPerResource: p32 (6)
+														maxNumberResourcesPerBand: 2
+														totalNumberTxPortsPerBand: 64
+												Item 1
+													SupportedCSI-RS-Resource
+														maxNumberTxPortsPerResource: p8 (2)
+														maxNumberResourcesPerBand: 8
+														totalNumberTxPortsPerBand: 64
+												Item 2
+													SupportedCSI-RS-Resource
+														maxNumberTxPortsPerResource: p16 (4)
+														maxNumberResourcesPerBand: 2
+														totalNumberTxPortsPerBand: 32
+											modes: mode1 (0)
+											maxNumberCSI-RS-PerResourceSet: 4
+								csi-RS-IM-ReceptionForFeedback
+									maxConfigNumberNZP-CSI-RS-PerCC: 8
+									maxConfigNumberPortsAcrossNZP-CSI-RS-PerCC: 64
+									maxConfigNumberCSI-IM-PerCC: n8 (3)
+									maxNumberSimultaneousNZP-CSI-RS-PerCC: 4
+									totalNumberPortsSimultaneousNZP-CSI-RS-PerCC: 32
+								csi-ReportFramework
+									maxNumberPeriodicCSI-PerBWP-ForCSI-Report: 2
+									maxNumberAperiodicCSI-PerBWP-ForCSI-Report: 2
+									maxNumberSemiPersistentCSI-PerBWP-ForCSI-Report: 0
+									maxNumberPeriodicCSI-PerBWP-ForBeamReport: 2
+									maxNumberAperiodicCSI-PerBWP-ForBeamReport: 2
+									maxNumberAperiodicCSI-triggeringStatePerCC: n63 (4)
+									maxNumberSemiPersistentCSI-PerBWP-ForBeamReport: 0
+									simultaneousCSI-ReportsPerCC: 4
+								csi-RS-ForTracking
+									maxBurstLength: 2
+									maxSimultaneousResourceSetsPerCC: 1
+									maxConfiguredResourceSetsPerCC: 8
+									maxConfiguredResourceSetsAllCC: 16
+							multipleTCI: supported (0)
+							pusch-256QAM: supported (0)
+							ue-PowerClass: pc3 (2)
+							rateMatchingLTE-CRS: supported (0)
+							channelBWs-DL: fr1 (0)
+								fr1
+									scs-15kHz: ff00 [bit length 10, 6 LSB pad bits, 1111 1111  00.. .... decimal value 1020]
+									scs-30kHz: 0000 [bit length 10, 6 LSB pad bits, 0000 0000  00.. .... decimal value 0]
+									scs-60kHz: 0000 [bit length 10, 6 LSB pad bits, 0000 0000  00.. .... decimal value 0]
+							channelBWs-UL: fr1 (0)
+								fr1
+									scs-15kHz: ff00 [bit length 10, 6 LSB pad bits, 1111 1111  00.. .... decimal value 1020]
+									scs-30kHz: 0000 [bit length 10, 6 LSB pad bits, 0000 0000  00.. .... decimal value 0]
+									scs-60kHz: 0000 [bit length 10, 6 LSB pad bits, 0000 0000  00.. .... decimal value 0]
+							pucch-SpatialRelInfoMAC-CE: supported (0)
+				appliedFreqBandListFilter: 8 items
+					Item 0
+						FreqBandInformation: bandInformationEUTRA (0)
+							bandInformationEUTRA
+								bandEUTRA: 1
+					Item 1
+						FreqBandInformation: bandInformationEUTRA (0)
+							bandInformationEUTRA
+								bandEUTRA: 3
+					Item 2
+						FreqBandInformation: bandInformationEUTRA (0)
+							bandInformationEUTRA
+								bandEUTRA: 7
+					Item 3
+						FreqBandInformation: bandInformationEUTRA (0)
+							bandInformationEUTRA
+								bandEUTRA: 20
+					Item 4
+						FreqBandInformation: bandInformationEUTRA (0)
+							bandInformationEUTRA
+								bandEUTRA: 38
+					Item 5
+						FreqBandInformation: bandInformationNR (1)
+							bandInformationNR
+								bandNR: 3
+					Item 6
+						FreqBandInformation: bandInformationNR (1)
+							bandInformationNR
+								bandNR: 7
+					Item 7
+						FreqBandInformation: bandInformationNR (1)
+							bandInformationNR
+								bandNR: 78
+			measAndMobParameters
+				measAndMobParametersCommon
+					supportedGapPattern: 000000 [bit length 22, 2 LSB pad bits, 0000 0000  0000 0000  0000 00.. decimal value 0]
+					ssb-RLM: supported (0)
+					ssb-AndCSI-RS-RLM: supported (0)
+					nr-CGI-Reporting: supported (0)
+					independentGapConfig: supported (0)
+				measAndMobParametersXDD-Diff
+					intraAndInterF-MeasAndReport: supported (0)
+					eventA-MeasAndReport: supported (0)
+					handoverInterF: supported (0)
+				measAndMobParametersFRX-Diff
+					ss-SINR-Meas: supported (0)
+					csi-RSRP-AndRSRQ-MeasWithSSB: supported (0)
+					csi-RSRP-AndRSRQ-MeasWithoutSSB: supported (0)
+					csi-SINR-Meas: supported (0)
+					handoverInterF: supported (0)
+			fdd-Add-UE-NR-Capabilities
+				phy-ParametersXDD-Diff
+				mac-ParametersXDD-Diff
+			tdd-Add-UE-NR-Capabilities
+				phy-ParametersXDD-Diff
+				mac-ParametersXDD-Diff
+			featureSets
+				featureSetsDownlink: 3 items
+					Item 0
+						FeatureSetDownlink
+							featureSetListPerDownlinkCC: 1 item
+								Item 0
+									FeatureSetDownlinkPerCC-Id: 1
+							intraBandFreqSeparationDL: mhz1200 (1)
+							dummy8: supported (0)
+							scellWithoutSSB: supported (0)
+							csi-RS-MeasSCellWithoutSSB: supported (0)
+							pdcch-MonitoringAnyOccasions: withoutDCI-Gap (0)
+							ue-SpecificUL-DL-Assignment: supported (0)
+							searchSpaceSharingCA-DL: supported (0)
+							pdsch-ProcessingType1-DifferentTB-PerSlot
+								scs-15kHz: upto2 (0)
+								scs-30kHz: upto2 (0)
+								scs-60kHz: upto2 (0)
+					Item 1
+						FeatureSetDownlink
+							featureSetListPerDownlinkCC: 1 item
+								Item 0
+									FeatureSetDownlinkPerCC-Id: 2
+							intraBandFreqSeparationDL: mhz1200 (1)
+							dummy8: supported (0)
+							scellWithoutSSB: supported (0)
+							csi-RS-MeasSCellWithoutSSB: supported (0)
+							pdcch-MonitoringAnyOccasions: withoutDCI-Gap (0)
+							ue-SpecificUL-DL-Assignment: supported (0)
+							searchSpaceSharingCA-DL: supported (0)
+							pdsch-ProcessingType1-DifferentTB-PerSlot
+								scs-15kHz: upto2 (0)
+								scs-30kHz: upto2 (0)
+								scs-60kHz: upto2 (0)
+					Item 2
+						FeatureSetDownlink
+							featureSetListPerDownlinkCC: 1 item
+								Item 0
+									FeatureSetDownlinkPerCC-Id: 3
+							intraBandFreqSeparationDL: mhz1200 (1)
+							dummy8: supported (0)
+							scellWithoutSSB: supported (0)
+							csi-RS-MeasSCellWithoutSSB: supported (0)
+							pdcch-MonitoringAnyOccasions: withoutDCI-Gap (0)
+							ue-SpecificUL-DL-Assignment: supported (0)
+							searchSpaceSharingCA-DL: supported (0)
+							pdsch-ProcessingType1-DifferentTB-PerSlot
+								scs-15kHz: upto2 (0)
+								scs-30kHz: upto2 (0)
+								scs-60kHz: upto2 (0)
+				featureSetsDownlinkPerCC: 3 items
+					Item 0
+						FeatureSetDownlinkPerCC
+							supportedSubcarrierSpacingDL: kHz30 (1)
+							supportedBandwidthDL: fr1 (0)
+								fr1: mhz20 (3)
+							maxNumberMIMO-LayersPDSCH: fourLayers (1)
+							supportedModulationOrderDL: qam256 (5)
+					Item 1
+						FeatureSetDownlinkPerCC
+							supportedSubcarrierSpacingDL: kHz15 (0)
+							supportedBandwidthDL: fr1 (0)
+								fr1: mhz20 (3)
+							maxNumberMIMO-LayersPDSCH: fourLayers (1)
+							supportedModulationOrderDL: qam256 (5)
+					Item 2
+						FeatureSetDownlinkPerCC
+							supportedSubcarrierSpacingDL: kHz15 (0)
+							supportedBandwidthDL: fr1 (0)
+								fr1: mhz20 (3)
+							maxNumberMIMO-LayersPDSCH: twoLayers (0)
+							supportedModulationOrderDL: qam256 (5)
+				featureSetsUplink: 2 items
+					Item 0
+						FeatureSetUplink
+							featureSetListPerUplinkCC: 1 item
+								Item 0
+									FeatureSetUplinkPerCC-Id: 1
+							supportedSRS-Resources
+								maxNumberAperiodicSRS-PerBWP: n1 (0)
+								maxNumberAperiodicSRS-PerBWP-PerSlot: 1
+								maxNumberPeriodicSRS-PerBWP: n8 (3)
+								maxNumberPeriodicSRS-PerBWP-PerSlot: 1
+								maxNumberSemiPersistentSRS-PerBWP: n1 (0)
+								maxNumberSemiPersistentSRS-PerBWP-PerSlot: 1
+								maxNumberSRS-Ports-PerResource: n1 (0)
+							twoPUCCH-Group: supported (0)
+					Item 1
+						FeatureSetUplink
+							featureSetListPerUplinkCC: 1 item
+								Item 0
+									FeatureSetUplinkPerCC-Id: 2
+							supportedSRS-Resources
+								maxNumberAperiodicSRS-PerBWP: n1 (0)
+								maxNumberAperiodicSRS-PerBWP-PerSlot: 1
+								maxNumberPeriodicSRS-PerBWP: n8 (3)
+								maxNumberPeriodicSRS-PerBWP-PerSlot: 1
+								maxNumberSemiPersistentSRS-PerBWP: n1 (0)
+								maxNumberSemiPersistentSRS-PerBWP-PerSlot: 1
+								maxNumberSRS-Ports-PerResource: n1 (0)
+							twoPUCCH-Group: supported (0)
+				featureSetsUplinkPerCC: 2 items
+					Item 0
+						FeatureSetUplinkPerCC
+							supportedSubcarrierSpacingUL: kHz30 (1)
+							supportedBandwidthUL: fr1 (0)
+								fr1: mhz20 (3)
+							mimo-CB-PUSCH
+								maxNumberMIMO-LayersCB-PUSCH: oneLayer (0)
+								maxNumberSRS-ResourcePerSet: 1
+							maxNumberMIMO-LayersNonCB-PUSCH: oneLayer (0)
+							supportedModulationOrderUL: qam256 (5)
+					Item 1
+						FeatureSetUplinkPerCC
+							supportedSubcarrierSpacingUL: kHz15 (0)
+							supportedBandwidthUL: fr1 (0)
+								fr1: mhz20 (3)
+							mimo-CB-PUSCH
+								maxNumberMIMO-LayersCB-PUSCH: oneLayer (0)
+								maxNumberSRS-ResourcePerSet: 1
+							maxNumberMIMO-LayersNonCB-PUSCH: oneLayer (0)
+							supportedModulationOrderUL: qam256 (5)
+				featureSetsDownlink-v1540: 3 items
+					Item 0
+						FeatureSetDownlink-v1540
+							oneFL-DMRS-TwoAdditionalDMRS-DL: supported (0)
+							additionalDMRS-DL-Alt: supported (0)
+							twoFL-DMRS-TwoAdditionalDMRS-DL: supported (0)
+							oneFL-DMRS-ThreeAdditionalDMRS-DL: supported (0)
+					Item 1
+						FeatureSetDownlink-v1540
+							oneFL-DMRS-TwoAdditionalDMRS-DL: supported (0)
+							additionalDMRS-DL-Alt: supported (0)
+							twoFL-DMRS-TwoAdditionalDMRS-DL: supported (0)
+							oneFL-DMRS-ThreeAdditionalDMRS-DL: supported (0)
+					Item 2
+						FeatureSetDownlink-v1540
+							oneFL-DMRS-TwoAdditionalDMRS-DL: supported (0)
+							additionalDMRS-DL-Alt: supported (0)
+							twoFL-DMRS-TwoAdditionalDMRS-DL: supported (0)
+							oneFL-DMRS-ThreeAdditionalDMRS-DL: supported (0)
+			nonCriticalExtension
+				nonCriticalExtension
+					fr1-fr2-Add-UE-NR-Capabilities
+						measAndMobParametersFRX-Diff
+							csi-RSRP-AndRSRQ-MeasWithSSB: supported (0)
+
+[MS->NW] NR_UE-MRDC-Capability IE
+	raw data	Buffer
+		0000 - 000f	a1 07 e0 26 a8 46 00 00   80 81 03 02 13 0e 0d 80	161 007 224 038 168 070 000 000 128 129 003 002 019 014 013 128
+		0010 - 001f	00 3d 02 1c 8b c5 60 00   08 08 10 30 21 30 e0 d8	000 061 002 028 139 197 096 000 008 008 016 048 033 048 224 216
+		0020 - 002f	00 61 34 00 6e 04 38 48   88 3f ca c0 00 10 10 20	000 097 052 000 110 004 056 072 136 063 202 192 000 016 016 032
+		0030 - 003f	60 42 61 81 b0 38 9a 00   00 d8 08 70 81 10 7a 91	096 066 097 129 176 056 154 000 000 216 008 112 129 016 122 145
+		0040 - 004f	80 00 20 20 40 c0 84 c3   89 a0 00 0d 00 87 22 f9	128 000 032 032 064 192 132 195 137 160 000 013 000 135 034 249
+		0050 - 005f	58 00 02 02 04 0c 08 4c   38 9a 00 18 4d 00 1d 01	088 000 002 002 004 012 008 076 056 154 000 024 077 000 029 001
+		0060 - 006f	0e 10 22 17 20 d8 00 02   02 24 0c 5c 1b 00 00 7e	014 016 034 023 032 216 000 002 002 036 012 092 027 000 000 126
+		0070 - 007f	45 e2 30 00 04 04 08 18   38 36 00 18 4d 00 0e 81	069 226 048 000 004 004 008 024 056 054 000 024 077 000 014 129
+		0080 - 008f	0e 12 22 0f e2 30 00 04   04 08 18 b8 36 00 18 4d	014 018 034 015 226 048 000 004 004 008 024 184 054 000 024 077
+		0090 - 009f	00 1c 81 0e 12 22 0f e2   30 00 04 04 48 18 38 36	000 028 129 014 018 034 015 226 048 000 004 004 072 024 056 054
+		00a0 - 00af	00 18 4d 00 1a 81 0e 12   22 0f f2 30 00 04 04 08	000 024 077 000 026 129 014 018 034 015 242 048 000 004 004 008
+		00b0 - 00bf	18 b0 36 07 13 40 00 1c   01 0e 10 22 0f f2 30 00	024 176 054 007 019 064 000 028 001 014 016 034 015 242 048 000
+		00c0 - 00cf	04 04 48 18 30 36 07 13   40 00 1d 81 0e 10 22 0f	004 004 072 024 048 054 007 019 064 000 029 129 014 016 034 015
+		00d0 - 00df	f2 30 00 04 04 08 18 30   36 07 13 40 00 0d 81 0e	242 048 000 004 004 008 024 048 054 007 019 064 000 013 129 014
+		00e0 - 00ef	10 22 0f f1 b0 00 04 04   08 18 38 9a 10 01 04 08	016 034 015 241 176 000 004 004 008 024 056 154 016 001 004 008
+		00f0 - 00ff	70 81 10 72 8d 80 00 20   22 40 c5 c4 d0 00 07 84	112 129 016 114 141 128 000 032 034 064 197 196 208 000 007 132
+		0100 - 010f	5f 23 00 00 40 44 81 83   89 a0 01 84 d0 02 10 10	095 035 000 000 064 068 129 131 137 160 001 132 208 002 016 016
+		0110 - 011f	e1 02 21 7f 91 80 00 20   20 40 c1 c4 d0 00 c2 68	225 002 033 127 145 128 000 032 032 064 193 196 208 000 194 104
+		0120 - 012f	00 cc 08 70 81 10 bf c8   c0 00 10 10 20 62 e2 68	000 204 008 112 129 016 191 200 192 000 016 016 032 098 226 104
+		0130 - 013f	00 61 34 00 80 04 38 40   88 5e a4 60 00 08 08 10	000 097 052 000 128 004 056 064 136 094 164 096 000 008 008 016
+		0140 - 014f	30 20 60 e2 68 00 00 00   21 c8 9e 46 00 00 80 89	048 032 096 226 104 000 000 000 033 200 158 070 000 000 128 137
+		0150 - 015f	03 17 13 40 03 09 a0 03   e0 81 10 b9 06 c0 00 10	003 023 019 064 003 009 160 003 224 129 016 185 006 192 000 016
+		0160 - 016f	11 21 30 e0 d8 00 04 42   27 11 80 00 20 20 42 61	017 033 048 224 216 000 004 066 039 017 128 000 032 032 066 097
+		0170 - 017f	c1 b0 00 c2 68 00 74 24   44 1d e4 60 00 08 08 10	193 176 000 194 104 000 116 036 068 029 228 096 000 008 008 016
+		0180 - 018f	98 60 6c 0e 26 80 00 1b   08 11 07 a0 98 00 02 02	152 096 108 014 038 128 000 027 008 017 007 160 152 000 002 002
+		0190 - 019f	0e 12 80 00 43 02 1c 8b   c3 60 00 08 08 38 36 00	014 018 128 000 067 002 028 139 195 096 000 008 008 056 054 000
+		01a0 - 01af	18 4d 00 10 01 0e 12 22   0e e1 b0 00 04 04 5c 1b	024 077 000 016 001 014 018 034 014 225 176 000 004 004 092 027
+		01b0 - 01bf	00 0c 26 80 09 82 44 41   de 36 00 00 80 8b 03 60	000 012 038 128 009 130 068 065 222 054 000 000 128 139 003 096
+		01c0 - 01cf	71 34 00 01 38 40 88 3f   c6 c0 00 10 10 60 6c 0e	113 052 000 001 056 064 136 063 198 192 000 016 016 096 108 014
+		01d0 - 01df	26 80 00 21 02 1c 20 44   1f e2 60 00 08 08 38 9a	038 128 000 033 002 028 032 068 031 226 096 000 008 008 056 154
+		01e0 - 01ef	10 00 10 08 70 81 10 7f   8d 80 00 20 20 e2 68 00	016 000 016 008 112 129 016 127 141 128 000 032 032 226 104 000
+		01f0 - 01ff	61 34 00 32 04 38 40 88   5d e3 60 00 08 08 b8 9a	097 052 000 050 004 056 064 136 093 227 096 000 008 008 184 154
+		0200 - 020f	00 18 4d 00 0a 84 08 85   fc 46 00 00 81 81 09 87	000 024 077 000 010 132 008 133 252 070 000 000 129 129 009 135
+		0210 - 021f	06 c0 03 09 a0 01 d0 22   e1 22 20 ff 23 00 00 40	006 192 003 009 160 001 208 034 225 034 032 255 035 000 000 064
+		0220 - 022f	c0 84 c3 03 60 71 34 00   00 d8 11 70 81 10 7f 0d	192 132 195 003 096 113 052 000 000 216 017 112 129 016 127 013
+		0230 - 023f	80 00 20 60 e0 d8 00 61   34 00 40 04 38 48 88 3f	128 000 032 096 224 216 000 097 052 000 064 004 056 072 136 063
+		0240 - 024f	86 c0 00 10 31 70 6c 00   30 9a 00 26 02 1c 24 44	134 192 000 016 049 112 108 000 048 154 000 038 002 028 036 068
+		0250 - 025f	1f e3 60 00 08 18 30 36   07 13 40 00 10 81 0e 10	031 227 096 000 008 024 048 054 007 019 064 000 016 129 014 016
+		0260 - 026f	22 0f f1 b0 00 04 0c 58   1b 03 89 a0 00 09 c0 87	034 015 241 176 000 004 012 088 027 003 137 160 000 009 192 135
+		0270 - 027f	08 11 07 f8 98 00 02 06   0e 26 84 00 04 02 1c 20	008 017 007 248 152 000 002 006 014 038 132 000 004 002 028 032
+		0280 - 028f	44 1f e3 60 00 08 18 38   9a 00 18 4d 00 0c 81 0e	068 031 227 096 000 008 024 056 154 000 024 077 000 012 129 014
+		0290 - 029f	10 22 17 f8 d8 00 02 06   2e 26 80 06 13 40 02 a0	016 034 023 248 216 000 002 006 046 038 128 006 019 064 002 160
+		02a0 - 02af	43 84 08 85 e8 44 00 0c   08 01 03 02 13 0e 0d 80	067 132 008 133 232 068 000 012 008 001 003 002 019 014 013 128
+		02b0 - 02bf	00 02 02 1c 8b c5 40 00   c0 80 10 30 21 30 e0 d8	000 002 002 028 139 197 064 000 192 128 016 048 033 048 224 216
+		02c0 - 02cf	00 61 34 00 10 04 38 48   88 3f ca 80 01 81 00 20	000 097 052 000 016 004 056 072 136 063 202 128 001 129 000 032
+		02d0 - 02df	60 42 61 81 b0 38 9a 00   00 30 08 70 81 10 7a 91	096 066 097 129 176 056 154 000 000 048 008 112 129 016 122 145
+		02e0 - 02ef	00 03 02 00 40 c0 84 c3   89 a0 00 06 00 87 22 f9	000 003 002 000 064 192 132 195 137 160 000 006 000 135 034 249
+		02f0 - 02ff	50 00 30 20 04 0c 08 4c   38 9a 00 18 4d 00 01 81	080 000 048 032 004 012 008 076 056 154 000 024 077 000 001 129
+		0300 - 030f	0e 10 22 17 20 d0 00 30   22 04 0c 5c 1b 00 00 5c	014 016 034 023 032 208 000 048 034 004 012 092 027 000 000 092
+		0310 - 031f	45 e2 20 00 60 40 08 18   b8 36 00 18 4d 00 15 01	069 226 032 000 096 064 008 024 184 054 000 024 077 000 021 001
+		0320 - 032f	0e 12 22 0f e2 20 00 60   44 08 18 38 36 00 18 4d	014 018 034 015 226 032 000 096 068 008 024 056 054 000 024 077
+		0330 - 033f	00 0a 01 0e 12 22 0f e2   20 00 60 40 08 18 38 36	000 010 001 014 018 034 015 226 032 000 096 064 008 024 056 054
+		0340 - 034f	00 18 4d 00 03 01 0e 12   22 0f f2 20 00 60 40 08	000 024 077 000 003 001 014 018 034 015 242 032 000 096 064 008
+		0350 - 035f	18 30 36 07 13 40 00 0f   81 0e 10 22 0f f2 20 00	024 048 054 007 019 064 000 015 129 014 016 034 015 242 032 000
+		0360 - 036f	60 40 08 18 b0 36 07 13   40 00 14 01 0e 10 22 0f	096 064 008 024 176 054 007 019 064 000 020 001 014 016 034 015
+		0370 - 037f	f2 20 00 60 44 08 18 30   36 07 13 40 00 16 01 0e	242 032 000 096 068 008 024 048 054 007 019 064 000 022 001 014
+		0380 - 038f	10 22 0f f1 a0 00 60 40   08 18 38 9a 10 00 3c 08	016 034 015 241 160 000 096 064 008 024 056 154 016 000 060 008
+		0390 - 039f	70 81 10 72 8d 00 03 02   20 40 c5 c4 d0 00 01 24	112 129 016 114 141 000 003 002 032 064 197 196 208 000 001 036
+		03a0 - 03af	5f 22 00 06 04 00 81 83   89 a0 01 84 d0 00 80 10	095 034 000 006 004 000 129 131 137 160 001 132 208 000 128 016
+		03b0 - 03bf	e1 02 21 7f 91 00 03 02   20 40 c1 c4 d0 00 c2 68	225 002 033 127 145 000 003 002 032 064 193 196 208 000 194 104
+		03c0 - 03cf	00 34 08 70 81 10 bf c8   80 01 81 00 20 62 e2 68	000 052 008 112 129 016 191 200 128 001 129 000 032 098 226 104
+		03d0 - 03df	00 61 34 00 14 04 38 40   88 5e a4 40 00 c0 80 10	000 097 052 000 020 004 056 064 136 094 164 064 000 192 128 016
+		03e0 - 03ef	30 20 60 e2 68 00 03 20   21 c8 9e 44 00 0c 08 81	048 032 096 226 104 000 003 032 033 200 158 068 000 012 008 129
+		03f0 - 03ff	03 17 13 40 03 09 a0 00   70 81 10 b9 06 80 01 81	003 023 019 064 003 009 160 000 112 129 016 185 006 128 001 129
+		0400 - 040f	10 21 30 e0 d8 00 03 02   27 11 00 03 02 00 42 61	016 033 048 224 216 000 003 002 039 017 000 003 002 000 066 097
+		0410 - 041f	c1 b0 00 c2 68 00 18 24   44 1d e4 40 00 c0 80 10	193 176 000 194 104 000 024 036 068 029 228 064 000 192 128 016
+		0420 - 042f	98 60 6c 0e 26 80 00 1f   08 11 07 a0 90 00 30 20	152 096 108 014 038 128 000 031 008 017 007 160 144 000 048 032
+		0430 - 043f	0e 12 80 00 2f 02 1c 89   c3 40 00 c0 88 38 36 00	014 018 128 000 047 002 028 137 195 064 000 192 136 056 054 000
+		0440 - 044f	18 4d 00 0e 04 88 83 f8   68 00 18 10 07 06 c0 03	024 077 000 014 004 136 131 248 104 000 024 016 007 006 192 003
+		0450 - 045f	09 a0 03 10 21 c2 44 41   de 34 00 0c 08 83 03 60	009 160 003 016 033 194 068 065 222 052 000 012 008 131 003 096
+		0460 - 046f	71 34 00 00 f0 40 88 3f   c6 80 01 81 00 60 6c 0e	113 052 000 000 240 064 136 063 198 128 001 129 000 096 108 014
+		0470 - 047f	26 80 00 11 02 1c 20 44   1f e2 40 00 c0 80 38 9a	038 128 000 017 002 028 032 068 031 226 064 000 192 128 056 154
+		0480 - 048f	10 00 b4 08 70 81 10 7f   8d 00 03 02 00 e2 68 00	016 000 180 008 112 129 016 127 141 000 003 002 000 226 104 000
+		0490 - 049f	61 34 00 1c 04 38 40 88   5d e3 40 00 c0 88 38 9a	097 052 000 028 004 056 064 136 093 227 064 000 192 136 056 154
+		04a0 - 04af	00 18 4d 00 05 84 08 85   e8 44 00 08 08 18 30 02	000 024 077 000 005 132 008 133 232 068 000 008 008 024 048 002
+		04b0 - 04bf	13 0e 0d 80 00 46 02 1c   8b c5 40 00 80 81 83 00	019 014 013 128 000 070 002 028 139 197 064 000 128 129 131 000
+		04c0 - 04cf	21 30 e0 d8 00 61 34 00   ba 04 38 48 88 3f ca 80	033 048 224 216 000 097 052 000 186 004 056 072 136 063 202 128
+		04d0 - 04df	01 01 03 06 00 42 61 81   b0 38 9a 00 01 50 08 70	001 001 003 006 000 066 097 129 176 056 154 000 001 080 008 112
+		04e0 - 04ef	81 10 7a 91 00 02 02 06   0c 00 84 c3 89 a0 00 15	129 016 122 145 000 002 002 006 012 000 132 195 137 160 000 021
+		04f0 - 04ff	c0 87 22 f9 50 00 20 20   60 c0 08 4c 38 9a 00 18	192 135 034 249 080 000 032 032 096 192 008 076 056 154 000 024
+		0500 - 050f	4d 00 2f 01 0e 10 22 17   20 d0 00 20 22 60 c4 1c	077 000 047 001 014 016 034 023 032 208 000 032 034 096 196 028
+		0510 - 051f	1b 00 00 9c 45 e2 20 00   40 40 c1 88 38 36 00 18	027 000 000 156 069 226 032 000 064 064 193 136 056 054 000 024
+		0520 - 052f	4d 00 2b 01 0e 12 22 0f   e2 20 00 40 40 c1 80 38	077 000 043 001 014 018 034 015 226 032 000 064 064 193 128 056
+		0530 - 053f	36 00 18 4d 00 24 81 0e   12 22 0f e2 20 00 40 44	054 000 024 077 000 036 129 014 018 034 015 226 032 000 064 068
+		0540 - 054f	c1 80 38 36 00 18 4d 00   26 81 0e 12 22 0f f2 20	193 128 056 054 000 024 077 000 038 129 014 018 034 015 242 032
+		0550 - 055f	00 40 40 c1 80 30 36 07   13 40 00 25 81 0e 10 22	000 064 064 193 128 048 054 007 019 064 000 037 129 014 016 034
+		0560 - 056f	0f f2 20 00 40 44 c1 80   30 36 07 13 40 00 24 01	015 242 032 000 064 068 193 128 048 054 007 019 064 000 036 001
+		0570 - 057f	0e 10 22 0f f2 20 00 40   40 c1 88 30 36 07 13 40	014 016 034 015 242 032 000 064 064 193 136 048 054 007 019 064
+		0580 - 058f	00 28 01 0e 10 22 0f f1   a0 00 40 40 c1 80 38 9a	000 040 001 014 016 034 015 241 160 000 064 064 193 128 056 154
+		0590 - 059f	10 01 1c 08 70 81 10 72   8d 00 02 02 26 0c 41 c4	016 001 028 008 112 129 016 114 141 000 002 002 038 012 065 196
+		05a0 - 05af	d0 00 0b 44 55 22 00 04   04 0c 18 01 03 07 13 40	208 000 011 068 085 034 000 004 004 012 024 001 003 007 019 064
+		05b0 - 05bf	00 22 81 0e 45 f2 20 00   40 40 c1 88 38 9a 00 18	000 034 129 014 069 242 032 000 064 064 193 136 056 154 000 024
+		05c0 - 05cf	4d 00 2d 81 0e 10 22 17   79 10 00 20 22 60 c4 1c	077 000 045 129 014 016 034 023 121 016 000 032 034 096 196 028
+		05d0 - 05df	4d 00 0c 26 80 17 02 04   42 ff 22 00 04 04 4c 18	077 000 012 038 128 023 002 004 066 255 034 000 004 004 076 024
+		05e0 - 05ef	03 89 a0 01 84 d0 02 c8   10 e1 02 21 7f 91 00 02	003 137 160 001 132 208 002 200 016 225 002 033 127 145 000 002
+		05f0 - 05ff	02 06 0c 01 c4 d0 00 c2   68 01 60 08 70 81 10 bd	002 006 012 001 196 208 000 194 104 001 096 008 112 129 016 189
+		0600 - 060f	08 80 01 01 02 06 06 26   01 c1 b0 00 0c 20 43 91	008 128 001 001 002 006 006 038 001 193 176 000 012 032 067 145
+		0610 - 061f	78 a8 00 10 10 20 60 62   60 1c 1b 00 0c 26 80 19	120 168 000 016 016 032 096 098 096 028 027 000 012 038 128 025
+		0620 - 062f	40 87 09 11 07 a9 10 00   20 20 40 c0 c4 c0 38 9a	064 135 009 017 007 169 016 000 032 032 064 192 196 192 056 154
+		0630 - 063f	00 01 98 08 72 2f 95 00   02 02 04 0c 0c 4c 03 89	000 001 152 008 114 047 149 000 002 002 004 012 012 076 003 137
+		0640 - 064f	a0 01 84 d0 03 20 10 e1   02 21 72 0d 00 02 02 26	160 001 132 208 003 032 016 225 002 033 114 013 000 002 002 038
+		0650 - 065f	26 01 c1 b0 00 0c e4 4e   22 00 04 04 0c 4c 03 83	038 001 193 176 000 012 228 078 034 000 004 004 012 076 003 131
+		0660 - 066f	60 01 84 d0 03 10 48 88   3f 88 80 01 83 00 21 30	096 001 132 208 003 016 072 136 063 136 128 001 131 000 033 048
+		0670 - 067f	e0 d8 00 61 34 00 0c 04   5c 24 44 1f e4 40 00 c1	224 216 000 097 052 000 012 004 092 036 068 031 228 064 000 193
+		0680 - 068f	80 10 98 60 6c 0e 26 80   00 1f 02 2e 10 22 0f e1	128 016 152 096 108 014 038 128 000 031 002 046 016 034 015 225
+		0690 - 069f	a0 00 60 c0 1c 1b 00 0c   26 80 0c 40 87 09 11 07	160 000 096 192 028 027 000 012 038 128 012 064 135 009 017 007
+		06a0 - 06af	f0 d0 00 30 62 0e 0d 80   06 13 40 03 80 43 84 88	240 208 000 048 098 014 013 128 006 019 064 003 128 067 132 136
+		06b0 - 06bf	83 fc 68 00 18 31 06 06   c0 e2 68 00 01 e0 21 c2	131 252 104 000 024 049 006 006 192 226 104 000 001 224 033 194
+		06c0 - 06cf	04 41 fe 34 00 0c 18 03   03 60 71 34 00 00 88 10	004 065 254 052 000 012 024 003 003 096 113 052 000 000 136 016
+		06d0 - 06df	e1 02 20 ff 12 00 06 0c   01 c4 d0 80 05 a0 43 84	225 002 032 255 018 000 006 012 001 196 208 128 005 160 067 132
+		06e0 - 06ef	08 83 fc 68 00 18 30 07   13 40 03 09 a0 00 e0 21	008 131 252 104 000 024 048 007 019 064 003 009 160 000 224 033
+		06f0 - 06ff	c2 04 42 ff 1a 00 06 0c   41 c4 d0 00 c2 68 00 2c	194 004 066 255 026 000 006 012 065 196 208 000 194 104 000 044
+		0700 - 070f	08 70 81 10 bf 88 80 01   03 03 13 00 e0 d8 00 61	008 112 129 016 191 136 128 001 003 003 019 000 224 216 000 097
+		0710 - 071f	34 00 c4 04 5c 24 44 1d   c3 40 00 c4 c0 38 36 00	052 000 196 004 092 036 068 029 195 064 000 196 192 056 054 000
+		0720 - 072f	18 4d 00 34 04 88 83 f8   8c 08 01 03 02 13 0e 0d	024 077 000 052 004 136 131 248 140 008 001 003 002 019 014 013
+		0730 - 073f	80 06 13 40 03 a0 43 84   88 83 fc 8c 08 01 03 02	128 006 019 064 003 160 067 132 136 131 252 140 008 001 003 002
+		0740 - 074f	13 0c 0d 81 c4 d0 00 03   60 43 84 08 83 d4 6c 08	019 012 013 129 196 208 000 003 096 067 132 008 131 212 108 008
+		0750 - 075f	81 03 02 13 0e 26 80 00   12 02 1c 8b c3 60 44 08	129 003 002 019 014 038 128 000 018 002 028 139 195 096 068 008
+		0760 - 076f	18 b8 36 00 18 4d 00 14   81 0e 12 22 0f e1 b0 20	024 184 054 000 024 077 000 020 129 014 018 034 015 225 176 032
+		0770 - 077f	04 0c 5c 1b 00 0c 26 80   09 80 87 09 11 07 f0 d8	004 012 092 027 000 012 038 128 009 128 135 009 017 007 240 216
+		0780 - 078f	10 02 06 0e 0d 80 06 13   40 04 00 43 84 88 83 b8	016 002 006 014 013 128 006 019 064 004 000 067 132 136 131 184
+		0790 - 079f	6c 08 81 03 07 06 c0 03   09 a0 02 20 91 10 7f 8d	108 008 129 003 007 006 192 003 009 160 002 032 145 016 127 141
+		07a0 - 07af	81 00 20 60 c0 d8 1c 4d   00 00 42 04 38 40 88 3b	129 000 032 096 192 216 028 077 000 000 066 004 056 064 136 059
+		07b0 - 07bf	c6 c0 88 10 30 60 6c 0e   26 80 00 24 08 11 07 f8	198 192 136 016 048 096 108 014 038 128 000 036 008 017 007 248
+		07c0 - 07cf	d8 11 02 06 2c 0d 81 c4   d0 00 05 60 43 84 08 83	216 017 002 006 044 013 129 196 208 000 005 096 067 132 008 131
+		07d0 - 07df	fc 6c 08 01 03 16 06 c0   e2 68 00 02 70 21 c2 04	252 108 008 001 003 022 006 192 226 104 000 002 112 033 194 004
+		07e0 - 07ef	41 fe 26 04 00 81 83 89   a1 00 01 00 87 08 11 07	065 254 038 004 000 129 131 137 161 000 001 000 135 008 017 007
+		07f0 - 07ff	f8 d8 10 02 06 0e 26 80   06 13 40 03 20 43 84 08	248 216 016 002 006 014 038 128 006 019 064 003 032 067 132 008
+		0800 - 080f	85 de 36 04 40 81 83 89   a0 01 84 d0 00 b8 40 88	133 222 054 004 064 129 131 137 160 001 132 208 000 184 064 136
+		0810 - 081f	5f e3 60 40 08 18 b8 9a   00 18 4d 00 0a 81 0e 10	095 227 096 064 008 024 184 154 000 024 077 000 010 129 014 016
+		0820 - 082f	22 17 f8 d8 11 02 06 2e   26 80 06 13 40 02 60 43	034 023 248 216 017 002 006 046 038 128 006 019 064 002 096 067
+		0830 - 083f	84 08 85 ea 46 04 00 80   81 03 02 06 0e 26 80 00	132 008 133 234 070 004 000 128 129 003 002 006 014 038 128 000
+		0840 - 084f	00 02 1c 89 c3 60 44 08   4c 38 36 00 18 4d 00 12	000 002 028 137 195 096 068 008 076 056 054 000 024 077 000 018
+		0850 - 085f	84 88 83 bc 6c 08 81 09   86 06 c0 e2 68 00 02 30	132 136 131 188 108 008 129 009 134 006 192 226 104 000 002 048
+		0860 - 086f	81 10 7f 8d 81 00 21 30   e2 68 00 61 34 00 0a 04	129 016 127 141 129 000 033 048 226 104 000 097 052 000 010 004
+		0870 - 087f	38 40 88 5d c2 60 44 1c   1b 00 0c 26 80 06 82 44	056 064 136 093 194 096 068 028 027 000 012 038 128 006 130 068
+		0880 - 088f	41 de 26 04 41 81 b0 38   9a 00 00 04 20 44 1d e2	065 222 038 004 065 129 176 056 154 000 000 004 032 068 029 226
+		0890 - 089f	60 44 1c 4d 00 0c 26 80   05 82 04 42 fe 22 02 06	096 068 028 077 000 012 038 128 005 130 004 066 254 034 002 006
+		08a0 - 08af	0c 00 84 c3 83 60 01 84   d0 00 30 10 e1 22 20 ff	012 000 132 195 131 096 001 132 208 000 048 016 225 034 032 255
+		08b0 - 08bf	22 02 06 0c 00 84 c3 03   60 71 34 00 00 f8 10 e1	034 002 006 012 000 132 195 003 096 113 052 000 000 248 016 225
+		08c0 - 08cf	02 20 f5 1a 02 26 0c 00   84 c3 89 a0 00 12 80 87	002 032 245 026 002 038 012 000 132 195 137 160 000 018 128 135
+		08d0 - 08df	22 70 d0 11 30 60 0e 0d   80 06 13 40 0a a1 22 20	034 112 208 017 048 096 014 013 128 006 019 064 010 161 034 032
+		08e0 - 08ef	fe 1a 02 06 0c 41 c1 b0   00 c2 68 00 70 08 70 91	254 026 002 006 012 065 193 176 000 194 104 000 112 008 112 145
+		08f0 - 08ff	10 7f 0d 01 13 06 20 e0   d8 00 61 34 00 98 04 38	016 127 013 001 019 006 032 224 216 000 097 052 000 152 004 056
+		0900 - 090f	48 88 3f 86 80 81 83 00   70 6c 00 30 9a 00 31 02	072 136 063 134 128 129 131 000 112 108 000 048 154 000 049 002
+		0910 - 091f	1c 24 44 1f e3 40 44 c1   88 30 36 07 13 40 00 27	028 036 068 031 227 064 068 193 136 048 054 007 019 064 000 039
+		0920 - 092f	81 0e 10 22 0f f1 a0 20   60 c4 18 1b 03 89 a0 00	129 014 016 034 015 241 160 032 096 196 024 027 003 137 160 000
+		0930 - 093f	07 80 87 08 11 07 f8 d0   10 30 60 0c 0d 81 c4 d0	007 128 135 008 017 007 248 208 016 048 096 012 013 129 196 208
+		0940 - 094f	00 02 20 43 84 08 83 bc   68 08 98 30 06 06 c0 e2	000 002 032 067 132 008 131 188 104 008 152 048 006 006 192 226
+		0950 - 095f	68 00 05 10 81 10 7f 89   01 03 06 00 e2 68 40 02	104 000 005 016 129 016 127 137 001 003 006 000 226 104 064 002
+		0960 - 096f	d0 21 c2 04 41 fe 34 04   0c 18 83 89 a0 01 84 d0	208 033 194 004 065 254 052 004 012 024 131 137 160 001 132 208
+		0970 - 097f	00 58 10 e1 02 21 7a 91   01 02 02 06 0c 00 81 83	000 088 016 225 002 033 122 145 001 002 002 006 012 000 129 131
+		0980 - 098f	89 a0 00 11 40 87 22 f8   d0 11 30 62 0e 26 80 06	137 160 000 017 064 135 034 248 208 017 048 098 014 038 128 006
+		0990 - 099f	13 40 0a 60 43 84 08 85   fe 34 04 0c 18 03 89 a0	019 064 010 096 067 132 008 133 254 052 004 012 024 003 137 160
+		09a0 - 09af	01 84 d0 00 70 10 e1 02   21 77 8d 01 13 06 00 e2	001 132 208 000 112 016 225 002 033 119 141 001 019 006 000 226
+		09b0 - 09bf	68 00 61 34 00 a4 10 22   17 f1 10 10 20 60 62 60	104 000 097 052 000 164 016 034 023 241 016 016 032 096 098 096
+		09c0 - 09cf	1c 1b 00 0c 26 80 18 80   87 09 11 07 a8 d0 11 20	028 027 000 012 038 128 024 128 135 009 017 007 168 208 017 032
+		09d0 - 09df	60 62 60 1c 4d 00 00 be   04 39 13 86 80 89 89 80	096 098 096 028 077 000 000 190 004 057 019 134 128 137 137 128
+		09e0 - 09ef	70 6c 00 30 9a 00 63 09   11 07 f8 d0 10 31 30 0e	112 108 000 048 154 000 099 009 017 007 248 208 016 049 048 014
+		09f0 - 09ff	26 80 06 13 40 0c 00 43   84 08 85 fc 26 0c 41 c1	038 128 006 019 064 012 000 067 132 008 133 252 038 012 065 193
+		0a00 - 0a0f	b0 00 c2 68 00 68 08 b8   48 88 3f c4 c1 88 30 36	176 000 194 104 000 104 008 184 072 136 063 196 193 136 048 054
+		0a10 - 0a1f	07 13 40 00 00 81 17 08   11 07 f8 98 31 07 13 40	007 019 064 000 000 129 023 008 017 007 248 152 049 007 019 064
+		0a20 - 0a2f	03 09 a0 01 60 22 e1 02   21 72 05 89 80 70 94 00	003 009 160 001 096 034 225 002 033 114 005 137 128 112 148 000
+		0a30 - 0a3f	03 51 13 c2 c4 c0 38 9a   10 01 a4 20 44 1c 03 00	003 081 019 194 196 192 056 154 016 001 164 032 068 028 003 000
+		0a40 - 0a4f	00 04 01 80 9c 02 58 03   70 13 44 d0 10 95 2c 04	000 004 001 128 156 002 088 003 112 019 068 208 016 149 044 004
+		0a50 - 0a5f	d4 89 d3 a7 4e 9d b1 cf   87 2a 74 e9 d3 a7 4e d8	212 137 211 167 078 157 177 207 135 042 116 233 211 167 078 216
+		0a60 - 0a6f	e7 c3 95 3a 74 e9 d3 a1   6c 73 e1 c8 9d 3a 74 e8	231 195 149 058 116 233 211 161 108 115 225 200 157 058 116 232
+		0a70 - 0a7f	5b 1c f8 72 a7 4e 9d 3a   14 ed 8e 7c 38 d3 a7 4e	091 028 248 114 167 078 157 058 020 237 142 124 056 211 167 078
+		0a80 - 0a8f	9d b1 cf 87 22 74 e9 d3   a7 6c 73 e1 c8 9d 3a 74	157 177 207 135 034 116 233 211 167 108 115 225 200 157 058 116
+		0a90 - 0a9f	e9 db 1c f8 72 27 4e 9d   3a 76 c7 3e 1c 89 d3 a7	233 219 028 248 114 039 078 157 058 118 199 062 028 137 211 167
+		0aa0 - 0aaf	4e 85 b1 cf 87 22 74 e9   d3 a1 6c 73 e1 c8 9d 3a	078 133 177 207 135 034 116 233 211 161 108 115 225 200 157 058
+		0ab0 - 0abf	74 e8 5b 1c f8 71 a7 4e   9d 0b 63 9f 0e 34 e9 d3	116 232 091 028 248 113 167 078 157 011 099 159 014 052 233 211
+		0ac0 - 0acf	a1 6c 73 e1 c8 9d 3a 74   29 db 1c f8 72 27 4e 9d	161 108 115 225 200 157 058 116 041 219 028 248 114 039 078 157
+		0ad0 - 0adf	0a 76 c7 3e 1c 89 d3 a7   42 9d b1 cf 87 22 74 e9	010 118 199 062 028 137 211 167 066 157 177 207 135 034 116 233
+		0ae0 - 0aef	d3 a1 6c 73 e1 c8 9d 3a   74 29 db 1c f8 71 a7 4e	211 161 108 115 225 200 157 058 116 041 219 028 248 113 167 078
+		0af0 - 0aff	9d 3b 63 9f 0e 44 e9 d3   a7 4e d8 e7 c3 91 3a 74	157 059 099 159 014 068 233 211 167 078 216 231 195 145 058 116
+		0b00 - 0b0f	e9 d0 b6 39 f0 e2 4e 9d   03 63 9f 0e 34 e9 d3 a7	233 208 182 057 240 226 078 157 003 099 159 014 052 233 211 167
+		0b10 - 0b1f	6c 73 e1 c6 9d 3a 74 ed   8e 7c 38 d3 a7 4e 85 b1	108 115 225 198 157 058 116 237 142 124 056 211 167 078 133 177
+		0b20 - 0b2f	cf 87 1a 74 e9 d0 b6 39   f0 e2 4e 9d 0b 63 9f 0e	207 135 026 116 233 208 182 057 240 226 078 157 011 099 159 014
+		0b30 - 0b3f	34 e9 d0 a7 6c 73 e1 c6   9d 3a 14 ed 8e 7c 39 13	052 233 208 167 108 115 225 198 157 058 020 237 142 124 057 019
+		0b40 - 0b4f	a7 4e 9d 3b 63 9f 0e 44   e9 d3 a7 42 d8 e7 c3 8d	167 078 157 059 099 159 014 068 233 211 167 066 216 231 195 141
+		0b50 - 0b5f	3a 74 e9 db 1c f8 71 a7   4e 9d 3b 63 9f 0e 34 e9	058 116 233 219 028 248 113 167 078 157 059 099 159 014 052 233
+		0b60 - 0b6f	d3 a1 6c 73 e1 c6 9d 3a   74 2d 8e 7c 38 93 a7 42	211 161 108 115 225 198 157 058 116 045 142 124 056 147 167 066
+		0b70 - 0b7f	d8 e7 c3 8d 3a 74 29 db   1c f8 71 a7 4e 85 3b 63	216 231 195 141 058 116 041 219 028 248 113 167 078 133 059 099
+		0b80 - 0b8f	9f 0e 44 e9 d3 a7 4e d8   e7 c3 95 3a 74 e9 d3 a7	159 014 068 233 211 167 078 216 231 195 149 058 116 233 211 167
+		0b90 - 0b9f	6c 73 e1 ca 9d 3a 74 e9   d0 b6 39 f0 e4 4e 9d 3a	108 115 225 202 157 058 116 233 208 182 057 240 228 078 157 058
+		0ba0 - 0baf	74 2d 8e 7c 39 53 a7 4e   9d 0a 76 c7 3e 1c 69 d3	116 045 142 124 057 083 167 078 157 010 118 199 062 028 105 211
+		0bb0 - 0bbf	a7 4e d8 e7 c3 91 3a 74   e9 d3 b6 39 f0 e4 4e 9d	167 078 216 231 195 145 058 116 233 211 182 057 240 228 078 157
+		0bc0 - 0bcf	3a 74 ed 8e 7c 39 13 a7   4e 9d 3b 63 9f 0e 44 e9	058 116 237 142 124 057 019 167 078 157 059 099 159 014 068 233
+		0bd0 - 0bdf	d3 a7 42 d8 e7 c3 91 3a   74 e9 d0 b6 39 f0 e4 4e	211 167 066 216 231 195 145 058 116 233 208 182 057 240 228 078
+		0be0 - 0bef	9d 3a 74 2d 8e 7c 38 d3   a7 4e 85 b1 cf 87 1a 74	157 058 116 045 142 124 056 211 167 078 133 177 207 135 026 116
+		0bf0 - 0bff	e9 d0 b6 39 f0 e4 4e 9d   3a 14 ed 8e 7c 39 13 a7	233 208 182 057 240 228 078 157 058 020 237 142 124 057 019 167
+		0c00 - 0c0f	4e 85 3b 63 9f 0e 44 e9   d3 a1 4e d8 e7 c3 91 3a	078 133 059 099 159 014 068 233 211 161 078 216 231 195 145 058
+		0c10 - 0c1f	74 e9 d0 b6 39 f0 e4 4e   9d 3a 14 ed 8e 7c 38 d3	116 233 208 182 057 240 228 078 157 058 020 237 142 124 056 211
+		0c20 - 0c2f	a7 4e 9d b1 cf 87 22 74   e9 d3 a7 6c 73 e1 c8 9d	167 078 157 177 207 135 034 116 233 211 167 108 115 225 200 157
+		0c30 - 0c3f	3a 74 e8 5b 1c f8 71 27   4e 81 b1 cf 87 1a 74 e9	058 116 232 091 028 248 113 039 078 129 177 207 135 026 116 233
+		0c40 - 0c4f	d3 b6 39 f0 e3 4e 9d 3a   76 c7 3e 1c 69 d3 a7 42	211 182 057 240 227 078 157 058 118 199 062 028 105 211 167 066
+		0c50 - 0c5f	d8 e7 c3 8d 3a 74 e8 5b   1c f8 71 27 4e 85 b1 cf	216 231 195 141 058 116 232 091 028 248 113 039 078 133 177 207
+		0c60 - 0c6f	87 1a 74 e8 53 b6 39 f0   e3 4e 9d 0a 76 c7 3e 1c	135 026 116 232 083 182 057 240 227 078 157 010 118 199 062 028
+		0c70 - 0c7f	89 d3 a7 4e 9d b1 cf 87   2a 74 e9 d3 a7 4e d8 e7	137 211 167 078 157 177 207 135 042 116 233 211 167 078 216 231
+		0c80 - 0c8f	c3 95 3a 74 e9 d3 a1 6c   73 e1 c8 9d 3a 74 e8 5b	195 149 058 116 233 211 161 108 115 225 200 157 058 116 232 091
+		0c90 - 0c9f	1c f8 72 a7 4e 9d 3a 14   ed 8e 7c 38 d3 a7 4e 9d	028 248 114 167 078 157 058 020 237 142 124 056 211 167 078 157
+		0ca0 - 0caf	b1 cf 87 22 74 e9 d3 a7   6c 73 e1 c8 9d 3a 74 e9	177 207 135 034 116 233 211 167 108 115 225 200 157 058 116 233
+		0cb0 - 0cbf	db 1c f8 72 27 4e 9d 3a   76 c7 3e 1c 89 d3 a7 4e	219 028 248 114 039 078 157 058 118 199 062 028 137 211 167 078
+		0cc0 - 0ccf	85 b1 cf 87 22 74 e9 d3   a1 6c 73 e1 c8 9d 3a 74	133 177 207 135 034 116 233 211 161 108 115 225 200 157 058 116
+		0cd0 - 0cdf	e8 5b 1c f8 71 a7 4e 9d   0b 63 9f 0e 34 e9 d3 a1	232 091 028 248 113 167 078 157 011 099 159 014 052 233 211 161
+		0ce0 - 0cef	6c 73 e1 c8 9d 3a 74 e8   5b 1c f8 72 27 4e 9d 0a	108 115 225 200 157 058 116 232 091 028 248 114 039 078 157 010
+		0cf0 - 0cff	76 c7 3e 1c 89 d3 a7 42   9d b1 cf 87 22 74 e9 d0	118 199 062 028 137 211 167 066 157 177 207 135 034 116 233 208
+		0d00 - 0d0f	a7 6c 73 e1 c8 9d 3a 74   29 db 1c f8 72 27 4e 9d	167 108 115 225 200 157 058 116 041 219 028 248 114 039 078 157
+		0d10 - 0d1f	3a 76 c7 3e 1c a9 d3 a7   4e 9d 3b 63 9f 0e 44 e9	058 118 199 062 028 169 211 167 078 157 059 099 159 014 068 233
+		0d20 - 0d2f	d3 a7 42 d8 e7 c3 95 3a   74 e9 d0 a7 6c 73 e1 c6	211 167 066 216 231 195 149 058 116 233 208 167 108 115 225 198
+		0d30 - 0d3f	9d 3a 74 ed 8e 7c 39 13   a7 4e 9d 3b 63 9f 0e 44	157 058 116 237 142 124 057 019 167 078 157 059 099 159 014 068
+		0d40 - 0d4f	e9 d3 a7 4e d8 e7 c3 91   3a 74 e9 d0 b6 39 f0 e3	233 211 167 078 216 231 195 145 058 116 233 208 182 057 240 227
+		0d50 - 0d5f	4e 9d 3a 76 c7 3e 1c 69   d3 a7 4e d8 e7 c3 8d 3a	078 157 058 118 199 062 028 105 211 167 078 216 231 195 141 058
+		0d60 - 0d6f	74 e8 5b 1c f8 71 a7 4e   9d 0b 63 9f 0e 24 e9 d0	116 232 091 028 248 113 167 078 157 011 099 159 014 036 233 208
+		0d70 - 0d7f	b6 39 f0 e3 4e 9d 0a 76   c7 3e 1c 69 d3 a1 4e d8	182 057 240 227 078 157 010 118 199 062 028 105 211 161 078 216
+		0d80 - 0d8f	e7 c3 91 3a 74 e9 d3 b6   39 f0 e3 4e 9d 3a 76 c7	231 195 145 058 116 233 211 182 057 240 227 078 157 058 118 199
+		0d90 - 0d9f	3e 1c 89 d3 a7 4e 9d b1   cf 87 22 74 e9 d3 a1 6c	062 028 137 211 167 078 157 177 207 135 034 116 233 211 161 108
+		0da0 - 0daf	73 e1 c6 9d 3a 74 2d 8e   7c 38 d3 a7 4e 9d b1 cf	115 225 198 157 058 116 045 142 124 056 211 167 078 157 177 207
+		0db0 - 0dbf	87 1a 74 e9 d3 b6 39 f0   e3 4e 9d 3a 76 c7 3e 1c	135 026 116 233 211 182 057 240 227 078 157 058 118 199 062 028
+		0dc0 - 0dcf	69 d3 a7 4e d8 e7 c3 8d   3a 74 e8 5b 1c f8 71 a7	105 211 167 078 216 231 195 141 058 116 232 091 028 248 113 167
+		0dd0 - 0ddf	4e 9d 0b 63 9f 0e 34 e9   d3 a1 6c 73 e1 c6 9d 3a	078 157 011 099 159 014 052 233 211 161 108 115 225 198 157 058
+		0de0 - 0def	74 2d 8e 7c 38 93 a7 42   d8 e7 c3 8d 3a 74 29 db	116 045 142 124 056 147 167 066 216 231 195 141 058 116 041 219
+		0df0 - 0dff	1c f8 71 a7 4e 85 3b 63   9f 0e 34 e9 d0 a7 6c 73	028 248 113 167 078 133 059 099 159 014 052 233 208 167 108 115
+		0e00 - 0e0f	e1 c6 9d 3a 14 ed 8e 7c   39 13 a7 4e 9d 0b 63 9f	225 198 157 058 020 237 142 124 057 019 167 078 157 011 099 159
+		0e10 - 0e1f	0e 34 e9 d3 a7 6c 73 e1   c6 9d 3a 74 2d 8e 7c 38	014 052 233 211 167 108 115 225 198 157 058 116 045 142 124 056
+		0e20 - 0e2f	d3 a7 42 9d b1 cf 87 12   74 e9 db 1c f8 71 27 4e	211 167 066 157 177 207 135 018 116 233 219 028 248 113 039 078
+		0e30 - 0e3f	85 b1 cf 87 12 74 29 db   1c f8 72 27 4e 9d 3a 76	133 177 207 135 018 116 041 219 028 248 114 039 078 157 058 118
+		0e40 - 0e4f	c7 3e 1c 89 d3 a7 4e 85   b1 cf 87 1a 74 e9 d0 b6	199 062 028 137 211 167 078 133 177 207 135 026 116 233 208 182
+		0e50 - 0e5f	39 f0 e3 4e 9d 3a 76 c7   3e 1c 69 d3 a7 4e d8 e7	057 240 227 078 157 058 118 199 062 028 105 211 167 078 216 231
+		0e60 - 0e6f	c3 8d 3a 74 e9 db 1c f8   71 a7 4e 9d 3b 63 9f 0e	195 141 058 116 233 219 028 248 113 167 078 157 059 099 159 014
+		0e70 - 0e7f	34 e9 d3 a1 6c 73 e1 c6   9d 3a 74 2d 8e 7c 38 d3	052 233 211 161 108 115 225 198 157 058 116 045 142 124 056 211
+		0e80 - 0e8f	a7 4e 85 b1 cf 87 1a 74   e9 d0 b6 39 f0 e2 4e 9d	167 078 133 177 207 135 026 116 233 208 182 057 240 226 078 157
+		0e90 - 0e9f	0b 63 9f 0e 34 e9 d0 a7   6c 73 e1 c8 9d 3a 74 e8	011 099 159 014 052 233 208 167 108 115 225 200 157 058 116 232
+		0ea0 - 0eaf	5b 1c f8 71 a7 4e 85 3b   63 9f 0e 34 e9 d0 a7 6c	091 028 248 113 167 078 133 059 099 159 014 052 233 208 167 108
+		0eb0 - 0ebf	73 e1 c6 9d 3a 14 ed 8e   7c 39 13 a7 4e 9d 3b 63	115 225 198 157 058 020 237 142 124 057 019 167 078 157 059 099
+		0ec0 - 0ecf	9f 0e 34 e9 d3 a1 6c 73   e1 c6 9d 3a 74 ed 8e 7c	159 014 052 233 211 161 108 115 225 198 157 058 116 237 142 124
+		0ed0 - 0edf	38 d3 a7 42 9d b1 cf 87   12 74 e9 db 1c f8 71 27	056 211 167 066 157 177 207 135 018 116 233 219 028 248 113 039
+		0ee0 - 0eef	4e 85 b1 cf 87 12 74 29   db 1c f8 70 a7 40 d8 e7	078 133 177 207 135 018 116 041 219 028 248 112 167 064 216 231
+		0ef0 - 0eff	c3 85 3a 16 c7 3e 18 0c   74 04 d0 84 31 08 42 10	195 133 058 022 199 062 024 012 116 004 208 132 049 008 066 016
+		0f00 - 0f0f	86 31 88 42 10 84 21 08   62 10 86 31 08 42 18 84	134 049 136 066 016 132 033 008 098 016 134 049 008 066 024 132
+		0f10 - 0f1f	31 88 42 10 86 21 08 42   10 c6 31 08 42 10 84 21	049 136 066 016 134 033 008 066 016 198 049 008 066 016 132 033
+		0f20 - 0f2f	0c 42 10 c6 21 08 42 18   84 21 08 43 18 c4 21 08	012 066 016 198 033 008 066 024 132 033 008 067 024 196 033 008
+		0f30 - 0f3f	42 10 84 21 08 42 18 84   31 88 42 10 84 31 08 42	066 016 132 033 008 066 024 132 049 136 066 016 132 049 008 066
+		0f40 - 0f4f	10 c6 31 88 42 10 84 21   88 43 10 86 21 08 42 18	016 198 049 136 066 016 132 033 136 067 016 134 033 008 066 024
+		0f50 - 0f5f	c6 31 08 42 10 84 21 08   43 10 84 04 1a 88 00 03	198 049 008 066 016 132 033 008 067 016 132 004 026 136 000 003
+		0f60 - 0f6f	01 00 00 c0 00 00 30 00   00 0c 00 02 00 40 08 80	001 000 000 192 000 000 048 000 000 012 000 002 000 064 008 128
+		0f70 - 0f7f	00 80 20 10 04 00 00 40   08 01 20 00 0c 00 00 03	000 128 032 016 004 000 000 064 008 001 032 000 012 000 000 003
+		0f80 - 0f8f	01 00 00 c0 00 00 10 00   08 02 00 45 00 00 80 00	001 000 000 192 000 000 016 000 008 002 000 069 000 000 128 000
+		0f90 - 0f9f	00 20 20 00 08 00 00 02   00 01 00 20 04 04 00 80	000 032 032 000 008 000 000 002 000 001 000 032 004 004 000 128
+		0fa0 - 0faf	01 00 00 c0 40 00 30 00   08 03 00 23 00 01 80 80	001 000 000 192 064 000 048 000 008 003 000 035 000 001 128 128
+		0fb0 - 0fbf	00 20 00 10 02 00 40 40   08 00 20 00 04 00 00 03	000 032 000 016 002 000 064 064 008 000 032 000 004 000 000 003
+		0fc0 - 0fcf	01 00 00 40 00 20 08 01   00 80 10 00 40 00 08 00	001 000 000 064 000 032 008 001 000 128 016 000 064 000 008 000
+		0fd0 - 0fdf	00 04 02 00 01 00 00 40   20 03 01 00 80 00 a0 00	000 004 002 000 001 000 000 064 032 003 001 000 128 000 160 000
+		0fe0 - 0fef	10 00 00 04 04 00 01 00   00 00 40 00 20 08 01 00	016 000 000 004 004 000 001 000 000 000 064 000 032 008 001 000
+		0ff0 - 0fff	80 10 00 30 00 18 00 00   08 02 00 02 00 00 40 08	128 016 000 048 000 024 000 000 008 002 000 002 000 000 064 008
+		1000 - 100f	01 20 00 04 00 00 01 01   00 00 80 00 20 04 00 80	001 032 000 004 000 000 001 001 000 000 128 000 032 004 000 128
+		1010 - 101f	80 10 00 30 00 18 00 00   04 02 01 00 20 04 04 00	128 016 000 048 000 024 000 000 004 002 001 000 032 004 004 000
+		1020 - 102f	80 02 80 00 40 00 00 10   10 00 04 00 00 01 00 00	128 002 128 000 064 000 000 016 016 000 004 000 000 001 000 000
+		1030 - 103f	80 20 00 02 00 40 09 00   00 20 00 00 10 08 00 02	128 032 000 002 000 064 009 000 000 032 000 000 016 008 000 002
+		1040 - 104f	00 01 00 20 04 04 00 80   01 80 00 c0 00 00 30 10	000 001 000 032 004 004 000 128 001 128 000 192 000 000 048 016
+		1050 - 105f	08 01 00 20 20 04 00 0c   00 02 00 00 01 80 80 00	008 001 000 032 032 004 000 012 000 002 000 000 001 128 128 000
+		1060 - 106f	20 00 10 06 00 48 00 01   00 00 00 c0 40 00 10 00	032 000 016 006 000 072 000 001 000 000 000 192 064 000 016 000
+		1070 - 107f	08 01 00 20 20 04 00 0c   00 06 00 00 01 80 80 40	008 001 000 032 032 004 000 012 000 006 000 000 001 128 128 064
+		1080 - 108f	10 00 01 00 20 04 60 00   40 10 00 0c 00 00 01 00	016 000 001 000 032 004 096 000 064 016 000 012 000 000 001 000
+		1090 - 109f	00 80 10 02 30 00 10 08   00 04 00 01 00 20 04 04	000 128 016 002 048 000 016 008 000 004 000 001 000 032 004 004
+		10a0 - 10af	00 80 02 00 00 40 00 00   20 10 00 04 00 02 00 80	000 128 002 000 000 064 000 000 032 016 000 004 000 002 000 128
+		10b0 - 10bf	10 08 01 00 03 00 01 80   80 00 40 00 10 02 00 40	016 008 001 000 003 000 001 128 128 000 064 000 016 002 000 064
+		10c0 - 10cf	40 08 00 10 00 10 04 02   00 40 08 08 01 00 03 00	064 008 000 016 000 016 004 002 000 064 008 008 001 000 003 000
+		10d0 - 10df	01 00 80 00 60 00 10 02   00 40 40 08 00 20 00 0c	001 000 128 000 096 000 016 002 000 064 064 008 000 032 000 012
+		10e0 - 10ef	00 00 03 01 00 00 c0 00   00 10 00 08 01 00 23 00	000 000 003 001 000 000 192 000 000 016 000 008 001 000 035 000
+		10f0 - 10ff	01 80 80 00 60 00 10 02   00 40 40 08 00 10 00 10	001 128 128 000 096 000 016 002 000 064 064 008 000 016 000 016
+		1100 - 110f	04 02 00 80 10 08 01 00   04 00 01 80 80 00 20 00	004 002 000 128 016 008 001 000 004 000 001 128 128 000 032 000
+		1110 - 111f	00 08 00 04 01 00 00 10   02 00 46 00 03 00 00 00	000 008 000 004 001 000 000 016 002 000 070 000 003 000 000 000
+		1120 - 112f	80 40 20 08 01 00 80 10   00 40 00 18 08 00 02 00	128 064 032 008 001 000 128 016 000 064 000 024 008 000 002 000
+		1130 - 113f	00 00 80 00 40 10 02 01   00 20 00 60 00 30 00 00	000 000 128 000 064 016 002 001 000 032 000 096 000 048 000 000
+		1140 - 114f	08 04 02 00 80 00 08 01   00 24 00 00 80 00 00 60	008 004 002 000 128 000 008 001 000 036 000 000 128 000 000 096
+		1150 - 115f	20 00 08 00 04 01 00 00   10 02 00 46 00 03 01 00	032 000 008 000 004 001 000 000 016 002 000 070 000 003 001 000
+		1160 - 116f	00 c0 00 20 08 01 00 80   10 00 30 00 18 08 00 06	000 192 000 032 008 001 000 128 016 000 048 000 024 008 000 006
+		1170 - 117f	00 01 00 40 00 04 00 80   11 80 00 80 40 00 30 00	000 001 000 064 000 004 000 128 017 128 000 128 064 000 048 000
+		1180 - 118f	08 02 00 40 20 04 00 0c   00 04 02 00 00 80 00 40	008 002 000 064 032 004 000 012 000 004 002 000 000 128 000 064
+		1190 - 119f	10 00 01 00 20 04 60 00   20 10 00 0c 00 02 00 80	016 000 001 000 032 004 096 000 032 016 000 012 000 002 000 128
+		11a0 - 11af	00 08 01 00 23 00 01 00   80 00 20 00 10 04 00 80	000 008 001 000 035 000 001 000 128 000 032 000 016 004 000 128
+		11b0 - 11bf	40 08 00 18 00 0c 04 00   02 00 00 80 20 04 02 00	064 008 000 024 000 012 004 000 002 000 000 128 032 004 002 000
+		11c0 - 11cf	40 00 c0 00 60 20 00 10   00 04 01 00 00 10 02 00	064 000 192 000 096 032 000 016 000 004 001 000 000 016 002 000
+		11d0 - 11df	48 00 01 00 00 00 40 40   00 20 00 08 02 00 00 20	072 000 001 000 000 000 064 064 000 032 000 008 002 000 000 032
+		11e0 - 11ef	04 00 8c 00 04 02 00 01   00 00 40 10 02 01 00 20	004 000 140 000 004 002 000 001 000 000 064 016 002 001 000 032
+		11f0 - 11ff	00 80 00 10 00 00 04 04   00 02 00 00 80 20 04 02	000 128 000 016 000 000 004 004 000 002 000 000 128 032 004 002
+		1200 - 120f	00 40 00 c0 00 40 20 00   10 00 04 01 00 00 10 02	000 064 000 192 000 064 032 000 016 000 004 001 000 000 016 002
+		1210 - 121f	00 48 00 01 00 00 00 80   40 00 10 00 08 02 00 00	000 072 000 001 000 000 000 128 064 000 016 000 008 002 000 000
+		1220 - 122f	20 04 00 88 00 06 00 00   01 80 80 40 18 01 18 00	032 004 000 136 000 006 000 000 001 128 128 064 024 001 024 000
+		1230 - 123f	0c 00 00 04 01 00 01 00   00 20 08 01 08 00 06 00	012 000 000 004 001 000 001 000 000 032 008 001 008 000 006 000
+		1240 - 124f	00 01 80 80 40 28 04 18   00 0c 00 00 04 01 00 00	000 001 128 128 064 040 004 024 000 012 000 000 004 001 000 000
+		1250 - 125f	40 00 20 08 01 0c 00 06   00 00 01 80 80 40 10 02	064 000 032 008 001 012 000 006 000 000 001 128 128 064 016 002
+		1260 - 126f	01 00 20 00 80 00 30 00   00 0c 04 00 03 00 00 00	001 000 032 000 128 000 048 000 000 012 004 000 003 000 000 000
+		1270 - 127f	c0 00 20 04 00 90 00 06   02 00 00 80 00 00 20 00	192 000 032 004 000 144 000 006 002 000 000 128 000 000 032 000
+		1280 - 128f	10 02 00 40 40 08 00 20   00 0c 04 00 03 00 00 00	016 002 000 064 064 008 000 032 000 012 004 000 003 000 000 000
+		1290 - 129f	c0 00 00 10 00 08 01 00   24 00 00 80 80 00 40 00	192 000 000 016 000 008 001 000 036 000 000 128 128 000 064 000
+		12a0 - 12af	00 08 00 04 01 00 20 10   02 00 0a 00 01 01 00 00	000 008 000 004 001 000 032 016 002 000 010 000 001 001 000 000
+		12b0 - 12bf	40 00 00 10 00 00 04 00   02 00 80 00 08 01 00 25	064 000 000 016 000 000 004 000 002 000 128 000 008 001 000 037
+		12c0 - 12cf	00 00 80 80 00 20 00 00   08 00 00 02 00 01 00 40	000 000 128 128 000 032 000 000 008 000 000 002 000 001 000 064
+		12d0 - 12df	08 04 00 80 02 00 00 40   40 00 10 00 00 08 00 02	008 004 000 128 002 000 000 064 064 000 016 000 000 008 000 002
+		12e0 - 12ef	00 80 00 08 01 00 24 00   00 80 80 00 20 00 00 10	000 128 000 008 001 000 036 000 000 128 128 000 032 000 000 016
+		12f0 - 12ff	00 04 01 00 20 10 02 00   0a 00 01 01 00 00 40 00	000 004 001 000 032 016 002 000 010 000 001 001 000 000 064 000
+		1300 - 130f	00 10 00 00 04 00 02 00   40 08 08 01 00 04 00 00	000 016 000 000 004 000 002 000 064 008 008 001 000 004 000 000
+		1310 - 131f	80 80 00 40 00 00 08 00   04 01 00 00 10 02 00 46	128 128 000 064 000 000 008 000 004 001 000 000 016 002 000 070
+		1320 - 132f	00 03 01 00 01 00 00 00   40 00 08 01 00 24 00 01	000 003 001 000 001 000 000 000 064 000 008 001 000 036 000 001
+		1330 - 133f	80 80 00 60 00 00 18 00   00 02 00 01 00 40 08 80	128 128 000 096 000 000 024 000 000 002 000 001 000 064 008 128
+		1340 - 134f	00 10 10 00 08 00 00 02   00 00 80 40 06 02 01 00	000 016 016 000 008 000 000 002 000 000 128 064 006 002 001 000
+		1350 - 135f	00 c0 00 60 20 00 20 00   00 08 00 01 00 40 08 80	000 192 000 096 032 000 032 000 000 008 000 001 000 064 008 128
+		1360 - 136f	00 10 10 00 04 00 00 02   00 00 80 10 02 02 00 40	000 016 016 000 004 000 000 002 000 000 128 016 002 002 000 064
+		1370 - 137f	00 c0 00 60 20 00 08 00   00 02 00 01 00 60 04 80	000 192 000 096 032 000 008 000 000 002 000 001 000 096 004 128
+		1380 - 138f	00 10 10 00 08 00 00 01   00 00 80 10 02 02 00 40	000 016 016 000 008 000 000 001 000 000 128 016 002 002 000 064
+		1390 - 139f	00 80 00 60 20 00 18 00   04 02 80 41 80 00 c0 40	000 128 000 096 032 000 024 000 004 002 128 065 128 000 192 064
+		13a0 - 13af	00 40 00 00 04 00 02 00   80 11 00 00 60 00 00 18	000 064 000 000 004 000 002 000 128 017 000 000 096 000 000 024
+		13b0 - 13bf	00 00 06 02 00 01 80 00   40 08 01 20 00 0c 00 00	000 000 006 002 000 001 128 000 064 008 001 032 000 012 000 000
+		13c0 - 13cf	03 00 00 00 c0 40 00 10   00 08 02 00 43 00 00 80	003 000 000 000 192 064 000 016 000 008 002 000 067 000 000 128
+		13d0 - 13df	00 00 20 00 00 18 08 04   01 80 12 00 00 40 00 00	000 000 032 000 000 024 008 004 001 128 018 000 000 064 000 000
+		13e0 - 13ef	20 00 00 04 04 02 00 80   00 08 01 00 24 00 00 80	032 000 000 004 004 002 000 128 000 008 001 000 036 000 000 128
+		13f0 - 13ff	00 00 20 00 00 18 08 04   01 00 20 10 02 00 06 00	000 000 032 000 000 024 008 004 001 000 032 016 002 000 006 000
+		1400 - 140f	04 00 00 00 c0 40 00 10   00 08 01 00 24 00 00 80	004 000 000 000 192 064 000 016 000 008 001 000 036 000 000 128
+		1410 - 141f	00 00 20 00 00 18 08 04   01 00 00 10 02 00 46 00	000 000 032 000 000 024 008 004 001 000 000 016 002 000 070 000
+		1420 - 142f	02 00 00 00 80 40 20 08   01 00 80 10 00 40 00 08	002 000 000 000 128 064 032 008 001 000 128 016 000 064 000 008
+		1430 - 143f	00 00 04 00 00 00 80 80   40 10 02 01 00 20 00 60	000 000 004 000 000 000 128 128 064 016 002 001 000 032 000 096
+		1440 - 144f	00 30 00 00 10 00 00 04   01 00 80 20 04 30 00 10	000 048 000 000 016 000 000 004 001 000 128 032 004 048 000 016
+		1450 - 145f	00 00 04 02 01 00 40 00   04 00 80 12 00 00 40 00	000 000 004 002 001 000 064 000 004 000 128 018 000 000 064 000
+		1460 - 146f	00 10 00 00 08 04 02 00   80 00 08 01 00 23 00 01	000 016 000 000 008 004 002 000 128 000 008 001 000 035 000 001
+		1470 - 147f	00 00 00 60 20 10 04 00   00 40 08 01 18 00 08 00	000 000 000 096 032 016 004 000 000 064 008 001 024 000 008 000
+		1480 - 148f	00 03 01 00 80 10 02 02   00 40 00 c0 00 40 00 00	000 003 001 000 128 016 002 002 000 064 000 192 000 064 000 000
+		1490 - 149f	10 08 04 00 80 10 10 02   00 0a 00 01 00 00 00 40	016 008 004 000 128 016 016 002 000 010 000 001 000 000 000 064
+		14a0 - 14af	00 00 10 10 00 04 00 02   00 80 00 08 01 00 23 00	000 000 016 016 000 004 000 002 000 128 000 008 001 000 035 000
+		14b0 - 14bf	01 00 00 00 60 20 10 04   00 80 40 08 00 20 00 04	001 000 000 000 096 032 016 004 000 128 064 008 000 032 000 004
+		14c0 - 14cf	00 00 01 00 00 00 80 40   20 08 01 00 80 10 00 40	000 000 001 000 000 000 128 064 032 008 001 000 128 016 000 064
+		14d0 - 14df	00 18 00 00 06 00 00 01   80 80 00 20 00 10 02 00	000 024 000 000 006 000 000 001 128 128 000 032 000 016 002 000
+		14e0 - 14ef	48 00 01 00 00 00 40 00   00 30 10 08 01 00 20 20	072 000 001 000 000 000 064 000 000 048 016 008 001 000 032 032
+		14f0 - 14ff	04 00 10 00 02 00 00 01   00 00 00 20 20 10 02 00	004 000 016 000 002 000 000 001 000 000 000 032 032 016 002 000
+		1500 - 150f	40 40 08 00 18 00 0c 00   00 04 00 00 01 00 40 20	064 064 008 000 024 000 012 000 000 004 000 000 001 000 064 032
+		1510 - 151f	04 00 90 00 02 00 00 00   80 00 00 40 20 10 02 00	004 000 144 000 002 000 000 000 128 000 000 064 032 016 002 000
+		1520 - 152f	40 40 08 00 20 00 04 00   00 02 00 00 00 80 40 20	064 064 008 000 032 000 004 000 000 002 000 000 000 128 064 032
+		1530 - 153f	10 01 80 80 40 00 50 00   08 00 00 02 00 00 00 80	016 001 128 128 064 000 080 000 008 000 000 002 000 000 000 128
+		1540 - 154f	80 00 20 00 10 04 00 80   40 08 00 28 00 04 00 00	128 000 032 000 016 004 000 128 064 008 000 040 000 004 000 000
+		1550 - 155f	01 00 00 00 40 40 00 10   00 08 01 00 20 20 04 00	001 000 000 000 064 064 000 016 000 008 001 000 032 032 004 000
+		1560 - 156f	0c 00 08 00 00 01 80 00   00 20 20 10 02 00 46 00	012 000 008 000 000 001 128 000 000 032 032 016 002 000 070 000
+		1570 - 157f	03 00 00 00 40 40 20 04   00 80 80 10 00 40 00 18	003 000 000 000 064 064 032 004 000 128 128 016 000 064 000 024
+		1580 - 158f	00 00 06 00 00 01 80 00   00 20 20 10 04 00 88 00	000 000 006 000 000 001 128 000 000 032 032 016 004 000 136 000
+		1590 - 159f	01 00 00 00 c0 00 00 10   10 08 02 00 40 20 04 00	001 000 000 000 192 000 000 016 016 008 002 000 064 032 004 000
+		15a0 - 15af	0c 00 04 00 00 00 80 80   40 10 02 01 00 20 00 a0	012 000 004 000 000 000 128 128 064 016 002 001 000 032 000 160
+		15b0 - 15bf	00 10 00 00 04 00 00 01   00 00 00 40 40 20 04 00	000 016 000 000 004 000 000 001 000 000 000 064 064 032 004 000
+		15c0 - 15cf	80 80 10 00 50 00 08 00   00 02 00 00 00 80 00 00	128 128 016 000 080 000 008 000 000 002 000 000 000 128 000 000
+		15d0 - 15df	20 20 10 04 00 80 40 08   00 20 00 0c 00 00 03 00	032 032 016 004 000 128 064 008 000 032 000 012 000 000 003 000
+		15e0 - 15ef	00 00 c0 00 00 10 10 08   01 00 23 00 01 80 00 00	000 000 192 000 000 016 016 008 001 000 035 000 001 128 000 000
+		15f0 - 15ff	80 00 00 08 08 04 01 00   21 80 00 c0 00 00 10 10	128 000 000 008 008 004 001 000 033 128 000 192 000 000 016 016
+		1600 - 160f	08 02 00 40 20 04 00 04   00 02 02 01 00 60 04 20	008 002 000 064 032 004 000 004 000 002 002 001 000 096 004 032
+		1610 - 1616	00 10 10 08 05 00 80	000 016 016 008 005 000 128
+	Message Content
+		UE-MRDC-Capability
+			measAndMobParametersMRDC
+				measAndMobParametersMRDC-Common
+					independentGapConfig: supported (0)
+				measAndMobParametersMRDC-XDD-Diff
+				measAndMobParametersMRDC-FRX-Diff
+					simultaneousRxDataSSB-DiffNumerology: supported (0)
+			rf-ParametersMRDC
+				supportedBandCombinationList: 24 items
+					Item 0
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 1
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 3
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 78
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 0
+							ca-ParametersEUTRA
+								supportedBandwidthCombinationSetEUTRA-v1530: c0 [bit length 2, 6 LSB pad bits, 11.. .... decimal value 3]
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 1
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 1
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 3
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 78
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 1
+							ca-ParametersEUTRA
+								supportedBandwidthCombinationSetEUTRA-v1530: c0 [bit length 2, 6 LSB pad bits, 11.. .... decimal value 3]
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 2
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 1
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 7
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 3
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 2
+							ca-ParametersEUTRA
+								supportedBandwidthCombinationSetEUTRA-v1530: c0 [bit length 2, 6 LSB pad bits, 11.. .... decimal value 3]
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 3
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 1
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 7
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 3
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 3
+							ca-ParametersEUTRA
+								supportedBandwidthCombinationSetEUTRA-v1530: c0 [bit length 2, 6 LSB pad bits, 11.. .... decimal value 3]
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 4
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 1
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 7
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 78
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 0
+							ca-ParametersEUTRA
+								supportedBandwidthCombinationSetEUTRA-v1530: c0 [bit length 2, 6 LSB pad bits, 11.. .... decimal value 3]
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 5
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 1
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 7
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 78
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 1
+							ca-ParametersEUTRA
+								supportedBandwidthCombinationSetEUTRA-v1530: c0 [bit length 2, 6 LSB pad bits, 11.. .... decimal value 3]
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 6
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 1
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 20
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 3
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 3
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 7
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 1
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 20
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 3
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 4
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 8
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 1
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 20
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 78
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 5
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 9
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 1
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 20
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 78
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 6
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 10
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 3
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 7
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 78
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 0
+							ca-ParametersEUTRA
+								supportedBandwidthCombinationSetEUTRA-v1530: c0 [bit length 2, 6 LSB pad bits, 11.. .... decimal value 3]
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 11
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 3
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 7
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 78
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 1
+							ca-ParametersEUTRA
+								supportedBandwidthCombinationSetEUTRA-v1530: c0 [bit length 2, 6 LSB pad bits, 11.. .... decimal value 3]
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 12
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 3
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 20
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 7
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 4
+							ca-ParametersEUTRA
+								supportedBandwidthCombinationSetEUTRA-v1530: c0 [bit length 2, 6 LSB pad bits, 11.. .... decimal value 3]
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 13
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 3
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 20
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 78
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 5
+							ca-ParametersEUTRA
+								supportedBandwidthCombinationSetEUTRA-v1530: c0 [bit length 2, 6 LSB pad bits, 11.. .... decimal value 3]
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 14
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 3
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 20
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 78
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 6
+							ca-ParametersEUTRA
+								supportedBandwidthCombinationSetEUTRA-v1530: c0 [bit length 2, 6 LSB pad bits, 11.. .... decimal value 3]
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 15
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 3
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 38
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 78
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 7
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 16
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 3
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 38
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 78
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 1
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 17
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 7
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 20
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 3
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 3
+							ca-ParametersEUTRA
+								supportedBandwidthCombinationSetEUTRA-v1530: e0 [bit length 3, 5 LSB pad bits, 111. .... decimal value 7]
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 18
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 7
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 20
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 3
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 4
+							ca-ParametersEUTRA
+								supportedBandwidthCombinationSetEUTRA-v1530: e0 [bit length 3, 5 LSB pad bits, 111. .... decimal value 7]
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 19
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 7
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 20
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 78
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 5
+							ca-ParametersEUTRA
+								supportedBandwidthCombinationSetEUTRA-v1530: e0 [bit length 3, 5 LSB pad bits, 111. .... decimal value 7]
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 20
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 7
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 20
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 78
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 6
+							ca-ParametersEUTRA
+								supportedBandwidthCombinationSetEUTRA-v1530: e0 [bit length 3, 5 LSB pad bits, 111. .... decimal value 7]
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 21
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 20
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 38
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 78
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 7
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 22
+						BandCombination
+							bandList: 3 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 20
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 1
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 38
+											ca-BandwidthClassDL-EUTRA: a (0)
+								Item 2
+									BandParameters: nr (1)
+										nr
+											bandNR: 78
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 8
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+					Item 23
+						BandCombination
+							bandList: 2 items
+								Item 0
+									BandParameters: eutra (0)
+										eutra
+											bandEUTRA: 38
+											ca-BandwidthClassDL-EUTRA: a (0)
+											ca-BandwidthClassUL-EUTRA: a (0)
+								Item 1
+									BandParameters: nr (1)
+										nr
+											bandNR: 3
+											ca-BandwidthClassDL-NR: a (0)
+											ca-BandwidthClassUL-NR: a (0)
+							featureSetCombination: 9
+							mrdc-Parameters
+								dynamicPowerSharingENDC: supported (0)
+								simultaneousRxTxInterBandENDC: supported (0)
+								asyncIntraBandENDC: supported (0)
+				appliedFreqBandListFilter: 8 items
+					Item 0
+						FreqBandInformation: bandInformationEUTRA (0)
+							bandInformationEUTRA
+								bandEUTRA: 1
+					Item 1
+						FreqBandInformation: bandInformationEUTRA (0)
+							bandInformationEUTRA
+								bandEUTRA: 3
+					Item 2
+						FreqBandInformation: bandInformationEUTRA (0)
+							bandInformationEUTRA
+								bandEUTRA: 7
+					Item 3
+						FreqBandInformation: bandInformationEUTRA (0)
+							bandInformationEUTRA
+								bandEUTRA: 20
+					Item 4
+						FreqBandInformation: bandInformationEUTRA (0)
+							bandInformationEUTRA
+								bandEUTRA: 38
+					Item 5
+						FreqBandInformation: bandInformationNR (1)
+							bandInformationNR
+								bandNR: 3
+					Item 6
+						FreqBandInformation: bandInformationNR (1)
+							bandInformationNR
+								bandNR: 7
+					Item 7
+						FreqBandInformation: bandInformationNR (1)
+							bandInformationNR
+								bandNR: 78
+				supportedBandCombinationList-v1540: 24 items
+					Item 0
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 1
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 2
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 3
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 4
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 5
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 6
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 7
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 8
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 9
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 10
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 11
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 12
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 13
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 14
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 15
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 16
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 17
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 18
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 19
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 20
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 21
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 22
+						BandCombination-v1540
+							bandList-v1540: 3 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+								Item 2
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+					Item 23
+						BandCombination-v1540
+							bandList-v1540: 2 items
+								Item 0
+									BandParameters-v1540
+								Item 1
+									BandParameters-v1540
+										srs-TxSwitch
+											supportedSRS-TxPortSwitch: notSupported (7)
+							ca-ParametersNR-v1540
+								csi-RS-IM-ReceptionForFeedbackPerBandComb
+									maxNumberSimultaneousNZP-CSI-RS-ActBWP-AllCC: 8
+									totalNumberPortsSimultaneousNZP-CSI-RS-ActBWP-AllCC: 64
+								simultaneousCSI-ReportsAllCC: 8
+				supportedBandCombinationList-v1560: 24 items
+					Item 0
+						BandCombination-v1560
+					Item 1
+						BandCombination-v1560
+					Item 2
+						BandCombination-v1560
+					Item 3
+						BandCombination-v1560
+					Item 4
+						BandCombination-v1560
+					Item 5
+						BandCombination-v1560
+					Item 6
+						BandCombination-v1560
+					Item 7
+						BandCombination-v1560
+					Item 8
+						BandCombination-v1560
+					Item 9
+						BandCombination-v1560
+					Item 10
+						BandCombination-v1560
+					Item 11
+						BandCombination-v1560
+					Item 12
+						BandCombination-v1560
+					Item 13
+						BandCombination-v1560
+					Item 14
+						BandCombination-v1560
+					Item 15
+						BandCombination-v1560
+					Item 16
+						BandCombination-v1560
+					Item 17
+						BandCombination-v1560
+					Item 18
+						BandCombination-v1560
+					Item 19
+						BandCombination-v1560
+					Item 20
+						BandCombination-v1560
+					Item 21
+						BandCombination-v1560
+					Item 22
+						BandCombination-v1560
+					Item 23
+						BandCombination-v1560
+				supportedBandCombinationList-v1570: 24 items
+					Item 0
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 1
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 2
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 3
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 4
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 5
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 6
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 7
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 8
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 9
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 10
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 11
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 12
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 13
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 14
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 15
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 16
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 17
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 18
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 19
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 20
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 21
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 22
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+					Item 23
+						BandCombination-v1570
+							ca-ParametersEUTRA-v1570
+				supportedBandCombinationList-v1580: 24 items
+					Item 0
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 1
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 2
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 3
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 4
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 5
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 6
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 7
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 8
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 9
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 10
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 11
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 12
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 13
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 14
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 15
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 16
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 17
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 18
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 19
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 20
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 21
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 22
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+					Item 23
+						BandCombination-v1580
+							mrdc-Parameters-v1580
+				supportedBandCombinationList-v1590: 24 items
+					Item 0
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 1
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 2
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 3
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 4
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 5
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 6
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 7
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 8
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 9
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 10
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 11
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 12
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 13
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 14
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 15
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 16
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 17
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 18
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 19
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 20
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 21
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 22
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+					Item 23
+						BandCombination-v1590
+							mrdc-Parameters-v1590
+			generalParametersMRDC
+				splitDRB-withUL-Both-MCG-SCG: supported (0)
+				srb3: supported (0)
+			featureSetCombinations: 10 items
+				Item 0
+					FeatureSetCombination: 3 items
+						Item 0
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: eutra (0)
+										eutra
+											downlinkSetEUTRA: 1
+											uplinkSetEUTRA: 0
+						Item 1
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: eutra (0)
+										eutra
+											downlinkSetEUTRA: 1
+											uplinkSetEUTRA: 2
+						Item 2
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: nr (1)
+										nr
+											downlinkSetNR: 1
+											uplinkSetNR: 1
+				Item 1
+					FeatureSetCombination: 3 items
+						Item 0
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: eutra (0)
+										eutra
+											downlinkSetEUTRA: 1
+											uplinkSetEUTRA: 2
+						Item 1
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: eutra (0)
+										eutra
+											downlinkSetEUTRA: 1
+											uplinkSetEUTRA: 0
+						Item 2
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: nr (1)
+										nr
+											downlinkSetNR: 1
+											uplinkSetNR: 1
+				Item 2
+					FeatureSetCombination: 3 items
+						Item 0
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: eutra (0)
+										eutra
+											downlinkSetEUTRA: 2
+											uplinkSetEUTRA: 0
+						Item 1
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: eutra (0)
+										eutra
+											downlinkSetEUTRA: 2
+											uplinkSetEUTRA: 2
+						Item 2
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: nr (1)
+										nr
+											downlinkSetNR: 2
+											uplinkSetNR: 2
+				Item 3
+					FeatureSetCombination: 3 items
+						Item 0
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: eutra (0)
+										eutra
+											downlinkSetEUTRA: 2
+											uplinkSetEUTRA: 2
+						Item 1
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: eutra (0)
+										eutra
+											downlinkSetEUTRA: 2
+											uplinkSetEUTRA: 0
+						Item 2
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: nr (1)
+										nr
+											downlinkSetNR: 2
+											uplinkSetNR: 2
+				Item 4
+					FeatureSetCombination: 3 items
+						Item 0
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: eutra (0)
+										eutra
+											downlinkSetEUTRA: 1
+											uplinkSetEUTRA: 0
+						Item 1
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: eutra (0)
+										eutra
+											downlinkSetEUTRA: 2
+											uplinkSetEUTRA: 2
+						Item 2
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: nr (1)
+										nr
+											downlinkSetNR: 2
+											uplinkSetNR: 2
+				Item 5
+					FeatureSetCombination: 3 items
+						Item 0
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: eutra (0)
+										eutra
+											downlinkSetEUTRA: 1
+											uplinkSetEUTRA: 0
+						Item 1
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: eutra (0)
+										eutra
+											downlinkSetEUTRA: 2
+											uplinkSetEUTRA: 2
+						Item 2
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: nr (1)
+										nr
+											downlinkSetNR: 1
+											uplinkSetNR: 1
+				Item 6
+					FeatureSetCombination: 3 items
+						Item 0
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: eutra (0)
+										eutra
+											downlinkSetEUTRA: 1
+											uplinkSetEUTRA: 2
+						Item 1
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: eutra (0)
+										eutra
+											downlinkSetEUTRA: 2
+											uplinkSetEUTRA: 0
+						Item 2
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: nr (1)
+										nr
+											downlinkSetNR: 1
+											uplinkSetNR: 1
+				Item 7
+					FeatureSetCombination: 3 items
+						Item 0
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: eutra (0)
+										eutra
+											downlinkSetEUTRA: 2
+											uplinkSetEUTRA: 0
+						Item 1
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: eutra (0)
+										eutra
+											downlinkSetEUTRA: 1
+											uplinkSetEUTRA: 2
+						Item 2
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: nr (1)
+										nr
+											downlinkSetNR: 1
+											uplinkSetNR: 1
+				Item 8
+					FeatureSetCombination: 3 items
+						Item 0
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: eutra (0)
+										eutra
+											downlinkSetEUTRA: 2
+											uplinkSetEUTRA: 2
+						Item 1
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: eutra (0)
+										eutra
+											downlinkSetEUTRA: 1
+											uplinkSetEUTRA: 0
+						Item 2
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: nr (1)
+										nr
+											downlinkSetNR: 1
+											uplinkSetNR: 1
+				Item 9
+					FeatureSetCombination: 2 items
+						Item 0
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: eutra (0)
+										eutra
+											downlinkSetEUTRA: 2
+											uplinkSetEUTRA: 2
+						Item 1
+							FeatureSetsPerBand: 1 item
+								Item 0
+									FeatureSet: nr (1)
+										nr
+											downlinkSetNR: 3
+											uplinkSetNR: 2
+
