@@ -65,34 +65,12 @@ object Import0xB826 : ImportCapabilities {
                 echoSafe("Log file size: $logSize bytes")
             }
 
-            val version = stream.readUShortLE()
-            capabilities.setMetadata("version", version)
-            if (debug) {
-                echoSafe("Version $version\n")
-            }
+            val header = readHeader(stream, logSize, capabilities)
 
-            stream.skipBytes(2)
+            listCombo = mutableListWithCapacity(header.numCombos)
 
-            val numCombos = getNumCombos(stream, version, capabilities)
-            if (debug) {
-                echoSafe("Num Combos $numCombos\n")
-            }
-            // Every combo needs more than one byte
-            requireValidHeader(numCombos <= logSize)
-            capabilities.setMetadata("numCombos", numCombos)
-
-            val source: String? = getSource(version, stream)
-            source?.let {
-                capabilities.setMetadata("source", it)
-                if (debug) {
-                    echoSafe("source $it\n")
-                }
-            }
-
-            listCombo = mutableListWithCapacity(numCombos)
-
-            for (i in 1..numCombos) {
-                val combo = parseCombo(stream, version, source)
+            for (i in 1..header.numCombos) {
+                val combo = parseCombo(stream, header.version, header.source)
                 listCombo.add(combo)
             }
         } catch (_: IOException) {
@@ -115,6 +93,43 @@ object Import0xB826 : ImportCapabilities {
         capabilities.nrDcCombos = listCombo.filterIsInstance<ComboNrDc>()
         capabilities.nrCombos = listCombo.filterIsInstance<ComboNr>()
         return capabilities
+    }
+
+    /** [source] is null if the version doesn't have it */
+    private class Header(val version: Int, val numCombos: Int, val source: String?)
+
+    /**
+     * Read the fields before the combos and set them as metadata in [capabilities].
+     *
+     * The fields are random if the log is encrypted or not a 0xB826, so it fails if they aren't
+     * consistent instead of returning garbage.
+     */
+    private fun readHeader(stream: InputStream, logSize: Int, capabilities: Capabilities): Header {
+        val version = stream.readUShortLE()
+        capabilities.setMetadata("version", version)
+        if (debug) {
+            echoSafe("Version $version\n")
+        }
+
+        stream.skipBytes(2)
+
+        val numCombos = getNumCombos(stream, version, capabilities)
+        if (debug) {
+            echoSafe("Num Combos $numCombos\n")
+        }
+        // Every combo needs more than one byte
+        requireValidHeader(numCombos <= logSize)
+        capabilities.setMetadata("numCombos", numCombos)
+
+        val source = getSource(version, stream)
+        source?.let {
+            capabilities.setMetadata("source", it)
+            if (debug) {
+                echoSafe("source $it\n")
+            }
+        }
+
+        return Header(version, numCombos, source)
     }
 
     /**
