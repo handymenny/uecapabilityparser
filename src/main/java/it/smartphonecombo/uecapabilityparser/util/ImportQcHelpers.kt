@@ -9,6 +9,7 @@ import it.smartphonecombo.uecapabilityparser.extension.toInputSource
 import it.smartphonecombo.uecapabilityparser.importer.Import0xB0CDBin
 import it.smartphonecombo.uecapabilityparser.importer.Import0xB826
 import it.smartphonecombo.uecapabilityparser.io.IOUtils.echoSafe
+import it.smartphonecombo.uecapabilityparser.io.InputSource
 import it.smartphonecombo.uecapabilityparser.model.ByteArrayDeepEquals
 import it.smartphonecombo.uecapabilityparser.model.Capabilities
 import java.io.InputStream
@@ -71,6 +72,33 @@ object ImportQcHelpers {
             input.split(regexEmptyOrCommentedLine)
         }
     }
+
+    /**
+     * Split the 0xB826 hexdumps in [input] by the source of their combos: the first item has the RF
+     * ones and the second item has the PM ones. The hexdumps without a known source or with an
+     * invalid header are kept with RF.
+     *
+     * It returns only [input] if there is nothing to split.
+     */
+    fun split0xB826(input: InputSource): List<InputSource> {
+        val hexdumps = splitHex(input.readText()).filterNot(String::isBlank)
+        val (pm, rf) = hexdumps.map { it.preformatHex() }.partition(::isPm0xB826)
+        if (pm.isEmpty() || rf.isEmpty()) return listOf(input)
+
+        return listOf(rf, pm).map { it.joinToString("\n\n").toInputSource() }
+    }
+
+    private fun isPm0xB826(hexdump: String): Boolean =
+        try {
+            Import0xB826.getSource(getQcDiagContent(hexdump.decodeHex())) == "PM"
+        } catch (_: IllegalArgumentException) {
+            // not a hexdump
+            false
+        }
+
+    /** Fail if the fields of a packet aren't consistent */
+    fun requireValidHeader(valid: Boolean) =
+        require(valid) { "the log may be invalid or encrypted" }
 
     fun parseMultiple0xB826(input: String): Capabilities {
         return parseMultipleQcDiag(input, false)

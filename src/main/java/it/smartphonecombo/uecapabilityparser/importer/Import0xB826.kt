@@ -27,6 +27,7 @@ import it.smartphonecombo.uecapabilityparser.model.component.IComponent
 import it.smartphonecombo.uecapabilityparser.model.modulation.ModulationOrder
 import it.smartphonecombo.uecapabilityparser.model.modulation.toModulation
 import it.smartphonecombo.uecapabilityparser.util.ImportQcHelpers
+import it.smartphonecombo.uecapabilityparser.util.ImportQcHelpers.requireValidHeader
 import it.smartphonecombo.uecapabilityparser.util.UplinkTxSwitchHelper
 import java.io.BufferedInputStream
 import java.io.IOException
@@ -65,34 +66,19 @@ object Import0xB826 : ImportCapabilities {
                 echoSafe("Log file size: $logSize bytes")
             }
 
-            val version = stream.readUShortLE()
-            capabilities.setMetadata("version", version)
+            val header = readHeader(stream, logSize, capabilities)
             if (debug) {
-                echoSafe("Version $version\n")
+                echoSafe("Version ${header.version}\n")
+                header.totalCombos?.let { echoSafe("Total Numb Combos $it\n") }
+                header.index?.let { echoSafe("Index $it\n") }
+                echoSafe("Num Combos ${header.numCombos}\n")
+                header.source?.let { echoSafe("source $it\n") }
             }
 
-            stream.skipBytes(2)
+            listCombo = mutableListWithCapacity(header.numCombos)
 
-            val numCombos = getNumCombos(stream, version, capabilities)
-            if (debug) {
-                echoSafe("Num Combos $numCombos\n")
-            }
-            // Every combo needs more than one byte
-            requireValidHeader(numCombos <= logSize)
-            capabilities.setMetadata("numCombos", numCombos)
-
-            val source: String? = getSource(version, stream)
-            source?.let {
-                capabilities.setMetadata("source", it)
-                if (debug) {
-                    echoSafe("source $it\n")
-                }
-            }
-
-            listCombo = mutableListWithCapacity(numCombos)
-
-            for (i in 1..numCombos) {
-                val combo = parseCombo(stream, version, source)
+            for (i in 1..header.numCombos) {
+                val combo = parseCombo(stream, header.version, header.source)
                 listCombo.add(combo)
             }
         } catch (_: IOException) {
@@ -117,55 +103,65 @@ object Import0xB826 : ImportCapabilities {
         return capabilities
     }
 
-    /**
-     * Returns the source of the combos list.
-     *
-     * It can be "RF", "PM", "RF_ENDC", "RF_NRCA" or "RF_NRDC".
-     *
-     * Supported for 0xB826 v4 and above.
-     */
-    private fun getSource(version: Int, stream: InputStream): String? {
-        if (version <= 3) {
-            return null
-        }
-
-        // Parse source field
-        val sourceIndex = stream.readUByte()
-        // The known indexes are up to 5, leave some room for the unknown ones
-        requireValidHeader(sourceIndex < 16)
-        return getSourceFromIndex(sourceIndex)
-    }
+    /** [totalCombos], [index] and [source] are null if the version doesn't have them */
+    private class Header(
+        val version: Int,
+        val totalCombos: Int?,
+        val index: Int?,
+        val numCombos: Int,
+        val source: String?,
+    )
 
     /**
-     * Return the num of combos in this log. Also set index and totalCombos in [capabilities] if
-     * available.
+     * Read the fields before the combos and set them as metadata in [capabilities].
+     *
+     * The fields are random if the log is encrypted or not a 0xB826, so it fails if they aren't
+     * consistent instead of returning garbage.
      */
-    private fun getNumCombos(stream: InputStream, version: Int, capabilities: Capabilities): Int {
-        // Version < 3 only has the num of combos of this log
-        // version > 3 also have the total combos of the series and the index of this specific log
-        if (version <= 3) {
-            return stream.readUShortLE()
-        }
+    private fun readHeader(stream: InputStream, logSize: Int, capabilities: Capabilities): Header {
+        val version = stream.readUShortLE()
+        capabilities.setMetadata("version", version)
+        stream.skipBytes(2)
 
-        val totalCombos = stream.readUShortLE()
-        capabilities.setMetadata("totalCombos", totalCombos)
-        val index = stream.readUShortLE()
-        capabilities.setMetadata("index", index)
-        if (debug) {
-            echoSafe("Total Numb Combos $totalCombos\n")
-            echoSafe("Index $index\n")
-        }
+        // Version <= 3 only has the num of combos of this log, version > 3 also has the total
+        // combos of the series, the index of this specific log and the source
+        val hasSeries = version > 3
+        val totalCombos = if (hasSeries) stream.readUShortLE() else null
+        totalCombos?.let { capabilities.setMetadata("totalCombos", it) }
+        val index = if (hasSeries) stream.readUShortLE() else null
+        index?.let { capabilities.setMetadata("index", it) }
+
         val numCombos = stream.readUShortLE()
-        requireValidHeader(index + numCombos <= totalCombos)
-        return numCombos
+        if (totalCombos != null && index != null) {
+            requireValidHeader(index + numCombos <= totalCombos)
+        }
+        // Every combo needs more than one byte
+        requireValidHeader(numCombos <= logSize)
+        capabilities.setMetadata("numCombos", numCombos)
+
+        val sourceIndex = if (hasSeries) stream.readUByte() else null
+        // The known indexes are up to 5, leave some room for the unknown ones
+        requireValidHeader(sourceIndex == null || sourceIndex < 16)
+        val source = sourceIndex?.let(::getSourceFromIndex)
+        source?.let { capabilities.setMetadata("source", it) }
+
+        return Header(version, totalCombos, index, numCombos, source)
     }
 
     /**
-     * The fields of the header are random if the log is encrypted or not a 0xB826, so fail if they
-     * aren't consistent instead of returning garbage combos.
+     * Return the source of the combos in [content], a 0xB826 without the Qualcomm diag header.
+     *
+     * It can be "RF", "PM", "RF_ENDC", "RF_NRCA" or "RF_NRDC". It's null if the version doesn't
+     * have a source or if the header isn't valid.
      */
-    private fun requireValidHeader(valid: Boolean) =
-        require(valid) { "the log may be invalid or encrypted" }
+    fun getSource(content: ByteArray): String? =
+        try {
+            readHeader(content.inputStream(), content.size, Capabilities()).source
+        } catch (_: IOException) {
+            null
+        } catch (_: IllegalArgumentException) {
+            null
+        }
 
     /** Parses a combo */
     private fun parseCombo(stream: InputStream, version: Int, source: String?): ICombo {

@@ -13,6 +13,7 @@ import it.smartphonecombo.uecapabilityparser.io.IOUtils
 import it.smartphonecombo.uecapabilityparser.io.InputSource
 import it.smartphonecombo.uecapabilityparser.io.NullInputSource
 import it.smartphonecombo.uecapabilityparser.io.SequenceInputSource
+import it.smartphonecombo.uecapabilityparser.model.Capabilities
 import it.smartphonecombo.uecapabilityparser.model.LogType
 import it.smartphonecombo.uecapabilityparser.model.MultiCapabilities
 import it.smartphonecombo.uecapabilityparser.model.Rat
@@ -96,6 +97,14 @@ class MultiParsing(
             }
 
             try {
+                if (type == LogType.QNR) {
+                    val lists = parseRfAndPm(inputSource, description)
+                    if (lists.isNotEmpty()) {
+                        parsedCapabilities += lists
+                        continue
+                    }
+                }
+
                 parsedCapabilities.add(
                     Parsing(
                         inputSource,
@@ -116,6 +125,40 @@ class MultiParsing(
         parsedCapabilities.addAll(subMultiParsingList.flatMap { it.parsingList })
         return parsedCapabilities
     }
+
+    /**
+     * Parse the RF and PM lists of a 0xB826 log as separate capabilities.
+     *
+     * It returns an empty list unless both lists are readable and have combos, so that a damaged
+     * log can be parsed as a whole and nothing is lost.
+     */
+    private fun parseRfAndPm(input: InputSource, description: String): List<Parsing> {
+        val lists = ImportQcHelpers.split0xB826(input)
+        if (lists.size < 2) return emptyList()
+
+        val prefix = if (description.isEmpty()) "" else "$description - "
+        return try {
+            lists
+                .zip(listOf("RF", "PM")) { list, source ->
+                    Parsing(
+                        list,
+                        null,
+                        null,
+                        type = LogType.QNR,
+                        description = prefix + source,
+                        jsonFormat = jsonFormat,
+                    )
+                }
+                .takeIf { parsings -> parsings.all { it.capabilities.hasNrCombos() } }
+                .orEmpty()
+        } catch (ex: Exception) {
+            System.err.println("Warning: RF and PM combos can't be split: $ex")
+            emptyList()
+        }
+    }
+
+    private fun Capabilities.hasNrCombos() =
+        enDcCombos.isNotEmpty() || nrCombos.isNotEmpty() || nrDcCombos.isNotEmpty()
 
     fun store(libraryIndex: LibraryIndex, path: String, compression: Boolean): MultiIndexLine {
         val multiDir = "$path/multi"
