@@ -9,6 +9,7 @@ import it.smartphonecombo.uecapabilityparser.extension.toInputSource
 import it.smartphonecombo.uecapabilityparser.importer.Import0xB0CDBin
 import it.smartphonecombo.uecapabilityparser.importer.Import0xB826
 import it.smartphonecombo.uecapabilityparser.io.IOUtils.echoSafe
+import it.smartphonecombo.uecapabilityparser.model.ByteArrayDeepEquals
 import it.smartphonecombo.uecapabilityparser.model.Capabilities
 import java.io.InputStream
 
@@ -78,12 +79,17 @@ object ImportQcHelpers {
         val inputArray = splitHex(input)
         val list = mutableListWithCapacity<Capabilities>(inputArray.size)
         val importer = if (lte) Import0xB0CDBin else Import0xB826
+        // Content of the packets already found, ByteArrayDeepEquals compares all the bytes
+        val foundPackets = hashSetOf<ByteArrayDeepEquals>()
         var error: Exception? = null
         for (it in inputArray) {
             if (it.isBlank()) continue
             try {
-                val inputStream = it.preformatHex().decodeHex().toInputSource()
-                list.add(importer.parse(inputStream))
+                val bytes = it.preformatHex().decodeHex()
+                // The same packet can be logged more than once, parse only the first one:
+                // add() returns false if the same content is already in the set
+                if (!foundPackets.add(getQcDiagContent(bytes))) continue
+                list.add(importer.parse(bytes.toInputSource()))
             } catch (err: Exception) {
                 System.err.println("Warning: skipped invalid hexdump: $err")
                 error = err
@@ -122,6 +128,17 @@ object ImportQcHelpers {
         }
 
         return capabilities
+    }
+
+    /**
+     * Return the content of a Qualcomm diag packet, without the optional header because its
+     * timestamp changes when the same packet is logged again.
+     */
+    private fun getQcDiagContent(bytes: ByteArray): ByteArrayDeepEquals {
+        val stream = bytes.inputStream()
+        // Skip the header
+        getQcDiagLogSize(stream, bytes.size, Capabilities())
+        return ByteArrayDeepEquals(stream.readBytes())
     }
 
     /**
