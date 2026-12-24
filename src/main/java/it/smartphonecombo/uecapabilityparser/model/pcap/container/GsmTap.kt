@@ -31,7 +31,7 @@ data class GsmTapV2Container(private val pkt: GsmTapPacket) : PduContainer(pkt) 
 }
 
 data class GsmTapV3Container(private val pkt: GsmTapV3Packet) : PduContainer(pkt) {
-    override fun getArfcn() = 0 // not available yet
+    override fun getArfcn() = pkt.arfcn // -1 if not available
 
     override fun getIp() = (pkt.parentPacket?.parentPacket as? IPPacket)?.destinationIP
 
