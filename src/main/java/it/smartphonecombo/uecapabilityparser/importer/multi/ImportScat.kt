@@ -44,8 +44,19 @@ object ImportScat : ImportMultiCapabilities {
 
             tempPcapFile = File.createTempFile("PCAP-", ".pcap")
 
+            // only RRC packets are parsed, skip IP and NAS ones
             val args =
-                mutableListOf("scat", "-t", scatVendor, "-d", logFilePath, "-F", tempPcapFile.path)
+                mutableListOf(
+                    "scat",
+                    "-t",
+                    scatVendor,
+                    "-d",
+                    logFilePath,
+                    "-F",
+                    tempPcapFile.path,
+                    "-L",
+                    "rrc",
+                )
 
             if (type != LogType.SDM) {
                 args.add("-C")
