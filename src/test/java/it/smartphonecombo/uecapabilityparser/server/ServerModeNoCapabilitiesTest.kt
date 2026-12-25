@@ -38,6 +38,35 @@ internal class ServerModeNoCapabilitiesTest {
     @Test fun invalidNsgJson() = assertRejected("NSG", "{".toByteArray())
 
     @Test
+    fun unrelatedText() {
+        for (type in
+            listOf("W", "N", "O", "QC", "T", "A", "C", "CNR", "Q", "QLTE", "M", "MNR", "RF")) {
+            assertRejected(type, "Lorem ipsum\n".toByteArray())
+        }
+    }
+
+    @Test
+    fun unrelatedTextWithValidInput() {
+        val unrelated = File(tempDir, "input").apply { writeText("Lorem ipsum\n") }
+        val request = buildJsonArray {
+            listOf("N", "C").forEachIndexed { index, type ->
+                addJsonObject {
+                    put("type", type)
+                    putJsonArray("inputIndexes") { add(index) }
+                }
+            }
+        }
+        val files = listOf(unrelated.path, "src/test/resources/cli/input/carrierPolicy.xml")
+
+        JavalinTest.test(JavalinApp().newServer()) { _, client ->
+            val url = client.origin + "/parse/multiPart"
+            val response = client.request(multiPartRequest(url, request, files))
+
+            Assertions.assertEquals(HttpStatus.OK.code, response.code)
+        }
+    }
+
+    @Test
     fun pcapWithoutCapabilities() =
         assertRejected("P", File("src/test/resources/pcap/input/exportedPduUtra.pcap").readBytes())
 

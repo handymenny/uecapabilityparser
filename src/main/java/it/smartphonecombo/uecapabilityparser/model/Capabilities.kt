@@ -45,6 +45,25 @@ data class Capabilities(
 
     @Required @SerialName("timestamp") var timestamp: Long = 0
 
+    /** False if the input was parsed, but nothing was found in it */
+    fun hasData(): Boolean =
+        lteCategoryDL != 0 ||
+            lteCategoryUL != 0 ||
+            listOf(
+                    lteCombos,
+                    lteBands,
+                    nrNSAbands,
+                    nrSAbands,
+                    nrBands,
+                    altTbsIndexes,
+                    enDcCombos,
+                    nrCombos,
+                    nrDcCombos,
+                    ueCapFilters,
+                    ratCapabilities,
+                )
+                .any { it.isNotEmpty() }
+
     fun addMetadata(key: String, value: Any) {
         if (key in metadata) {
             metadata[key] += ", $value"

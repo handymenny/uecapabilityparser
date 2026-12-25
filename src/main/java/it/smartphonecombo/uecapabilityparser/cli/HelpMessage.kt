@@ -42,7 +42,10 @@ object HelpMessage {
             A backup of the re-parsed data is kept in the backup folder.
             Note: --compression affects the capabilities re-parsed."""
     const val ERROR_PARSING_FAILED =
-        "Parsing failed. The input is invalid or doesn't contain valid data."
+        "Parsing failed. The input is invalid, empty, not supported or contains no capabilities.\n" +
+            "Check the log type and the file.\n" +
+            "If you think this is wrong, or you want support for this format, open an issue: " +
+            "https://github.com/handymenny/uecapabilityparser/issues/new"
     const val ERROR_TYPE_INPUT_MISMATCH = "A --type must be provided for each --input."
     const val ERROR_SUBTYPES_TYPE_MISMATCH =
         "A --sub-types must be provided for each --type H, it shouldn't be provided for other types."

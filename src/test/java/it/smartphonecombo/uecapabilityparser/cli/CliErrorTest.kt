@@ -1,7 +1,9 @@
 package it.smartphonecombo.uecapabilityparser.cli
 
 import com.github.ajalt.clikt.testing.test
+import it.smartphonecombo.uecapabilityparser.model.Capabilities
 import java.io.File
+import kotlinx.serialization.json.Json
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -38,6 +40,52 @@ internal class CliErrorTest {
         assertEquals(1, result.statusCode)
         assertTrue(HelpMessage.ERROR_PARSING_FAILED in result.stderr)
         assertFalse(output.exists())
+    }
+
+    @Test
+    fun unrelatedText() {
+        val input = File(tempDir, "input.txt").apply { writeText("Lorem ipsum\n") }
+        val output = File(tempDir, "output")
+
+        val result =
+            Cli.test(
+                "-i",
+                input.path,
+                "-t",
+                "N",
+                "-j",
+                output.path,
+                "--suppress-annoying-messages",
+            )
+
+        assertEquals(1, result.statusCode)
+        assertTrue(HelpMessage.ERROR_PARSING_FAILED in result.stderr)
+        assertFalse(output.exists())
+    }
+
+    @Test
+    fun unrelatedTextWithValidInput() {
+        val input = File(tempDir, "input.txt").apply { writeText("Lorem ipsum\n") }
+        val output = File(tempDir, "output")
+
+        val result =
+            Cli.test(
+                "-i",
+                input.path,
+                "-t",
+                "N",
+                "-i",
+                "src/test/resources/cli/input/carrierPolicy.xml",
+                "-t",
+                "C",
+                "-j",
+                output.path,
+                "--suppress-annoying-messages",
+            )
+
+        assertEquals(0, result.statusCode)
+        val capabilities = Json.decodeFromString<List<Capabilities>>(output.readText())
+        assertEquals(listOf(false, true), capabilities.map { it.hasData() })
     }
 
     @Test fun unwritableJson() = assertWriteFailed("-j")
