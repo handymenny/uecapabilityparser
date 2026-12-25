@@ -108,6 +108,13 @@ application { mainClass.set("it.smartphonecombo.uecapabilityparser.cli.Main") }
 
 kotlin { jvmToolchain(17) }
 
+kover {
+    currentProject {
+        // Instrumenting the dependencies slows down the tests and doesn't affect the report
+        instrumentation { includedClasses.add("it.smartphonecombo.uecapabilityparser.*") }
+    }
+}
+
 spotless {
     format("misc") {
         target("*.md", ".gitignore", "**/*.csv")
