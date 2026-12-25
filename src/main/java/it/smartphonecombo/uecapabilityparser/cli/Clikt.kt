@@ -186,7 +186,10 @@ object Cli : CliktCommand(name = "cli") {
         val types = typeList.map(LogType::of)
 
         return try {
-            MultiParsing(inputsSource, types, subTypesList, jsonFormat = jsonFormat).parsingList
+            val parsingList =
+                MultiParsing(inputsSource, types, subTypesList, jsonFormat = jsonFormat).parsingList
+            // one empty input doesn't discard the others
+            if (parsingList.any { it.capabilities.hasData() }) parsingList else emptyList()
         } catch (ex: Exception) {
             // not only invalid inputs, e.g. scat can be missing or time out
             ex.printStackTrace()
