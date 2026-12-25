@@ -2,30 +2,45 @@ name: pre-release
 on:
   workflow_dispatch:
   schedule:
-    - cron: '00 00 * * *' # runs daily at 00:00 UTC, so delayed runs keep the same date
+    - cron: '17 2 * * *' # runs daily at 02:17 UTC, off-peak and early enough, so delayed runs keep the same date
 jobs:
+  check:
+    name: Check new commits
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      commits: ${{ steps.log.outputs.commits }}
+    steps:
+      - name: Get new commits
+        id: log
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u -d '25 hours ago' +%FT%TZ)
+          commits=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=$GITHUB_SHA&since=$since" --jq length)
+          echo "commits=$commits" >> "$GITHUB_OUTPUT"
+
   build:
     name: Build
+    needs: check
+    if: ${{ needs.check.outputs.commits > 0 }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
     outputs:
       date: ${{ env.date }}
-      new_commits: ${{ env.NEW_COMMIT_COUNT }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0 # Required to count the commits
           submodules: true
       - name: Setup jdk17
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Get new commits
-        run: echo "NEW_COMMIT_COUNT=$(git log --oneline --since '24 hours ago' | wc -l)" >> $GITHUB_ENV
       - name: Get current date
         id: date
         run: echo "date=$(date +'%Y-%m-%d')" >> "$GITHUB_ENV"
@@ -33,12 +48,10 @@ jobs:
         run: |
           sed -i "s/\(project.version=\).*/\1nightly-$date/g" src/main/resources/application.properties
       - name: Setup gradle
-        if: ${{ env.NEW_COMMIT_COUNT > 0 }}
         uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
       - name: Build & Test
-        if: ${{ env.NEW_COMMIT_COUNT > 0 }}
         run: ./gradlew genTsTypes build
       - name: Store reports
         if: failure()
@@ -47,14 +60,12 @@ jobs:
           name: reports
           path: build/reports/
       - name: Upload dist zip
-        if: ${{ env.NEW_COMMIT_COUNT > 0 }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dist
           path: build/distributions/*.zip
           if-no-files-found: error
       - name: Upload jar for Docker
-        if: ${{ env.NEW_COMMIT_COUNT > 0 }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: docker-jar
@@ -64,7 +75,6 @@ jobs:
   pre-release:
     name: Pre Release
     needs: build
-    if: ${{ needs.build.outputs.new_commits > 0 }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
