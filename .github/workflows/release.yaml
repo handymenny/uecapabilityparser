@@ -29,6 +29,7 @@ jobs:
         uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+          cache-cleanup: never # Done by ci.init.gradle.kts
       - name: Build & Test
         run: ./gradlew genTsTypes build
       - name: Store reports
