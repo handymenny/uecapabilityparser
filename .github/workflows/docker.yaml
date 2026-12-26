@@ -36,10 +36,13 @@ jobs:
       - name: Set version Nightly
         run: |
           sed -i "s/\(project.version=\).*/\1nightly-$date/g" src/main/resources/application.properties
+      - name: Configure gradle for CI
+        run: mkdir -p ~/.gradle/init.d && cp .github/gradle/ci.init.gradle.kts ~/.gradle/init.d/
       - name: Setup gradle
         uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+          cache-cleanup: never # Done by ci.init.gradle.kts
       - name: Build jar
         run: ./gradlew shadowJar
       - name: Upload jar
