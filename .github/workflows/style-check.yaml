@@ -18,6 +18,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup jdk17
+        id: jdk
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'temurin'
@@ -29,5 +30,10 @@ jobs:
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
           cache-cleanup: never # Done by ci.init.gradle.kts
+      - name: Cache gradle configuration # setup-gradle only does it with Develocity
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .gradle/configuration-cache
+          key: configuration-cache-${{ github.workflow }}-${{ steps.jdk.outputs.version }}-${{ hashFiles('**/*.gradle.kts', '**/gradle*.properties', '.github/workflows/style-check.yaml') }}
       - name: Style Check
         run: ./gradlew spotlessCheck
