@@ -19,6 +19,8 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+      - name: Configure gradle for CI
+        run: mkdir -p ~/.gradle/init.d && cp .github/gradle/ci.init.gradle.kts ~/.gradle/init.d/
       - name: Generate and submit dependency graph
         uses: gradle/actions/dependency-submission@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         env:
