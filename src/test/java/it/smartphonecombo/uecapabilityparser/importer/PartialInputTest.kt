@@ -37,6 +37,24 @@ internal class PartialInputTest {
         Assertions.assertEquals(1, capabilities.nrCombos.size)
     }
 
+    // A line with the log item is a packet only if the rest is a hexdump
+    @Test
+    fun titleWithLogItemIsSkipped() {
+        for (title in listOf("0xB826 log", "0xB826 combos", "# 0xB826 v9")) {
+            val capabilities = ImportQcHelpers.parseMultiple0xB826("$title\n\n$mixedCombos")
+
+            Assertions.assertEquals(1, capabilities.nrCombos.size, title)
+        }
+    }
+
+    // The 0x at the beginning of a hexdump isn't a log item
+    @Test
+    fun hexdumpWith0xIsNotSplit() {
+        val capabilities = ImportQcHelpers.parseMultiple0xB826("0x$mixedCombos")
+
+        Assertions.assertEquals(1, capabilities.nrCombos.size)
+    }
+
     @Test
     fun onlyInvalidHexdumps() {
         Assertions.assertThrows(IllegalArgumentException::class.java) {

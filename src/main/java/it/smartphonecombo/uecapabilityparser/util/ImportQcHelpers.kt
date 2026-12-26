@@ -53,6 +53,16 @@ object ImportQcHelpers {
                 splitByPrefix = splitByPrefix.map { "0x9801$it" }
             }
         }
+        if (splitByPrefix.size == 1) {
+            // Try lines like "0xB0CD 2964", with a single 0x and a single space
+            val packets =
+                input.lines().map(String::trim).filter {
+                    it.lastIndexOf('x') == 1 &&
+                        it.lastIndexOf(' ') == 6 &&
+                        it.notHexLineIndex() == it.length
+                }
+            splitByPrefix = listOf("") + packets.map { it.drop(7) }
+        }
 
         return if (splitByPrefix.size > 1) {
             splitByPrefix.drop(1).map {

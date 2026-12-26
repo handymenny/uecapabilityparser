@@ -193,6 +193,36 @@ internal class CliJsonOutputTest {
     }
 
     @Test
+    fun test0xB0CDFromMixedLogItem() {
+        test(
+            "-i",
+            "$path/input/0xB0CDAnd0xB826LogItem.txt",
+            "-t",
+            "QLTE",
+            "-j",
+            "-",
+            "--json-pretty-print",
+            "--suppress-annoying-messages",
+            oracleFilename = "0xB0CDFromMixedLogItem.json",
+        )
+    }
+
+    @Test
+    fun test0xB826FromMixedLogItem() {
+        test(
+            "-i",
+            "$path/input/0xB0CDAnd0xB826LogItem.txt",
+            "-t",
+            "QNR",
+            "-j",
+            "-",
+            "--json-pretty-print",
+            "--suppress-annoying-messages",
+            oracleFilename = "0xB826FromMixedLogItem.json",
+        )
+    }
+
+    @Test
     fun test0xB826Multi0x9801() {
         test(
             "-i",
