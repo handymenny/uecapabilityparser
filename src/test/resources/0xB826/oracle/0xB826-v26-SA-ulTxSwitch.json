@@ -291,7 +291,8 @@
                     "maxBwUl": {
                         "type": "single",
                         "value": 100
-                    }
+                    },
+                    "ulTxSwitch": true
                 },
                 {
                     "band": 7,
@@ -316,7 +317,8 @@
                     "maxBwUl": {
                         "type": "single",
                         "value": 50
-                    }
+                    },
+                    "ulTxSwitch": true
                 }
             ],
             "ulTxSwitchConfigs": [
@@ -354,7 +356,8 @@
                     "maxBwUl": {
                         "type": "single",
                         "value": 100
-                    }
+                    },
+                    "ulTxSwitch": true
                 },
                 {
                     "band": 7,
@@ -379,7 +382,8 @@
                     "maxBwUl": {
                         "type": "single",
                         "value": 50
-                    }
+                    },
+                    "ulTxSwitch": true
                 }
             ],
             "ulTxSwitchConfigs": [
@@ -1641,7 +1645,8 @@
                     "maxBwUl": {
                         "type": "single",
                         "value": 100
-                    }
+                    },
+                    "ulTxSwitch": true
                 },
                 {
                     "band": 78,
@@ -1678,7 +1683,8 @@
                     "maxBwUl": {
                         "type": "single",
                         "value": 20
-                    }
+                    },
+                    "ulTxSwitch": true
                 }
             ],
             "ulTxSwitchConfigs": [
@@ -2154,7 +2160,8 @@
                     "maxBwUl": {
                         "type": "single",
                         "value": 100
-                    }
+                    },
+                    "ulTxSwitch": true
                 },
                 {
                     "band": 8,
@@ -2179,7 +2186,8 @@
                     "maxBwUl": {
                         "type": "single",
                         "value": 20
-                    }
+                    },
+                    "ulTxSwitch": true
                 }
             ],
             "ulTxSwitchConfigs": [

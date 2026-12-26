@@ -336,7 +336,8 @@
                     "maxBwUl": {
                         "type": "single",
                         "value": 100
-                    }
+                    },
+                    "ulTxSwitch": true
                 },
                 {
                     "band": 28,
@@ -361,7 +362,8 @@
                     "maxBwUl": {
                         "type": "single",
                         "value": 30
-                    }
+                    },
+                    "ulTxSwitch": true
                 }
             ],
             "ulTxSwitchConfigs": [

@@ -71,11 +71,14 @@ internal object UplinkTxSwitchHelper {
         return ComboNr(bands, combo.featureSet, combo.bcs, configs)
     }
 
-    /** Infer release and modes from the UL of [bands], when only [option] is known */
-    fun infer(option: UplinkTxSwitchOption, bands: List<ComponentNr>): List<UplinkTxSwitchConfig> {
+    /**
+     * Create a combo from [bands], with release, modes and switching bands inferred from their UL,
+     * when only [option] is known
+     */
+    fun infer(option: UplinkTxSwitchOption, bands: List<ComponentNr>): ComboNr {
         val ulBands = bands.filterNot { it.hasNoUl() }
         val totalUlBands = countUlBands(ulBands)
-        if (totalUlBands < 2) return emptyList()
+        if (totalUlBands < 2) return ComboNr(bands)
 
         val config =
             when {
@@ -84,7 +87,12 @@ internal object UplinkTxSwitchHelper {
                 // resolve() changes it to R17 if one of the bands has a class above A
                 else -> UplinkTxSwitchConfig(16, modes1T, option)
             }
-        return listOfNotNull(resolve(config, ulBands, totalUlBands))
+        val configs = listOfNotNull(resolve(config, ulBands, totalUlBands))
+
+        // With more than two UL bands the switching pair is unknown
+        val switchingBands = if (configs.isNotEmpty() && ulBands.size == 2) ulBands else emptyList()
+        val newBands = bands.map { it.copy(ulTxSwitch = it in switchingBands) }
+        return ComboNr(newBands, ulTxSwitchConfigs = configs)
     }
 
     private fun ComponentNr.hasNoUl() = classUL == BwClass.NONE
