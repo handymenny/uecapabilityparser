@@ -222,6 +222,36 @@ internal class ServerModeMultiPartParseTest {
     }
 
     @Test
+    fun b0CDFromMixedLogItem() {
+        javalinJsonTest(
+            request =
+                buildJsonArray {
+                    addJsonObject {
+                        put("type", "QLTE")
+                        putJsonArray("inputIndexes") { add(0) }
+                    }
+                },
+            files = listOf("$inputPath/0xB0CDAnd0xB826LogItem.txt"),
+            oraclePath = "$oraclePath/0xB0CDFromMixedLogItem.json",
+        )
+    }
+
+    @Test
+    fun b826FromMixedLogItem() {
+        javalinJsonTest(
+            request =
+                buildJsonArray {
+                    addJsonObject {
+                        put("type", "QNR")
+                        putJsonArray("inputIndexes") { add(0) }
+                    }
+                },
+            files = listOf("$inputPath/0xB0CDAnd0xB826LogItem.txt"),
+            oraclePath = "$oraclePath/0xB826FromMixedLogItem.json",
+        )
+    }
+
+    @Test
     fun b826Multi0x9801() {
         javalinJsonTest(
             request =
