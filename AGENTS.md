@@ -92,7 +92,7 @@ This Kotlin/JVM application provides CLI and HTTP interfaces over shared parsing
 - Name branches for pull requests descriptively after the change, for example `fix-uecapability-band-parsing`. Do not use generic names.
 - Author commits with the developer's configured git identity.
 - Do not add `Co-authored-by` trailers or AI attribution lines to commit messages.
-- Each commit message needs a subject line and a short body explaining why the change was made.
+- Each commit message needs a subject with a type prefix and a short body explaining why the change was made. Types: `feat:`, `fix:`, `perf:`, `refactor:`, `test:`, `docs:`, `ci:`, `build:`, `chore:`.
 
 ## Pull-request requirements
 
