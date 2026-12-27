@@ -234,6 +234,8 @@ class JavalinApp {
             // Reset capabilities id, timestamp and processingTime
             newCapabilities.id = id
             newCapabilities.timestamp = oldCapabilities.timestamp
+            // some metadata can't be read again from the stored inputs, e.g. the NSG device
+            oldCapabilities.metadata.forEach(newCapabilities.metadata::putIfAbsent)
             val newProcessingTime = newCapabilities.getStringMetadata("processingTime")
             oldCapabilities.getStringMetadata("processingTime")?.let {
                 newCapabilities.setMetadata("processingTime", it)
