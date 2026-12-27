@@ -609,32 +609,34 @@ object ImportCapabilityInformation : ImportCapabilities {
         val supportedBandListEutra =
             eutraCapability.rootJson.getArrayAtPath("rf-Parameters.supportedBandListEUTRA")
 
+        // The bands above 64 are 64 in the main list, their number is in this extension
+        val extendedBands =
+            eutraCapability.eutraCapabilityV9e0?.getArrayAtPath(
+                "rf-Parameters-v9e0.supportedBandListEUTRA-v9e0",
+            )
+
         val lteBands =
-            supportedBandListEutra?.mapNotNull {
-                it.getInt("bandEUTRA")?.let { band ->
-                    val duplex = DuplexBandTable.getLteDuplex(band)
-                    val defaultModUL =
-                        if (duplex == Duplex.SDL) ModulationOrder.NONE else ModulationOrder.QAM16
-                    val mimoUl = if (duplex == Duplex.SDL) 0 else 1
-                    val defaultPowerClass =
-                        if (duplex == Duplex.SDL) PowerClass.NONE else PowerClass.PC3
+            supportedBandListEutra?.mapIndexedNotNull { i, supportedBand ->
+                val baseBand = supportedBand.getInt("bandEUTRA")
+                val extendedBand = extendedBands?.getOrNull(i)?.getInt("bandEUTRA-v9e0")
+                val band = extendedBand ?: baseBand ?: return@mapIndexedNotNull null
 
-                    BandLteDetails(
-                        band,
-                        mimoDL = 2.toMimo(),
-                        mimoUL = mimoUl.toMimo(),
-                        modDL = ModulationOrder.QAM64.toModulation(),
-                        modUL = defaultModUL.toModulation(),
-                        powerClass = defaultPowerClass,
-                    )
-                }
+                val duplex = DuplexBandTable.getLteDuplex(band)
+                val defaultModUL =
+                    if (duplex == Duplex.SDL) ModulationOrder.NONE else ModulationOrder.QAM16
+                val mimoUl = if (duplex == Duplex.SDL) 0 else 1
+                val defaultPowerClass =
+                    if (duplex == Duplex.SDL) PowerClass.NONE else PowerClass.PC3
+
+                BandLteDetails(
+                    band,
+                    mimoDL = 2.toMimo(),
+                    mimoUL = mimoUl.toMimo(),
+                    modDL = ModulationOrder.QAM64.toModulation(),
+                    modUL = defaultModUL.toModulation(),
+                    powerClass = defaultPowerClass,
+                )
             } ?: return emptyList()
-
-        eutraCapability.eutraCapabilityV9e0
-            ?.getArrayAtPath("rf-Parameters-v9e0.supportedBandListEUTRA-v9e0")
-            ?.forEachIndexed { i, it ->
-                it.getInt("bandEUTRA-v9e0")?.let { band -> lteBands[i].band = band }
-            }
 
         eutraCapability.eutraCapabilityV1250
             ?.getArrayAtPath("rf-Parameters-v1250.supportedBandListEUTRA-v1250")
