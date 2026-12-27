@@ -19,4 +19,9 @@ internal class ImportMtkNrTest :
     fun parseMtkNrTraceNoCaIdx() {
         parse("mtkNrTraceNoCaIdx.txt", "mtkNrTraceNoCaIdx.json")
     }
+
+    @Test
+    fun parseMtkNrTraceSecondCarrierUl() {
+        parse("mtkNrTraceSecondCarrierUl.txt", "mtkNrTraceSecondCarrierUl.json")
+    }
 }
