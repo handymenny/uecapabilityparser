@@ -904,12 +904,13 @@ object ImportCapabilityInformation : ImportCapabilities {
                 "rf-Parameters.supportedBandCombinationList"
             }
         val bandCombinationsListv1590 =
-            nrCapability.rootJson
-                .getArrayAtPath("rf-ParametersMRDC.supportedBandCombinationList-v1590")
-                ?.iterator()
+            nrCapability.rootJson.getArrayAtPath(
+                "rf-ParametersMRDC.supportedBandCombinationList-v1590",
+            )
         val bandCombinationsList = nrCapability.rootJson.getArrayAtPath(bandCombinationsPath)
-        val list = bandCombinationsList?.mapNotNull { bandCombination ->
-            val bandList = bandCombination.getArray("bandList") ?: return@mapNotNull null
+        // The extensions have the same combos in the same order, so they must be read by index
+        val list = bandCombinationsList?.mapIndexedNotNull { index, bandCombination ->
+            val bandList = bandCombination.getArray("bandList") ?: return@mapIndexedNotNull null
             val lteBands = mutableListWithCapacity<ComponentLte>(bandList.size)
             val nrBands = mutableListWithCapacity<ComponentNr>(bandList.size)
             for (bandParameters in bandList) {
@@ -931,7 +932,7 @@ object ImportCapabilityInformation : ImportCapabilities {
                 val bcsEutra = BCS.fromBinaryString(bcsEutraString)
                 val bcsIntraEnDcString =
                     bandCombinationsListv1590
-                        ?.next()
+                        ?.getOrNull(index)
                         ?.getString("supportedBandwidthCombinationSetIntraENDC") ?: "1"
                 val bcsIntraEnDc = BCS.fromBinaryString(bcsIntraEnDcString)
                 ComboEnDc(lteBands, nrBands, featureSetCombination, bcs, bcsEutra, bcsIntraEnDc)
