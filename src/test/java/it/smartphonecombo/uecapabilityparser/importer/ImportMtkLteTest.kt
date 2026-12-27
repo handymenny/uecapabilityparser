@@ -10,6 +10,11 @@ internal class ImportMtkLteTest :
     }
 
     @Test
+    fun parsePreCaCombInfoBcs1() {
+        parse("PRE_CA_COMB_INFO_BCS1.txt", "PRE_CA_COMB_INFO_BCS1.json")
+    }
+
+    @Test
     fun parseUeCaCombInfo() {
         parse("UE_CA_COMB_INFO.txt", "UE_CA_COMB_INFO.json")
     }
