@@ -312,7 +312,10 @@ object ImportMtkNr : ImportCapabilities {
         val idx = m.groupValues[1].toInt()
         // XXX_ONE_LAYER -> 1, XXX_TWO_LAYER -> 2...
         val mimo = Int.fromLiteral(m.groupValues[2]).toMimo()
-        val feature = FeaturePerCCLte(type = direction, mimo = mimo)
+        // Only in the uplink
+        val has256Qam = m.groupValues.getOrNull(3) == "NL1_CAP_SUPPORT"
+        val qam = if (has256Qam) ModulationOrder.QAM256 else ModulationOrder.NONE
+        val feature = FeaturePerCCLte(type = direction, mimo = mimo, qam = qam)
 
         return idx to feature
     }

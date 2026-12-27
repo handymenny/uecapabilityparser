@@ -150,6 +150,24 @@ internal class ServerModeReparseTest {
         )
     }
 
+    // The device is only in the NSG file, not in the stored inputs
+    @Test
+    fun testReparseForceNsg() {
+        val oracle = "$resourcesPath/oracleForReparse/forceNsg"
+
+        test(
+            arrayOf("server", "-p", "0", "--store", "$tmpStorePath/nsg", "--reparse", "force"),
+            oracle,
+            "$tmpStorePath/nsg",
+        )
+
+        // the sizes compared above are too coarse to notice missing metadata
+        assertEquals(
+            readCapabilities(oracle).map(Capabilities::metadata),
+            readCapabilities("$tmpStorePath/nsg").map(Capabilities::metadata),
+        )
+    }
+
     // Upload stored before the RF and PM lists were split, its id is used by the existing links
     @Test
     fun reparseKeepsMerged0xB826() {

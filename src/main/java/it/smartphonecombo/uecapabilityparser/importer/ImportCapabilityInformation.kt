@@ -609,32 +609,34 @@ object ImportCapabilityInformation : ImportCapabilities {
         val supportedBandListEutra =
             eutraCapability.rootJson.getArrayAtPath("rf-Parameters.supportedBandListEUTRA")
 
+        // The bands above 64 are 64 in the main list, their number is in this extension
+        val extendedBands =
+            eutraCapability.eutraCapabilityV9e0?.getArrayAtPath(
+                "rf-Parameters-v9e0.supportedBandListEUTRA-v9e0",
+            )
+
         val lteBands =
-            supportedBandListEutra?.mapNotNull {
-                it.getInt("bandEUTRA")?.let { band ->
-                    val duplex = DuplexBandTable.getLteDuplex(band)
-                    val defaultModUL =
-                        if (duplex == Duplex.SDL) ModulationOrder.NONE else ModulationOrder.QAM16
-                    val mimoUl = if (duplex == Duplex.SDL) 0 else 1
-                    val defaultPowerClass =
-                        if (duplex == Duplex.SDL) PowerClass.NONE else PowerClass.PC3
+            supportedBandListEutra?.mapIndexedNotNull { i, supportedBand ->
+                val baseBand = supportedBand.getInt("bandEUTRA")
+                val extendedBand = extendedBands?.getOrNull(i)?.getInt("bandEUTRA-v9e0")
+                val band = extendedBand ?: baseBand ?: return@mapIndexedNotNull null
 
-                    BandLteDetails(
-                        band,
-                        mimoDL = 2.toMimo(),
-                        mimoUL = mimoUl.toMimo(),
-                        modDL = ModulationOrder.QAM64.toModulation(),
-                        modUL = defaultModUL.toModulation(),
-                        powerClass = defaultPowerClass,
-                    )
-                }
+                val duplex = DuplexBandTable.getLteDuplex(band)
+                val defaultModUL =
+                    if (duplex == Duplex.SDL) ModulationOrder.NONE else ModulationOrder.QAM16
+                val mimoUl = if (duplex == Duplex.SDL) 0 else 1
+                val defaultPowerClass =
+                    if (duplex == Duplex.SDL) PowerClass.NONE else PowerClass.PC3
+
+                BandLteDetails(
+                    band,
+                    mimoDL = 2.toMimo(),
+                    mimoUL = mimoUl.toMimo(),
+                    modDL = ModulationOrder.QAM64.toModulation(),
+                    modUL = defaultModUL.toModulation(),
+                    powerClass = defaultPowerClass,
+                )
             } ?: return emptyList()
-
-        eutraCapability.eutraCapabilityV9e0
-            ?.getArrayAtPath("rf-Parameters-v9e0.supportedBandListEUTRA-v9e0")
-            ?.forEachIndexed { i, it ->
-                it.getInt("bandEUTRA-v9e0")?.let { band -> lteBands[i].band = band }
-            }
 
         eutraCapability.eutraCapabilityV1250
             ?.getArrayAtPath("rf-Parameters-v1250.supportedBandListEUTRA-v1250")
@@ -642,7 +644,8 @@ object ImportCapabilityInformation : ImportCapabilities {
                 if (it.getString("dl-256QAM-r12") != null) {
                     lteBands[i].modDL = ModulationOrder.QAM256.toModulation()
                 }
-                if (it.getString("ul-64QAM-r12") != null) {
+                // Some devices also report it for the bands without uplink
+                if (it.getString("ul-64QAM-r12") != null && !lteBands[i].isSdl) {
                     lteBands[i].modUL = ModulationOrder.QAM64.toModulation()
                 }
             }
@@ -650,7 +653,7 @@ object ImportCapabilityInformation : ImportCapabilities {
         eutraCapability.eutraCapabilityV1310
             ?.getArrayAtPath("rf-Parameters-v1310.supportedBandListEUTRA-v1310")
             ?.forEachIndexed { i, it ->
-                if (it.getString("ue-PowerClass-5-r13") != null) {
+                if (it.getString("ue-PowerClass-5-r13") != null && !lteBands[i].isSdl) {
                     lteBands[i].powerClass = PowerClass.PC5
                 }
             }
@@ -658,8 +661,9 @@ object ImportCapabilityInformation : ImportCapabilities {
         eutraCapability.eutraCapabilityV1320
             ?.getArrayAtPath("rf-Parameters-v1320.supportedBandListEUTRA-v1320")
             ?.forEachIndexed { i, it ->
-                it.getString("ue-PowerClass-N-r13")?.let {
-                    lteBands[i].powerClass = PowerClass.valueOf(it.replace("class", "PC"))
+                val powerClass = it.getString("ue-PowerClass-N-r13")
+                if (powerClass != null && !lteBands[i].isSdl) {
+                    lteBands[i].powerClass = PowerClass.valueOf(powerClass.replace("class", "PC"))
                 }
             }
 
@@ -904,12 +908,13 @@ object ImportCapabilityInformation : ImportCapabilities {
                 "rf-Parameters.supportedBandCombinationList"
             }
         val bandCombinationsListv1590 =
-            nrCapability.rootJson
-                .getArrayAtPath("rf-ParametersMRDC.supportedBandCombinationList-v1590")
-                ?.iterator()
+            nrCapability.rootJson.getArrayAtPath(
+                "rf-ParametersMRDC.supportedBandCombinationList-v1590",
+            )
         val bandCombinationsList = nrCapability.rootJson.getArrayAtPath(bandCombinationsPath)
-        val list = bandCombinationsList?.mapNotNull { bandCombination ->
-            val bandList = bandCombination.getArray("bandList") ?: return@mapNotNull null
+        // The extensions have the same combos in the same order, so they must be read by index
+        val list = bandCombinationsList?.mapIndexedNotNull { index, bandCombination ->
+            val bandList = bandCombination.getArray("bandList") ?: return@mapIndexedNotNull null
             val lteBands = mutableListWithCapacity<ComponentLte>(bandList.size)
             val nrBands = mutableListWithCapacity<ComponentNr>(bandList.size)
             for (bandParameters in bandList) {
@@ -931,7 +936,7 @@ object ImportCapabilityInformation : ImportCapabilities {
                 val bcsEutra = BCS.fromBinaryString(bcsEutraString)
                 val bcsIntraEnDcString =
                     bandCombinationsListv1590
-                        ?.next()
+                        ?.getOrNull(index)
                         ?.getString("supportedBandwidthCombinationSetIntraENDC") ?: "1"
                 val bcsIntraEnDc = BCS.fromBinaryString(bcsIntraEnDcString)
                 ComboEnDc(lteBands, nrBands, featureSetCombination, bcs, bcsEutra, bcsIntraEnDc)
@@ -1019,15 +1024,17 @@ object ImportCapabilityInformation : ImportCapabilities {
                         else -> ModulationOrder.QAM64
                     }.toModulation()
 
-                if (supportedBandNr.getString("pusch-256QAM") != null) {
-                    componentNr.modUL = ModulationOrder.QAM256.toModulation()
-                } else if (duplex != Duplex.SDL) {
-                    componentNr.modUL = ModulationOrder.QAM64.toModulation()
-                }
+                componentNr.modUL =
+                    when {
+                        // Some devices report the 256QAM also here
+                        componentNr.isSdl -> ModulationOrder.NONE
+                        supportedBandNr.getString("pusch-256QAM") != null -> ModulationOrder.QAM256
+                        else -> ModulationOrder.QAM64
+                    }.toModulation()
 
                 componentNr.powerClass =
                     when {
-                        duplex == Duplex.SDL -> {
+                        componentNr.isSdl -> {
                             PowerClass.NONE
                         }
                         supportedBandNr.getString("ue-PowerClass-v1610") != null -> {

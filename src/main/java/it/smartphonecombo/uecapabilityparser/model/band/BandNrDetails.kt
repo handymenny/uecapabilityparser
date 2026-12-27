@@ -1,6 +1,7 @@
 package it.smartphonecombo.uecapabilityparser.model.band
 
 import it.smartphonecombo.uecapabilityparser.extension.Band
+import it.smartphonecombo.uecapabilityparser.model.Duplex
 import it.smartphonecombo.uecapabilityparser.model.EmptyMimo
 import it.smartphonecombo.uecapabilityparser.model.Mimo
 import it.smartphonecombo.uecapabilityparser.model.PowerClass
@@ -47,4 +48,7 @@ data class BandNrDetails(
 
     val isFR2: Boolean
         get() = band > 256
+
+    val isSdl: Boolean
+        get() = DuplexBandTable.getNrDuplex(band) == Duplex.SDL
 }
