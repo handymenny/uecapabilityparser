@@ -100,7 +100,7 @@ data class ComboNrFeatures(
         return when (bcs) {
             0L -> BCS.fromQualcommCP("0")
             null -> EmptyBCS
-            else -> bcs.toString(2).padStart(32, '0').let { BCS.fromBinaryString(it) }
+            else -> BCS.fromBitString(bcs)
         }
     }
 }

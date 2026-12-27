@@ -35,6 +35,10 @@ sealed interface BCS : Comparable<BCS> {
             return result
         }
 
+        /** Converts an ASN.1 bit string stored as a number, its highest bit is BCS 0 */
+        fun fromBitString(bits: Long, length: Int = 32): BCS =
+            fromBinaryString(bits.toString(2).padStart(length, '0'))
+
         /**
          * Convert the given bcsString to an instance of [BCS]
          * - If bcsString is empty return [EmptyBCS]
