@@ -422,7 +422,8 @@ object ImportMtkNr : ImportCapabilities {
      * DL and UL strings are underscore-separated with positional matching. For example: DL:
      * B1A_B3A_N78A__0_... UL: B1A__0__N78A__0_...
      *
-     * If a UL isn't in the same position of its DL, it's matched by band.
+     * If a UL isn't in the same position of its DL, it's matched by band. If there is no DL with
+     * that band, it's an uplink only component, e.g. SUL.
      */
     private fun parseComboComponents(dlStr: String, ulStr: String): List<IComponent> {
         val dlBands = parseBands(dlStr)
@@ -436,10 +437,20 @@ object ImportMtkNr : ImportCapabilities {
             takeUl { it.pos == dl.pos && it.hasSameBand(dl) }
         }
 
-        return dlBands.zip(samePositionUl) { dl, samePosition ->
-            val ul = samePosition ?: takeUl { it.hasSameBand(dl) }
-            createComponent(dl, dl.bwClass, ul?.bwClass ?: BwClass.NONE)
-        }
+        val components =
+            dlBands.zip(samePositionUl) { dl, samePosition ->
+                val ul = samePosition ?: takeUl { it.hasSameBand(dl) }
+                dl.pos to createComponent(dl, dl.bwClass, ul?.bwClass ?: BwClass.NONE)
+            }
+
+        // Skip the UL in the position of another DL, FSC has no features for them
+        val uplinkOnly =
+            unmatchedUl
+                .filter { ul -> dlBands.none { it.pos == ul.pos } }
+                .map { ul -> ul.pos to createComponent(ul, BwClass.NONE, ul.bwClass) }
+
+        // Keep the same order of FSC
+        return (components + uplinkOnly).sortedBy { it.first }.map { it.second }
     }
 
     /** Parse a DL or UL string, skipping the empty positions ("0"). */
