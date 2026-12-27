@@ -81,7 +81,7 @@ data class ComboLte(
 
         repeat(lteUlCC - ulLteCount) { IOUtils.appendSeparator(separator, lteUl, lteUl, lteMimoUl) }
 
-        return "$compact$lteDl$lteUl$lteModDl$lteMimoDl$lteMimoUl$bcs;"
+        return "$compact$lteDl$lteUl$lteModDl$lteMimoDl$lteMimoUl$bcs"
     }
 
     companion object {
