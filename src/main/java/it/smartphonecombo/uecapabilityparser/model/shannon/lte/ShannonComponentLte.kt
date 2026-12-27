@@ -3,6 +3,7 @@
 package it.smartphonecombo.uecapabilityparser.model.shannon.lte
 
 import it.smartphonecombo.uecapabilityparser.model.BwClass
+import it.smartphonecombo.uecapabilityparser.model.EmptyMimo
 import it.smartphonecombo.uecapabilityparser.model.LinkDirection
 import it.smartphonecombo.uecapabilityparser.model.Mimo
 import it.smartphonecombo.uecapabilityparser.model.component.ComponentLte
@@ -52,6 +53,9 @@ data class ShannonComponentLte(
     }
 
     private fun fromRawToMimo(raw: Int, direction: LinkDirection): Mimo {
+        // No bw class, so no mimo
+        if (raw shr 8 and 0xFF == 0) return EmptyMimo
+
         val mimoIndex = (raw and 0xF) + 1
         val shift = if (direction == LinkDirection.DOWNLINK) 1 else 0
 
