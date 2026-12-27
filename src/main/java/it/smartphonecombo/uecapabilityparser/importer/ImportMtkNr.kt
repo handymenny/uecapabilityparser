@@ -406,92 +406,55 @@ object ImportMtkNr : ImportCapabilities {
         return null
     }
 
+    /** A band in the DL or UL string, with its position. */
+    private data class BandEntry(
+        val isNr: Boolean,
+        val band: Int,
+        val bwClass: BwClass,
+        val pos: Int,
+    ) {
+        fun hasSameBand(other: BandEntry) = band == other.band && isNr == other.isNr
+    }
+
     /**
      * Parse DL and UL component strings into a merged list of components.
      *
      * DL and UL strings are underscore-separated with positional matching. For example: DL:
      * B1A_B3A_N78A__0_... UL: B1A__0__N78A__0_...
+     *
+     * If a UL isn't in the same position of its DL, it's matched by band.
      */
     private fun parseComboComponents(dlStr: String, ulStr: String): List<IComponent> {
-        val dlParts = dlStr.split("_")
-        val ulParts = ulStr.split("_")
+        val dlBands = parseBands(dlStr)
+        val unmatchedUl = parseBands(ulStr).toMutableList()
 
-        // Parse DL components with their positions
-        data class DlEntry(val isNr: Boolean, val band: Int, val bwClass: Char, val pos: Int)
+        fun takeUl(predicate: (BandEntry) -> Boolean) =
+            unmatchedUl.find(predicate)?.also(unmatchedUl::remove)
 
-        val dlEntries = mutableListOf<DlEntry>()
-        for ((i, part) in dlParts.withIndex()) {
-            if (part.isEmpty() || part == "0") continue
-            val bm = reBandComponent.matchEntire(part) ?: continue
-            dlEntries.add(
-                DlEntry(
-                    isNr = bm.groupValues[1] == "N",
-                    band = bm.groupValues[2].toInt(),
-                    bwClass = bm.groupValues[3][0],
-                    pos = i,
-                ),
-            )
+        // All the positions first, so a UL isn't given to another carrier of the same band
+        val samePositionUl = dlBands.map { dl ->
+            takeUl { it.pos == dl.pos && it.hasSameBand(dl) }
         }
 
-        // Parse UL components with their positions
-        data class UlEntry(val isNr: Boolean, val band: Int, val bwClass: Char, val pos: Int)
-
-        val ulEntries = mutableListOf<UlEntry>()
-        for ((i, part) in ulParts.withIndex()) {
-            if (part.isEmpty() || part == "0") continue
-            val bm = reBandComponent.matchEntire(part) ?: continue
-            ulEntries.add(
-                UlEntry(
-                    isNr = bm.groupValues[1] == "N",
-                    band = bm.groupValues[2].toInt(),
-                    bwClass = bm.groupValues[3][0],
-                    pos = i,
-                ),
-            )
+        return dlBands.zip(samePositionUl) { dl, samePosition ->
+            val ul = samePosition ?: takeUl { it.hasSameBand(dl) }
+            createComponent(dl, dl.bwClass, ul?.bwClass ?: BwClass.NONE)
         }
+    }
 
-        // Merge: for each DL component, find matching UL by position first, then by band
-        val result = mutableListOf<IComponent>()
-        val usedUl = mutableSetOf<Int>() // indices into ulEntries that have been matched
-
-        for (dl in dlEntries) {
-            // Try positional match first
-            var ulBwClass: Char? = null
-            val posMatch = ulEntries.indexOfFirst {
-                it.pos == dl.pos && it !in usedUl.map { idx -> ulEntries[idx] }
-            }
-            if (
-                posMatch >= 0 &&
-                    ulEntries[posMatch].band == dl.band &&
-                    ulEntries[posMatch].isNr == dl.isNr
-            ) {
-                ulBwClass = ulEntries[posMatch].bwClass
-                usedUl.add(posMatch)
-            } else {
-                // Try matching by band (first unmatched UL with same band and type)
-                val bandMatch =
-                    ulEntries.withIndex().firstOrNull { (idx, ul) ->
-                        idx !in usedUl && ul.band == dl.band && ul.isNr == dl.isNr
-                    }
-                if (bandMatch != null) {
-                    ulBwClass = bandMatch.value.bwClass
-                    usedUl.add(bandMatch.index)
-                }
-            }
-
-            val classDlBw = BwClass.valueOf(dl.bwClass.toString())
-            val classUlBw =
-                if (ulBwClass != null) BwClass.valueOf(ulBwClass.toString()) else BwClass.NONE
-
-            if (dl.isNr) {
-                result.add(ComponentNr(dl.band, classDlBw, classUlBw))
-            } else {
-                val mimoUl = if (classUlBw != BwClass.NONE) 1.toMimo() else EmptyMimo
-                result.add(ComponentLte(dl.band, classDlBw, classUlBw, mimoUL = mimoUl))
+    /** Parse a DL or UL string, skipping the empty positions ("0"). */
+    private fun parseBands(bands: String): List<BandEntry> =
+        bands.split("_").filter(String::isNotEmpty).mapIndexedNotNull { pos, part ->
+            reBandComponent.matchEntire(part)?.destructured?.let { (type, band, bwClass) ->
+                BandEntry(type == "N", band.toInt(), BwClass.valueOf(bwClass), pos)
             }
         }
 
-        return result
+    private fun createComponent(entry: BandEntry, classDl: BwClass, classUl: BwClass): IComponent {
+        if (entry.isNr) return ComponentNr(entry.band, classDl, classUl)
+
+        val mimoUl = if (classUl != BwClass.NONE) 1.toMimo() else EmptyMimo
+        return ComponentLte(entry.band, classDl, classUl, mimoUL = mimoUl)
     }
 
     /** Extract FSpCC IDs from a regex match, filtering out zeros. */
