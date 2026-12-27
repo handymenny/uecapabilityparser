@@ -12,7 +12,6 @@ import it.smartphonecombo.uecapabilityparser.model.combo.ComboLte
 import it.smartphonecombo.uecapabilityparser.model.component.ComponentLte
 import it.smartphonecombo.uecapabilityparser.model.toMimo
 import java.lang.NumberFormatException
-import java.math.BigInteger
 import java.util.NoSuchElementException
 
 /**
@@ -166,8 +165,9 @@ object ImportMTKLte : ImportCapabilities {
             val line = input.firstOrNull { it.startsWith("bandwidth_comb_set = Array") } ?: break
             val bcsArrayLength = extractArraySize(line)
             for (i in 0 until bcsArrayLength) {
-                val bcs = extractBigInt(input.next()).toString(2)
-                bcsList.add(BCS.fromBinaryString(bcs))
+                val mask = extractValue(input.next()).drop(2)
+                // Each digit is 4 bits
+                bcsList.add(BCS.fromBitString(mask.toLong(16), mask.length * 4))
             }
         }
         return bcsList
@@ -206,12 +206,5 @@ object ImportMTKLte : ImportCapabilities {
     @Throws(NumberFormatException::class)
     private fun extractInt(line: String): Int {
         return Integer.decode(extractValue(line))
-    }
-
-    /** Extract the field value from the given line and converts it to biginteger */
-    @Throws(NumberFormatException::class)
-    private fun extractBigInt(line: String): BigInteger {
-        val value = extractValue(line).drop(2)
-        return BigInteger(value, 16)
     }
 }

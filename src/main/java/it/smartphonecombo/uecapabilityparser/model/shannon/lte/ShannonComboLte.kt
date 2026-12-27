@@ -36,6 +36,6 @@ data class ShannonComboLte(
             when (rawBcs) {
                 0L -> BCS.fromQualcommCP("0")
                 null -> EmptyBCS
-                else -> rawBcs.toString(2).padStart(32, '0').let { BCS.fromBinaryString(it) }
+                else -> BCS.fromBitString(rawBcs)
             }
 }

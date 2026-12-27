@@ -35,11 +35,15 @@ sealed interface BCS : Comparable<BCS> {
             return result
         }
 
+        /** Converts an ASN.1 bit string stored as a number, its highest bit is BCS 0 */
+        fun fromBitString(bits: Long, length: Int = 32): BCS =
+            fromBinaryString(bits.toString(2).padStart(length, '0'))
+
         /**
          * Convert the given bcsString to an instance of [BCS]
          * - If bcsString is empty return [EmptyBCS]
          * - If bcsString is empty or "mAll" return [AllBCS]
-         * - If bcsString starts with m return [MultiBCS]
+         * - If bcsString starts with m, it's the sum of 2^bcs in hexadecimal
          * - otherwise it returns a [SingleBCS]
          */
         @Throws(NumberFormatException::class)
@@ -50,7 +54,8 @@ sealed interface BCS : Comparable<BCS> {
                     bcsString == "mAll" -> AllBCS
                     bcsString.startsWith('m') -> {
                         val number = bcsString.substring(1).toInt(16)
-                        val bcsBinaryString = Integer.toBinaryString(number)
+                        // The lowest bit is BCS 0, fromBinaryString needs it first
+                        val bcsBinaryString = Integer.toBinaryString(number).reversed()
                         fromBinaryString(bcsBinaryString)
                     }
                     else -> SingleBCS(bcsString.toInt())
