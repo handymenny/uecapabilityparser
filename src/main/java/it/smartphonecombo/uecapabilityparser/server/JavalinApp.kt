@@ -175,6 +175,26 @@ class JavalinApp {
 
             index.reparsingIndex.store("$store/reparsing.json")
         }
+
+        if (auto) reportFailedItems(store, index, parserVersion)
+    }
+
+    /**
+     * "auto" skips the items that already failed with this parser version, tell how to retry them
+     */
+    private fun reportFailedItems(store: String, index: LibraryIndex, parserVersion: String) {
+        val failed =
+            index.reparsingIndex.getAll().count {
+                it.error != null && it.parserVersion == parserVersion
+            }
+        if (failed == 0) return
+
+        echoSafe(
+            "Items that can't be reparsed: $failed. They are skipped until the parser version " +
+                "changes. The errors are in $store/reparsing.json: delete it or use " +
+                "--reparse force to retry them at next start",
+            true,
+        )
     }
 
     private fun shouldReparse(
