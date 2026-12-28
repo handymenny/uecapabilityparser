@@ -34,6 +34,6 @@ COPY --from=build /home/gradle/build/libs/*-all.jar /app/uecapabilityparser.jar
 
 USER java
 WORKDIR /home/java
-ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70.0 -XX:+UnlockExperimentalVMOptions -XX:+UseShenandoahGC -XX:ShenandoahUncommitDelay=30000 -XX:ShenandoahGuaranteedGCInterval=60000"
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=50.0 -XX:+UseG1GC -XX:G1PeriodicGCInterval=60000 -XX:MinHeapFreeRatio=5 -XX:MaxHeapFreeRatio=15 -XX:TrimNativeHeapInterval=30000"
 
 ENTRYPOINT [ "java", "-jar", "/app/uecapabilityparser.jar" ]
