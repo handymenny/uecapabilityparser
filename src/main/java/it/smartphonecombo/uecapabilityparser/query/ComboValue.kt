@@ -72,46 +72,25 @@ internal fun meetsCriteriaReduced(
     return reducedResult(indexes)
 }
 
-// Return true if all sublist have at least one unique value.
-// To maximize lists that have unique values, this function eliminates duplicates (values that
-// appears in
-// multiple sub-lists) using a greedy-like algorithm.
+// Return true if each sub-list (criterion) can have its own value (component).
+// Bipartite matching with augmenting paths (Kuhn's algorithm): if a value is already taken, the
+// sub-list that has it tries to move to another one. Each value is tried at most once for each
+// sub-list to place, so the cost is at most k * k * n, with k sub-lists and n values.
 internal fun reducedResult(list: List<List<Int>>): Boolean {
-    val allValues = list.flatten()
-    val distinctValues = allValues.distinct()
+    // Component index -> criterion that has it
+    val takenBy = mutableMapOf<Int, Int>()
 
-    // Simple case
-    val simpleCase =
-        when {
-            // Empty input
-            list.isEmpty() -> true
-            // At least one sublist is empty
-            list.any { it.isEmpty() } -> false
-            // No duplicate case
-            allValues.size == distinctValues.size -> distinctValues.size >= list.size
-            // Not enough distinct values case
-            distinctValues.size < list.size -> false
-            else -> null
+    fun assign(criterion: Int, visited: MutableSet<Int>): Boolean {
+        for (component in list[criterion]) {
+            if (!visited.add(component)) continue
+            val other = takenBy[component]
+            if (other == null || assign(other, visited)) {
+                takenBy[component] = criterion
+                return true
+            }
         }
-
-    if (simpleCase != null) return simpleCase
-
-    // - General -- expensive -- case
-
-    // Add a weight to each value. weight = number of sub-lists containing that value
-    val valueWeights = distinctValues.associateWith { index -> list.count { it.contains(index) } }
-    // List sorted by sum of all weights
-    val sortedList = list.sortedBy { subList -> subList.sumOf { value -> valueWeights[value]!! } }
-
-    // store values already taken
-    val valuesTaken = mutableSetOf<Int>()
-
-    for (subList in sortedList) {
-        val int = subList.subtract(valuesTaken).minByOrNull { valueWeights[it]!! }
-        // found an empty sublist
-        if (int == null) break
-        valuesTaken.add(int)
+        return false
     }
 
-    return valuesTaken.size == list.size
+    return list.indices.all { assign(it, mutableSetOf()) }
 }
