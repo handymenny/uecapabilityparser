@@ -68,3 +68,5 @@ class RequestMultiPart(
     val subTypes: List<String> = emptyList(),
     val description: String = ""
 )
+
+@Serializable class RequestLogin(val username: String, val password: String)

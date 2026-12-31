@@ -257,6 +257,10 @@ object Server : CliktCommand(name = "server", help = "Starts ue capability parse
         option("--custom-js", metavar = "FILE", help = HelpMessage.CUSTOM_JS)
             .file(mustExist = true, canBeDir = false, mustBeReadable = true)
 
+    private val authConfig by
+        option("--auth", metavar = "FILE", help = HelpMessage.AUTH_CONFIG)
+            .file(mustExist = true, canBeDir = false, mustBeReadable = true)
+
     private val debug by option("-d", "--debug", help = HelpMessage.DEBUG).flag()
 
     override fun run() {
@@ -265,6 +269,7 @@ object Server : CliktCommand(name = "server", help = "Starts ue capability parse
         Config["maxRequestSize"] = maxRequestSize.toString()
         Config["customCss"] = customCss?.path ?: ""
         Config["customJs"] = customJs?.path ?: ""
+        Config["authConfig"] = authConfig?.path ?: ""
 
         // Process store
         store?.let {

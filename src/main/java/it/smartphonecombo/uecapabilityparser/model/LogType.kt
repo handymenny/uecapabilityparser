@@ -56,6 +56,8 @@ enum class LogType(val description: String) {
         val multiImporter = validEntries.intersect(listOf(P, DLF, QMDL, HDF, SDM))
         /** One input -> multi or single capability * */
         val singleInput = validEntries.intersect(listOf(E, SHNR, P, DLF, QMDL, HDF, SDM))
+        /** Processed by scat * */
+        val scatTypes = validEntries.intersect(listOf(DLF, QMDL, HDF, SDM))
 
         /** Return [INVALID] if conversion fails * */
         fun of(string: String?): LogType {

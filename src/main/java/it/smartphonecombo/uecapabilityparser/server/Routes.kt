@@ -2,7 +2,9 @@ package it.smartphonecombo.uecapabilityparser.server
 
 import io.javalin.http.ContentType
 import io.javalin.http.Context
+import io.javalin.http.UnauthorizedResponse
 import it.smartphonecombo.uecapabilityparser.extension.attachFile
+import it.smartphonecombo.uecapabilityparser.extension.authorizationBearer
 import it.smartphonecombo.uecapabilityparser.extension.bodyAsClassEfficient
 import it.smartphonecombo.uecapabilityparser.extension.custom
 import it.smartphonecombo.uecapabilityparser.extension.mutableListWithCapacity
@@ -15,6 +17,9 @@ import it.smartphonecombo.uecapabilityparser.model.MultiCapabilities
 import it.smartphonecombo.uecapabilityparser.model.index.LibraryIndex
 import it.smartphonecombo.uecapabilityparser.query.Query
 import it.smartphonecombo.uecapabilityparser.query.SearchableField
+import it.smartphonecombo.uecapabilityparser.server.auth.Auth
+import it.smartphonecombo.uecapabilityparser.server.auth.Role
+import it.smartphonecombo.uecapabilityparser.server.auth.User
 import it.smartphonecombo.uecapabilityparser.util.Config
 import it.smartphonecombo.uecapabilityparser.util.MultiParsing
 import it.smartphonecombo.uecapabilityparser.util.Parsing
@@ -34,20 +39,49 @@ object Routes {
         if (id?.matches(idRegex) != true) throw IllegalArgumentException("Wrong id")
     }
 
-    fun parse(ctx: Context, store: String?, index: LibraryIndex, compression: Boolean) {
+    fun parse(ctx: Context, store: String?, index: LibraryIndex, compression: Boolean, auth: Auth) {
+        val user = getUser(ctx, auth)
+
         val request = ctx.bodyAsClassEfficient<RequestParse>()
+
+        if (request.type in LogType.scatTypes) {
+            if (!user.hasRoles(Role.PARSE_HEAVY_CAPABILITIES)) {
+                throw UnauthorizedResponse()
+            }
+        }
+
         val parsed = Parsing.fromRequest(request)!!
         ctx.json(parsed.capabilities)
-        if (store != null) parsed.store(index, store, compression)
+        if (store != null && user.hasRoles(Role.STORE)) {
+            parsed.store(index, store, compression)
+        }
     }
 
-    fun parseMultiPart(ctx: Context, store: String?, index: LibraryIndex, compression: Boolean) {
+    fun parseMultiPart(
+        ctx: Context,
+        store: String?,
+        index: LibraryIndex,
+        compression: Boolean,
+        auth: Auth
+    ) {
+        val user = getUser(ctx, auth)
+
         val requestsStr = ctx.formParam("requests")!!
         val requestsJson = Json.custom().decodeFromString<List<RequestMultiPart>>(requestsStr)
+
+        if (requestsJson.any { it.type in LogType.scatTypes }) {
+            if (!user.hasRoles(Role.PARSE_HEAVY_CAPABILITIES)) {
+                throw UnauthorizedResponse()
+            }
+        }
+
         val files = ctx.uploadedFiles()
         val parsed = MultiParsing.fromRequest(requestsJson, files)!!
         ctx.json(parsed.getMultiCapabilities())
-        if (store != null) parsed.store(index, store, compression)
+
+        if (store != null && user.hasRoles(Role.STORE)) {
+            parsed.store(index, store, compression)
+        }
     }
 
     fun csv(ctx: Context) {
@@ -143,5 +177,22 @@ object Routes {
             ctx.contentType(ContentType.JSON)
             ctx.result(text)
         }
+    }
+
+    fun login(ctx: Context, auth: Auth) {
+        val request = ctx.bodyAsClassEfficient<RequestLogin>()
+
+        val user = request.username
+        val password = request.password
+
+        val token = auth.login(user, password) ?: throw UnauthorizedResponse("Invalid Credentials")
+
+        ctx.contentType(ContentType.TEXT_PLAIN)
+        ctx.result(token)
+    }
+
+    private fun getUser(ctx: Context, auth: Auth): User {
+        val token = ctx.authorizationBearer()
+        return auth.getUser(token)
     }
 }

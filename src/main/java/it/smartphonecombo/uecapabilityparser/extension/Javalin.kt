@@ -32,6 +32,11 @@ internal fun Context.attachFile(data: InputSource, filename: String, contentType
         .header("Access-Control-Expose-Headers", "Content-Disposition")
 }
 
+internal fun Context.authorizationBearer(): String? {
+    val authorizationHeader = header("Authorization")
+    return authorizationHeader?.split(" ")?.lastOrNull()
+}
+
 internal fun Context.throwContentTooLargeIfContentTooLarge(maxRequestSize: Long) {
     if (req().contentLengthLong > maxRequestSize) {
         echoSafe("Body greater than max size ($maxRequestSize bytes)", err = true)

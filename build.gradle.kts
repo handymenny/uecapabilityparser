@@ -41,6 +41,8 @@ dependencies {
     implementation("com.github.handymenny.mts-asn1:mts-asn1-kotlinx-json:$mtsAsn1Version")
     implementation("org.slf4j:slf4j-nop:2.0.13")
     implementation("com.github.ajalt.clikt:clikt:4.4.0")
+    implementation("com.charleskorn.kaml:kaml:0.59.0")
+    implementation("com.auth0:java-jwt:4.4.0")
 
     implementation("io.javalin:javalin:$javalinVersion")
     testImplementation("io.javalin:javalin-testtools:$javalinVersion")

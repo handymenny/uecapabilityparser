@@ -56,4 +56,5 @@ object HelpMessage {
     const val CUSTOM_JS = "Inject custom js in Web UI"
     const val LIBRARY_CACHE =
         "Number of items to cache, each items occupies ~0.15MB of RAM. 0 = disabled, -1 = unlimited."
+    const val AUTH_CONFIG: String = "TODO"
 }

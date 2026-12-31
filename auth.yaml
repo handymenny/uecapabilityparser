@@ -1,0 +1,17 @@
+jwt:
+  secretKey: TPeWx+qfxu189H03l45U2wB1YwFO8XqSvOqilkfpEn0=
+  lifetime: 3600000
+defaultPermissions:
+  - VIEW
+uploaderPermissions:
+  - DOWNLOAD_INPUT
+  - DOWNLOAD_CSV
+uploaderPermissionsLifetime: 100000
+credentials:
+  - username: test
+    password: FjQgDx9tfFReJuaB+0P/BTwhL9tCavdnFzyidI3kcbQ=
+    permissions:
+      - VIEW
+      - PARSE
+      - PARSE_HEAVY_CAPABILITIES
+      - STORE
