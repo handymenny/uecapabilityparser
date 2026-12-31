@@ -9,6 +9,7 @@ plugins {
     id("com.diffplug.spotless") version "6.22.0"
     id("org.jetbrains.kotlinx.kover") version "0.8.3"
     id("maven-publish")
+    id("org.beryx.jlink") version "2.26.0"
     application
 }
 
@@ -143,3 +144,9 @@ spotless {
 }
 
 publishing { publications { create<MavenPublication>("maven") { from(components["java"]) } } }
+
+jlink {
+    options = listOf("--strip-debug", "--compress", "2", "--no-header-files", "--no-man-pages")
+    mergedModule { version = "0.0.0" }
+    forceMerge("com.github.ajalt.clikt", "io.pkts", "com.ericsson.mts")
+}
