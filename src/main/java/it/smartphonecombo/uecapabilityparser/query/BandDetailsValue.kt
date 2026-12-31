@@ -59,6 +59,8 @@ data class BandNrDetailsValue(
 
     override fun matches(bandDetails: IBandDetails): Boolean {
         bandDetails as BandNrDetails
-        return super.matches(bandDetails) && bwMatch(bandDetails)
+        return super.matches(bandDetails) &&
+            bandDetails.mimoUL.max() >= minMimoUl &&
+            bwMatch(bandDetails)
     }
 }

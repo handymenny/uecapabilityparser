@@ -382,13 +382,7 @@ internal class QueryTest {
                 ),
             )
 
-        val oracleList =
-            listOf(
-                "7a2f1ee1-1a8e-4023-a276-7ef2148ceb9e",
-                "bc6df2e5-28c3-421d-b14b-1c585223bcad",
-                "e49c4348-ff75-49a5-a888-0c187ba9a7c3",
-                "878e42c8-30cb-4c3b-b9de-dde90dc2f30c",
-            )
+        val oracleList = listOf("878e42c8-30cb-4c3b-b9de-dde90dc2f30c")
 
         test(Query(criteriaList), oracleList)
     }
