@@ -104,6 +104,7 @@ tasks {
     }
 
     register("genTsTypes", JavaExec::class) {
+        description = "Generate Typescript bindings for the Server API"
         mainClass.set("it.smartphonecombo.uecapabilityparser.TsTypesGenerator")
         classpath = sourceSets["tstypes"].runtimeClasspath
     }
