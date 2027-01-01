@@ -32,9 +32,10 @@ sourceSets {
     }
 }
 
-val tstypesImplementation: Configuration by configurations.getting {
-    extendsFrom(configurations.implementation.get())
-}
+val tstypesImplementation =
+    configurations.named("tstypesImplementation") {
+        extendsFrom(configurations.implementation.get())
+    }
 
 dependencies {
     val asn1Version = "6d80b84"
