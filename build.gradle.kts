@@ -32,9 +32,10 @@ sourceSets {
     }
 }
 
-val tstypesImplementation: Configuration by configurations.getting {
-    extendsFrom(configurations.implementation.get())
-}
+val tstypesImplementation =
+    configurations.named("tstypesImplementation") {
+        extendsFrom(configurations.implementation.get())
+    }
 
 dependencies {
     val asn1Version = "6d80b84"
@@ -103,6 +104,7 @@ tasks {
     }
 
     register("genTsTypes", JavaExec::class) {
+        description = "Generate Typescript bindings for the Server API"
         mainClass.set("it.smartphonecombo.uecapabilityparser.TsTypesGenerator")
         classpath = sourceSets["tstypes"].runtimeClasspath
     }

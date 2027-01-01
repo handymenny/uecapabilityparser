@@ -4,7 +4,7 @@
 rootProject.name = "uecapabilityparser"
 
 // Check if we're in CI
-val isCiServer = System.getenv().containsKey("CI")
+val isCiServer = providers.environmentVariable("CI").isPresent
 
 // Cache build artifacts only in CI
 buildCache { local { isEnabled = isCiServer } }
